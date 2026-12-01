@@ -125,10 +125,12 @@ namespace SarahsToolkit.Services
         {
             // Win32_StartupCommand covers the Run/RunOnce registry keys
             // (HKCU + HKLM) and both Startup folders. Logon scheduled tasks
-            // are enumerated separately, so the list is every auto-starting
-            // app — not just folder shortcuts. Already-disabled scheduled
-            // tasks are excluded here; registry/folder ones are filtered
-            // on the C# side via the StartupApproved keys.
+            // are enumerated separately, and packaged (UWP/MSIX) apps that
+            // declare a StartupTask in their manifest are scanned too, so
+            // the list is every auto-starting app — not just folder
+            // shortcuts. Already-disabled scheduled tasks are excluded
+            // here; registry/folder/UWP ones are filtered on the C# side
+            // via the StartupApproved keys / the SystemAppData State value.
             string script =
                 "$i = 0; " +
                 "Get-CimInstance Win32_StartupCommand -ErrorAction SilentlyContinue | ForEach-Object { " +
@@ -142,7 +144,23 @@ namespace SarahsToolkit.Services
                 "$a = @($t.Actions)[0]; $cmd = ''; " +
                 "if ($a -ne $null -and $a.Execute) { $cmd = ($a.Execute + ' ' + $a.Arguments).Trim() }; " +
                 "Write-Output ($i.ToString() + '|' + $t.TaskName + '|' + $cmd + '|SCHED:' + $t.TaskPath + $t.TaskName); " +
-                "$i++ }";
+                "$i++ }; " +
+                "Get-AppxPackage -ErrorAction SilentlyContinue | ForEach-Object { " +
+                "$pkg = $_; " +
+                "$m = Join-Path $pkg.InstallLocation 'AppxManifest.xml'; " +
+                "if (-not (Test-Path $m)) { return }; " +
+                "$raw = Get-Content $m -Raw -ErrorAction SilentlyContinue; " +
+                "if (-not $raw -or $raw -notmatch 'StartupTask') { return }; " +
+                "try { [xml]$x = $raw } catch { return }; " +
+                "foreach ($app in @($x.Package.Applications.Application)) { " +
+                "foreach ($ext in @($app.Extensions.Extension)) { " +
+                "if ($ext.Category -ne 'windows.startupTask') { continue }; " +
+                "$tid = $ext.TaskId; if (-not $tid) { continue }; " +
+                "$st = (Get-ItemProperty -Path \"HKCU:\\SOFTWARE\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\CurrentVersion\\AppModel\\SystemAppData\\$($pkg.PackageFamilyName)\\$tid\" -Name State -ErrorAction SilentlyContinue).State; " +
+                "if ($null -ne $st) { if ($st -eq 0 -or $st -eq 1) { continue } } elseif ($ext.Enabled -ne 'true') { continue }; " +
+                "$exe = ''; if ($app.Executable) { $exe = Join-Path $pkg.InstallLocation $app.Executable }; " +
+                "Write-Output ($i.ToString() + '|' + $pkg.Name + '|' + $exe + '|UWP:' + $pkg.PackageFamilyName + '\\' + $tid); " +
+                "$i++ } }";
             return Task.Run(() => PowerShellRunner.RunScript(script, 2));
         }
 
@@ -168,7 +186,13 @@ namespace SarahsToolkit.Services
                     string l = (loc ?? "").Replace("'", "''");
                     sb.Append("$loc = '" + l + "'; ");
                     sb.Append("$rp = $loc -replace '^HKLM', 'HKLM:' -replace '^HKCU', 'HKCU:' -replace '^HKU', 'HKU:'; ");
-                    sb.Append("if ($loc -like 'SCHED:*') { ");
+                    sb.Append("if ($loc -like 'UWP:*') { ");
+                    sb.Append("$rest = $loc.Substring(4); $ix = $rest.LastIndexOf('\\'); ");
+                    sb.Append("$key = 'HKCU:\\SOFTWARE\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\CurrentVersion\\AppModel\\SystemAppData\\' + $rest.Substring(0, $ix) + '\\' + $rest.Substring($ix + 1); ");
+                    sb.Append("New-Item -Path $key -Force -ErrorAction SilentlyContinue | Out-Null; ");
+                    sb.Append("Set-ItemProperty -Path $key -Name 'State' -Value 1 -Type DWord -ErrorAction SilentlyContinue; ");
+                    sb.Append("Write-Output ('Disabled UWP startup task: ' + $nm) } ");
+                    sb.Append("elseif ($loc -like 'SCHED:*') { ");
                     sb.Append("$tp = $loc.Substring(6); $ix = $tp.LastIndexOf('\\'); ");
                     sb.Append("Disable-ScheduledTask -TaskPath $tp.Substring(0, $ix + 1) -TaskName $tp.Substring($ix + 1) -ErrorAction SilentlyContinue | Out-Null; ");
                     sb.Append("Write-Output ('Disabled scheduled task: ' + $nm) } ");
@@ -179,6 +203,90 @@ namespace SarahsToolkit.Services
                 }
             }
             return Task.Run(() => PowerShellRunner.RunScript(sb.ToString(), 2));
+        }
+
+        /// <summary>
+        /// Re-enables startup entries previously disabled by DisableStartupAsync,
+        /// reading the backup under HKCU\SOFTWARE\SarahsToolkit\DisabledStartup.
+        /// Registry entries get their Run value back, scheduled tasks are
+        /// re-enabled, UWP tasks get State=2. Startup-folder shortcuts were
+        /// never removed, so there's nothing to restore for them.
+        /// </summary>
+        public Task<PowerShellResult> RestoreStartupAsync()
+        {
+            var sb = new StringBuilder();
+            sb.Append("$reg = 'HKCU:\\SOFTWARE\\SarahsToolkit\\DisabledStartup'; ");
+            sb.Append("if (-not (Test-Path $reg)) { Write-Output 'Nothing to restore.'; exit 0 }; ");
+            sb.Append("Get-ChildItem $reg | ForEach-Object { ");
+            sb.Append("$nm = $_.PSChildName; ");
+            sb.Append("$locs = (Get-ItemProperty -Path $_.PSPath -Name 'Location' -ErrorAction SilentlyContinue).Location; ");
+            sb.Append("$cmd = (Get-ItemProperty -Path $_.PSPath -Name 'Command' -ErrorAction SilentlyContinue).Command; ");
+            sb.Append("foreach ($loc in ($locs -split ';')) { ");
+            sb.Append("if ($loc -like 'SCHED:*') { ");
+            sb.Append("$tp = $loc.Substring(6); $ix = $tp.LastIndexOf('\\'); ");
+            sb.Append("Enable-ScheduledTask -TaskPath $tp.Substring(0, $ix + 1) -TaskName $tp.Substring($ix + 1) -ErrorAction SilentlyContinue | Out-Null; ");
+            sb.Append("Write-Output ('Enabled scheduled task: ' + $nm) } ");
+            sb.Append("elseif ($loc -like 'UWP:*') { ");
+            sb.Append("$rest = $loc.Substring(4); $ix = $rest.LastIndexOf('\\'); ");
+            sb.Append("$key = 'HKCU:\\SOFTWARE\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\CurrentVersion\\AppModel\\SystemAppData\\' + $rest.Substring(0, $ix) + '\\' + $rest.Substring($ix + 1); ");
+            sb.Append("New-Item -Path $key -Force -ErrorAction SilentlyContinue | Out-Null; ");
+            sb.Append("Set-ItemProperty -Path $key -Name 'State' -Value 2 -Type DWord -ErrorAction SilentlyContinue; ");
+            sb.Append("Write-Output ('Enabled UWP startup task: ' + $nm) } ");
+            sb.Append("elseif ($loc -like 'HKLM*' -or $loc -like 'HKCU*' -or $loc -like 'HKU*') { ");
+            sb.Append("$rp = $loc -replace '^HKLM', 'HKLM:' -replace '^HKCU', 'HKCU:' -replace '^HKU', 'HKU:'; ");
+            sb.Append("New-ItemProperty -Path $rp -Name $nm -Value $cmd -PropertyType String -Force -ErrorAction SilentlyContinue | Out-Null; ");
+            sb.Append("Write-Output ('Restored: ' + $nm) } ");
+            sb.Append("else { Write-Output ('Skipped (startup-folder shortcut, restore manually): ' + $nm) } }; ");
+            sb.Append("Remove-Item -Path $_.PSPath -Recurse -Force -ErrorAction SilentlyContinue }; ");
+            return Task.Run(() => PowerShellRunner.RunScript(sb.ToString(), 2));
+        }
+
+        // ---------- Scheduled Tasks manager ----------
+
+        public Task<PowerShellResult> ListScheduledTasksAsync()
+        {
+            string script =
+                "$i = 0; " +
+                "Get-ScheduledTask -ErrorAction SilentlyContinue | Sort-Object TaskPath, TaskName | ForEach-Object { " +
+                "$t = $_; $info = $t | Get-ScheduledTaskInfo -ErrorAction SilentlyContinue; " +
+                "$last = ''; if ($info -and $info.LastRunTime -and $info.LastRunTime.Year -gt 2000) { $last = $info.LastRunTime.ToString('yyyy-MM-dd HH:mm') }; " +
+                "$next = ''; if ($info -and $info.NextRunTime -and $info.NextRunTime.Year -gt 2000 -and $info.NextRunTime.Year -lt 2100) { $next = $info.NextRunTime.ToString('yyyy-MM-dd HH:mm') }; " +
+                "Write-Output ($i.ToString() + '|' + $t.TaskName + '|' + $t.TaskPath + '|' + $t.State + '|' + $last + '|' + $next); " +
+                "$i++ }";
+            return Task.Run(() => PowerShellRunner.RunScript(script, 5));
+        }
+
+        public Task<PowerShellResult> SetScheduledTaskStateAsync(List<ScheduledTaskEntry> entries, bool enable)
+        {
+            var sb = new StringBuilder();
+            foreach (var e in entries)
+            {
+                string path = (e.Path ?? "\\").Replace("'", "''");
+                string name = (e.Name ?? "").Replace("'", "''");
+                sb.Append(enable
+                    ? "Enable-ScheduledTask -TaskPath '" + path + "' -TaskName '" + name + "' -ErrorAction SilentlyContinue | Out-Null; "
+                    : "Disable-ScheduledTask -TaskPath '" + path + "' -TaskName '" + name + "' -ErrorAction SilentlyContinue | Out-Null; ");
+                sb.Append("Write-Output ('" + (enable ? "Enabled: " : "Disabled: ") + name + "'); ");
+            }
+            return Task.Run(() => PowerShellRunner.RunScript(sb.ToString(), 2));
+        }
+
+        public Task<PowerShellResult> RunScheduledTaskAsync(ScheduledTaskEntry entry)
+        {
+            string path = (entry.Path ?? "\\").Replace("'", "''");
+            string name = (entry.Name ?? "").Replace("'", "''");
+            string script = "Start-ScheduledTask -TaskPath '" + path + "' -TaskName '" + name +
+                "' -ErrorAction Stop; Write-Output ('Started: " + name + "')";
+            return Task.Run(() => PowerShellRunner.RunScript(script, 2));
+        }
+
+        public Task<PowerShellResult> DeleteScheduledTaskAsync(ScheduledTaskEntry entry)
+        {
+            string path = (entry.Path ?? "\\").Replace("'", "''");
+            string name = (entry.Name ?? "").Replace("'", "''");
+            string script = "Unregister-ScheduledTask -TaskPath '" + path + "' -TaskName '" + name +
+                "' -Confirm:$false -ErrorAction Stop; Write-Output ('Deleted: " + name + "')";
+            return Task.Run(() => PowerShellRunner.RunScript(script, 2));
         }
 
         public Task<PowerShellResult> ShaderSweepAsync()

@@ -7,6 +7,90 @@
         "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
         "kind": "DWord",
         "valueName": "AllowTelemetry"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
+        "kind": "DWord",
+        "valueName": "AllowTelemetry"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+        "kind": "DWord",
+        "valueName": "DoNotShowFeedbackNotifications"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+        "kind": "DWord",
+        "valueName": "AllowCommercialDataPipeline"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+        "kind": "DWord",
+        "valueName": "AllowDeviceNameInTelemetry"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+        "kind": "DWord",
+        "valueName": "MicrosoftEdgeDataOptIn"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Siuf\\Rules",
+        "kind": "DWord",
+        "valueName": "NumberOfSIUFInPeriod"
+      },
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\EdgeUI",
+        "kind": "DWord",
+        "valueName": "DisableMFUTracking"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+        "kind": "DWord",
+        "valueName": "DisableInventory"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+        "kind": "DWord",
+        "valueName": "AITEnable"
+      },
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Assistance\\Client\\1.0",
+        "kind": "DWord",
+        "valueName": "NoExplicitFeedback"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Assistance\\Client\\1.0",
+        "kind": "DWord",
+        "valueName": "NoActiveHelp"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy",
+        "kind": "DWord",
+        "valueName": "HasAccepted"
       }
     ],
     "category": "Privacy",
@@ -28,6 +112,90 @@
         "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
         "kind": "DWord",
         "valueName": "AllowTelemetry"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
+        "kind": "DWord",
+        "valueName": "AllowTelemetry"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+        "kind": "DWord",
+        "valueName": "DoNotShowFeedbackNotifications"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+        "kind": "DWord",
+        "valueName": "AllowCommercialDataPipeline"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+        "kind": "DWord",
+        "valueName": "AllowDeviceNameInTelemetry"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+        "kind": "DWord",
+        "valueName": "MicrosoftEdgeDataOptIn"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Siuf\\Rules",
+        "kind": "DWord",
+        "valueName": "NumberOfSIUFInPeriod"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\EdgeUI",
+        "kind": "DWord",
+        "valueName": "DisableMFUTracking"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+        "kind": "DWord",
+        "valueName": "DisableInventory"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+        "kind": "DWord",
+        "valueName": "AITEnable"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Assistance\\Client\\1.0",
+        "kind": "DWord",
+        "valueName": "NoExplicitFeedback"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Assistance\\Client\\1.0",
+        "kind": "DWord",
+        "valueName": "NoActiveHelp"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy",
+        "kind": "DWord",
+        "valueName": "HasAccepted"
       }
     ]
   },
@@ -39,6 +207,41 @@
         "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
         "kind": "DWord",
         "valueName": "Enabled"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\AdvertisingInfo",
+        "kind": "DWord",
+        "valueName": "DisabledByGroupPolicy"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+        "kind": "DWord",
+        "valueName": "DisableTailoredExperiencesWithDiagnosticData"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+        "kind": "DWord",
+        "valueName": "DisableSoftLanding"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+        "kind": "DWord",
+        "valueName": "DisableThirdPartySuggestions"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement",
+        "kind": "DWord",
+        "valueName": "ScoobeSystemSettingEnabled"
       }
     ],
     "category": "Privacy",
@@ -60,6 +263,41 @@
         "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
         "kind": "DWord",
         "valueName": "Enabled"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\AdvertisingInfo",
+        "kind": "DWord",
+        "valueName": "DisabledByGroupPolicy"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+        "kind": "DWord",
+        "valueName": "DisableTailoredExperiencesWithDiagnosticData"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+        "kind": "DWord",
+        "valueName": "DisableSoftLanding"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+        "kind": "DWord",
+        "valueName": "DisableThirdPartySuggestions"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement",
+        "kind": "DWord",
+        "valueName": "ScoobeSystemSettingEnabled"
       }
     ]
   },
@@ -215,6 +453,13 @@
         "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
         "kind": "DWord",
         "valueName": "StartupDelayInMSec"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+        "kind": "DWord",
+        "valueName": "WaitForIdleState"
       }
     ],
     "category": "Performance",
@@ -236,6 +481,13 @@
         "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
         "kind": "DWord",
         "valueName": "StartupDelayInMSec"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+        "kind": "DWord",
+        "valueName": "WaitForIdleState"
       }
     ]
   },
@@ -517,6 +769,27 @@
         "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
         "kind": "DWord",
         "valueName": "DisableSearchBoxSuggestions"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+        "kind": "DWord",
+        "valueName": "BingSearchEnabled"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+        "kind": "DWord",
+        "valueName": "DisableSearchBoxSuggestions"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "kind": "DWord",
+        "valueName": "DisableWebSearch"
       }
     ],
     "category": "Start",
@@ -538,6 +811,27 @@
         "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
         "kind": "DWord",
         "valueName": "DisableSearchBoxSuggestions"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+        "kind": "DWord",
+        "valueName": "BingSearchEnabled"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+        "kind": "DWord",
+        "valueName": "DisableSearchBoxSuggestions"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "kind": "DWord",
+        "valueName": "DisableWebSearch"
       }
     ]
   },
@@ -628,6 +922,13 @@
         "keyPath": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
         "kind": "String",
         "valueName": "Scheduling Category"
+      },
+      {
+        "data": "High",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+        "kind": "String",
+        "valueName": "SFIO Priority"
       }
     ],
     "category": "Gaming",
@@ -664,6 +965,13 @@
         "keyPath": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
         "kind": "String",
         "valueName": "Scheduling Category"
+      },
+      {
+        "data": "Normal",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+        "kind": "String",
+        "valueName": "SFIO Priority"
       }
     ]
   },
@@ -682,6 +990,20 @@
         "keyPath": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
         "kind": "DWord",
         "valueName": "SystemResponsiveness"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+        "kind": "DWord",
+        "valueName": "NoLazyMode"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+        "kind": "DWord",
+        "valueName": "AlwaysOn"
       }
     ],
     "category": "Gaming",
@@ -711,6 +1033,20 @@
         "keyPath": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
         "kind": "DWord",
         "valueName": "SystemResponsiveness"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+        "kind": "DWord",
+        "valueName": "NoLazyMode"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+        "kind": "DWord",
+        "valueName": "AlwaysOn"
       }
     ]
   },
@@ -959,6 +1295,27 @@
         "keyPath": "Control Panel\\Desktop\\WindowMetrics",
         "kind": "String",
         "valueName": "MinAnimate"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "kind": "DWord",
+        "valueName": "TaskbarAnimations"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "kind": "DWord",
+        "valueName": "ListviewShadow"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\DWM",
+        "kind": "DWord",
+        "valueName": "EnableAeroPeek"
       }
     ],
     "category": "Performance",
@@ -980,6 +1337,27 @@
         "keyPath": "Control Panel\\Desktop\\WindowMetrics",
         "kind": "String",
         "valueName": "MinAnimate"
+      },
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "kind": "DWord",
+        "valueName": "TaskbarAnimations"
+      },
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "kind": "DWord",
+        "valueName": "ListviewShadow"
+      },
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\DWM",
+        "kind": "DWord",
+        "valueName": "EnableAeroPeek"
       }
     ]
   },
@@ -1255,6 +1633,13 @@
         "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
         "kind": "DWord",
         "valueName": "GlobalUserDisabled"
+      },
+      {
+        "data": "2",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "kind": "DWord",
+        "valueName": "LetAppsRunInBackground"
       }
     ],
     "category": "Privacy",
@@ -1277,6 +1662,13 @@
         "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
         "kind": "DWord",
         "valueName": "GlobalUserDisabled"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "kind": "DWord",
+        "valueName": "LetAppsRunInBackground"
       }
     ]
   },
@@ -1801,6 +2193,13 @@
         "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
         "kind": "DWord",
         "valueName": "DisableCloudOptimizedContent"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+        "kind": "DWord",
+        "valueName": "DisableConsumerAccountStateContent"
       }
     ],
     "category": "Privacy",
@@ -1829,6 +2228,13 @@
         "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
         "kind": "DWord",
         "valueName": "DisableCloudOptimizedContent"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+        "kind": "DWord",
+        "valueName": "DisableConsumerAccountStateContent"
       }
     ]
   },
@@ -1847,6 +2253,34 @@
         "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
         "kind": "DWord",
         "valueName": "ContentDeliveryAllowed"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "kind": "DWord",
+        "valueName": "SubscribedContent-338387Enabled"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "kind": "DWord",
+        "valueName": "SubscribedContent-338388Enabled"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "kind": "DWord",
+        "valueName": "SubscribedContent-338389Enabled"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "kind": "DWord",
+        "valueName": "SubscribedContent-353698Enabled"
       }
     ],
     "category": "Privacy",
@@ -1875,7 +2309,2485 @@
         "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
         "kind": "DWord",
         "valueName": "ContentDeliveryAllowed"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "kind": "DWord",
+        "valueName": "SubscribedContent-338387Enabled"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "kind": "DWord",
+        "valueName": "SubscribedContent-338388Enabled"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "kind": "DWord",
+        "valueName": "SubscribedContent-338389Enabled"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "kind": "DWord",
+        "valueName": "SubscribedContent-353698Enabled"
       }
     ]
+  },
+  {
+    "applyScript": "$ErrorActionPreference = 'Stop'\n$ram = (Get-CimInstance Win32_ComputerSystem -ErrorAction Stop).TotalPhysicalMemory\n$kb = [math]::Floor($ram / 1KB)\nif ($kb -gt 12582912) { throw 'This tweak is only for PCs with 12 GB of RAM or less.' }\nNew-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control' -Name 'SvcHostSplitThresholdInKB' -Value ([int]$kb) -PropertyType DWord -Force | Out-Null",
+    "category": "Performance",
+    "checkScript": "$ram = (Get-CimInstance Win32_ComputerSystem -ErrorAction Stop).TotalPhysicalMemory\n$kb = [math]::Floor($ram / 1KB)\n$v = Get-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control' -Name 'SvcHostSplitThresholdInKB' -ErrorAction SilentlyContinue\nif (-not $v -or $v.SvcHostSplitThresholdInKB -lt $kb) { exit 1 }\nexit 0",
+    "description": "Sets SvcHostSplitThresholdInKB to your total RAM so Windows groups services into fewer svchost processes, saving memory. Only for PCs with 12 GB of RAM or less. Reverting removes the setting so Windows splits services normally again.",
+    "id": "perf.svcHostConsolidate",
+    "name": "Consolidate service hosts (low-RAM PCs)",
+    "requiresReboot": true,
+    "revertScript": "Remove-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control' -Name 'SvcHostSplitThresholdInKB' -ErrorAction SilentlyContinue"
+  },
+  {
+    "apply": [
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "Control Panel\\Keyboard",
+        "kind": "String",
+        "valueName": "KeyboardDelay"
+      },
+      {
+        "data": "31",
+        "hive": "HKCU",
+        "keyPath": "Control Panel\\Keyboard",
+        "kind": "String",
+        "valueName": "KeyboardSpeed"
+      }
+    ],
+    "category": "Performance",
+    "check": {
+      "data": "0",
+      "hive": "HKCU",
+      "keyPath": "Control Panel\\Keyboard",
+      "kind": "String",
+      "valueName": "KeyboardDelay"
+    },
+    "description": "Shortens the delay before a held key starts repeating and sets the repeat rate to maximum. Typing feels more responsive.",
+    "id": "perf.keyboardLatency",
+    "name": "Faster keyboard repeat",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "Control Panel\\Keyboard",
+        "kind": "String",
+        "valueName": "KeyboardDelay"
+      },
+      {
+        "data": "31",
+        "hive": "HKCU",
+        "keyPath": "Control Panel\\Keyboard",
+        "kind": "String",
+        "valueName": "KeyboardSpeed"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "NotSpecified",
+        "hive": "HKCU",
+        "keyPath": "Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\Bags\\AllFolders\\Shell",
+        "kind": "String",
+        "valueName": "FolderType"
+      }
+    ],
+    "category": "Performance",
+    "check": {
+      "data": "NotSpecified",
+      "hive": "HKCU",
+      "keyPath": "Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\Bags\\AllFolders\\Shell",
+      "kind": "String",
+      "valueName": "FolderType"
+    },
+    "description": "Stops Explorer re-detecting each folder's type (pictures, music, documents) and re-applying views. Folders open faster; custom folder views still work.",
+    "id": "perf.noFolderDiscovery",
+    "name": "Stop Explorer folder-type discovery",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\Bags\\AllFolders\\Shell",
+        "kind": "String",
+        "valueName": "FolderType"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "4294967295",
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Services\\WebClient\\Parameters",
+        "kind": "DWord",
+        "valueName": "FileSizeLimitInBytes"
+      }
+    ],
+    "category": "Performance",
+    "check": {
+      "data": "4294967295",
+      "hive": "HKLM",
+      "keyPath": "SYSTEM\\CurrentControlSet\\Services\\WebClient\\Parameters",
+      "kind": "DWord",
+      "valueName": "FileSizeLimitInBytes"
+    },
+    "description": "Removes the 50 MB limit on files copied to WebDAV network folders. Only matters if you use WebDAV shares.",
+    "id": "perf.webDavLimit",
+    "name": "Lift WebDAV file-size limit",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Services\\WebClient\\Parameters",
+        "kind": "DWord",
+        "valueName": "FileSizeLimitInBytes"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\FeatureManagement\\Overrides\\8\\1694661260",
+        "kind": "DWord",
+        "valueName": "EnabledState"
+      }
+    ],
+    "category": "Performance",
+    "check": {
+      "data": "1",
+      "hive": "HKLM",
+      "keyPath": "SYSTEM\\CurrentControlSet\\Control\\FeatureManagement\\Overrides\\8\\1694661260",
+      "kind": "DWord",
+      "valueName": "EnabledState"
+    },
+    "description": "Turns off the WebView2 component in Windows Search on Windows 11 24H2 and newer, so searches stay local and lighter. Does nothing on older builds.",
+    "id": "perf.noSearchWebView2",
+    "name": "Disable Search WebView2 (24H2+)",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\FeatureManagement\\Overrides\\8\\1694661260",
+        "kind": "DWord",
+        "valueName": "EnabledState"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "3640",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings",
+        "kind": "DWord",
+        "valueName": "FlightSettingsMaxPauseDays"
+      }
+    ],
+    "category": "Performance",
+    "check": {
+      "data": "3640",
+      "hive": "HKLM",
+      "keyPath": "SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings",
+      "kind": "DWord",
+      "valueName": "FlightSettingsMaxPauseDays"
+    },
+    "description": "Raises the Windows Update pause limit to 3640 days (about 10 years) so the pause dropdown stays usable. Pausing updates delays security fixes, so only pause when you mean to.",
+    "id": "perf.maxUpdatePause",
+    "name": "Allow pausing updates up to 10 years",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings",
+        "kind": "DWord",
+        "valueName": "FlightSettingsMaxPauseDays"
+      }
+    ]
+  },
+  {
+    "applyScript": "$ErrorActionPreference = 'Stop'\nforeach ($p in @('HKCU:\\Control Panel\\Keyboard', 'HKU:\\.DEFAULT\\Control Panel\\Keyboard')) { $v = (Get-ItemProperty -Path $p -Name 'InitialKeyboardIndicators' -ErrorAction SilentlyContinue).InitialKeyboardIndicators; $n = 0; try { $n = [long]$v } catch { }; $n = $n -bor 2; New-ItemProperty -Path $p -Name 'InitialKeyboardIndicators' -Value $n.ToString() -PropertyType String -Force | Out-Null }",
+    "category": "Performance",
+    "checkScript": "$ok = $true\nforeach ($p in @('HKCU:\\Control Panel\\Keyboard', 'HKU:\\.DEFAULT\\Control Panel\\Keyboard')) { $v = (Get-ItemProperty -Path $p -Name 'InitialKeyboardIndicators' -ErrorAction SilentlyContinue).InitialKeyboardIndicators; $n = 0; try { $n = [long]$v } catch { }; if (($n -band 2) -ne 2) { $ok = $false } }\nif ($ok) { exit 0 } else { exit 1 }",
+    "description": "Turns Num Lock on at the sign-in screen and after boot, on this account and the system default. Applies next time you sign in.",
+    "id": "perf.numLockBoot",
+    "name": "Num Lock on at boot",
+    "requiresReboot": false,
+    "revertScript": "$ErrorActionPreference = 'Stop'\nforeach ($p in @('HKCU:\\Control Panel\\Keyboard', 'HKU:\\.DEFAULT\\Control Panel\\Keyboard')) { $v = (Get-ItemProperty -Path $p -Name 'InitialKeyboardIndicators' -ErrorAction SilentlyContinue).InitialKeyboardIndicators; $n = 0; try { $n = [long]$v } catch { }; $n = $n -band (-bnot 2); New-ItemProperty -Path $p -Name 'InitialKeyboardIndicators' -Value $n.ToString() -PropertyType String -Force | Out-Null }"
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock",
+        "kind": "DWord",
+        "valueName": "AllowDevelopmentWithoutDevLicense"
+      }
+    ],
+    "category": "Performance",
+    "check": {
+      "data": "1",
+      "hive": "HKLM",
+      "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock",
+      "kind": "DWord",
+      "valueName": "AllowDevelopmentWithoutDevLicense"
+    },
+    "description": "Enables Developer Mode so you can install and test unsigned apps. Slightly lowers a security barrier \u2014 only enable if you develop or sideload apps.",
+    "id": "perf.devMode",
+    "name": "Developer Mode",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock",
+        "kind": "DWord",
+        "valueName": "AllowDevelopmentWithoutDevLicense"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock",
+        "kind": "DWord",
+        "valueName": "AllowAllTrustedApps"
+      }
+    ],
+    "category": "Performance",
+    "check": {
+      "data": "1",
+      "hive": "HKLM",
+      "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock",
+      "kind": "DWord",
+      "valueName": "AllowAllTrustedApps"
+    },
+    "description": "Lets you install apps from outside the Store if they're signed by a trusted certificate. Store apps are unaffected.",
+    "id": "perf.sideloadTrusted",
+    "name": "Allow sideloading trusted apps",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock",
+        "kind": "DWord",
+        "valueName": "AllowAllTrustedApps"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+        "kind": "DWord",
+        "valueName": "LongPathsEnabled"
+      }
+    ],
+    "category": "Performance",
+    "check": {
+      "data": "1",
+      "hive": "HKLM",
+      "keyPath": "SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+      "kind": "DWord",
+      "valueName": "LongPathsEnabled"
+    },
+    "description": "Removes the 260-character path limit so deeply nested files and folders work properly. Some older apps still enforce the limit themselves.",
+    "id": "perf.longPaths",
+    "name": "Enable long file paths",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+        "kind": "DWord",
+        "valueName": "LongPathsEnabled"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "kind": "DWord",
+        "valueName": "PublishUserActivities"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "kind": "DWord",
+        "valueName": "PublishUserActivitiesOnUserConsent"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "kind": "DWord",
+        "valueName": "UploadUserActivities"
+      }
+    ],
+    "category": "Privacy",
+    "check": {
+      "data": "0",
+      "hive": "HKLM",
+      "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+      "kind": "DWord",
+      "valueName": "PublishUserActivities"
+    },
+    "description": "Stops Windows recording your app activity and uploading it to Microsoft's timeline cloud. Local history is not kept either.",
+    "id": "privacy.activityHistory",
+    "name": "Disable activity history",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "kind": "DWord",
+        "valueName": "PublishUserActivities"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "kind": "DWord",
+        "valueName": "PublishUserActivitiesOnUserConsent"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "kind": "DWord",
+        "valueName": "UploadUserActivities"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting",
+        "kind": "DWord",
+        "valueName": "Disabled"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\HandwritingErrorReports",
+        "kind": "DWord",
+        "valueName": "PreventHandwritingErrorReports"
+      }
+    ],
+    "category": "Privacy",
+    "check": {
+      "data": "1",
+      "hive": "HKLM",
+      "keyPath": "SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting",
+      "kind": "DWord",
+      "valueName": "Disabled"
+    },
+    "description": "Stops Windows sending crash and handwriting error reports to Microsoft. Crash dumps on disk are untouched.",
+    "id": "privacy.errorReporting",
+    "name": "Disable error reporting",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting",
+        "kind": "DWord",
+        "valueName": "Disabled"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\HandwritingErrorReports",
+        "kind": "DWord",
+        "valueName": "PreventHandwritingErrorReports"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors",
+        "kind": "DWord",
+        "valueName": "DisableLocation"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\Maps",
+        "kind": "DWord",
+        "valueName": "AutoUpdateEnabled"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Sensor\\Permissions\\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}",
+        "kind": "DWord",
+        "valueName": "SensorPermissionState"
+      },
+      {
+        "data": "Deny",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+        "kind": "String",
+        "valueName": "Value"
+      },
+      {
+        "data": "Deny",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+        "kind": "String",
+        "valueName": "Value"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Geolocation",
+        "kind": "DWord",
+        "valueName": "Status"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Services\\lfsvc\\Service\\Configuration",
+        "kind": "DWord",
+        "valueName": "Status"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\PolicyManager\\default\\WiFi\\AllowWiFiHotSpotReporting",
+        "kind": "DWord",
+        "valueName": "Value"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\PolicyManager\\default\\WiFi\\AllowAutoConnectToWiFiSenseHotspots",
+        "kind": "DWord",
+        "valueName": "Value"
+      }
+    ],
+    "category": "Privacy",
+    "check": {
+      "data": "1",
+      "hive": "HKLM",
+      "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors",
+      "kind": "DWord",
+      "valueName": "DisableLocation"
+    },
+    "description": "Turns off location services, denies apps location access, and stops Wi-Fi Sense hotspot reporting. Maps and weather apps lose your location.",
+    "id": "privacy.locationTracking",
+    "name": "Disable location tracking",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors",
+        "kind": "DWord",
+        "valueName": "DisableLocation"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\Maps",
+        "kind": "DWord",
+        "valueName": "AutoUpdateEnabled"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Sensor\\Permissions\\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}",
+        "kind": "DWord",
+        "valueName": "SensorPermissionState"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+        "kind": "String",
+        "valueName": "Value"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+        "kind": "String",
+        "valueName": "Value"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Geolocation",
+        "kind": "DWord",
+        "valueName": "Status"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Services\\lfsvc\\Service\\Configuration",
+        "kind": "DWord",
+        "valueName": "Status"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\PolicyManager\\default\\WiFi\\AllowWiFiHotSpotReporting",
+        "kind": "DWord",
+        "valueName": "Value"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\PolicyManager\\default\\WiFi\\AllowAutoConnectToWiFiSenseHotspots",
+        "kind": "DWord",
+        "valueName": "Value"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\AppModel",
+        "kind": "DWord",
+        "valueName": "Start"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\Cellcore",
+        "kind": "DWord",
+        "valueName": "Start"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\CloudExperienceHostOobe",
+        "kind": "DWord",
+        "valueName": "Start"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\DataMarket",
+        "kind": "DWord",
+        "valueName": "Start"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\Diagtrack-Listener",
+        "kind": "DWord",
+        "valueName": "Start"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\LwtNetLog",
+        "kind": "DWord",
+        "valueName": "Start"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\SQMLogger",
+        "kind": "DWord",
+        "valueName": "Start"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\WiFiSession",
+        "kind": "DWord",
+        "valueName": "Start"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\DiagLog",
+        "kind": "DWord",
+        "valueName": "Start"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\WdiContextLog",
+        "kind": "DWord",
+        "valueName": "Start"
+      }
+    ],
+    "category": "Privacy",
+    "check": {
+      "data": "0",
+      "hive": "HKLM",
+      "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\AppModel",
+      "kind": "DWord",
+      "valueName": "Start"
+    },
+    "description": "Stops Windows' built-in diagnostic trace sessions (DiagTrack, SQM, Wi-Fi and others) from logging in the background. Needs a restart to take effect.",
+    "id": "privacy.autologgers",
+    "name": "Disable diagnostic autologgers",
+    "requiresReboot": true,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\AppModel",
+        "kind": "DWord",
+        "valueName": "Start"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\Cellcore",
+        "kind": "DWord",
+        "valueName": "Start"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\CloudExperienceHostOobe",
+        "kind": "DWord",
+        "valueName": "Start"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\DataMarket",
+        "kind": "DWord",
+        "valueName": "Start"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\Diagtrack-Listener",
+        "kind": "DWord",
+        "valueName": "Start"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\LwtNetLog",
+        "kind": "DWord",
+        "valueName": "Start"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\SQMLogger",
+        "kind": "DWord",
+        "valueName": "Start"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\WiFiSession",
+        "kind": "DWord",
+        "valueName": "Start"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\DiagLog",
+        "kind": "DWord",
+        "valueName": "Start"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\\\WdiContextLog",
+        "kind": "DWord",
+        "valueName": "Start"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\FindMyDevice",
+        "kind": "DWord",
+        "valueName": "AllowFindMyDevice"
+      }
+    ],
+    "category": "Privacy",
+    "check": {
+      "data": "0",
+      "hive": "HKLM",
+      "keyPath": "SOFTWARE\\Policies\\Microsoft\\FindMyDevice",
+      "kind": "DWord",
+      "valueName": "AllowFindMyDevice"
+    },
+    "description": "Turns off Find My Device so Windows stops reporting this PC's location to your Microsoft account. You lose the ability to locate a lost device.",
+    "id": "privacy.findMyDevice",
+    "name": "Disable Find My Device",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\FindMyDevice",
+        "kind": "DWord",
+        "valueName": "AllowFindMyDevice"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\InputPersonalization",
+        "kind": "DWord",
+        "valueName": "RestrictImplicitInkCollection"
+      },
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\InputPersonalization",
+        "kind": "DWord",
+        "valueName": "RestrictImplicitTextCollection"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\InputPersonalization\\TrainedDataStore",
+        "kind": "DWord",
+        "valueName": "HarvestContacts"
+      },
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "Control Panel\\International\\User Profile",
+        "kind": "DWord",
+        "valueName": "HttpAcceptLanguageOptOut"
+      }
+    ],
+    "category": "Privacy",
+    "check": {
+      "data": "1",
+      "hive": "HKCU",
+      "keyPath": "SOFTWARE\\Microsoft\\InputPersonalization",
+      "kind": "DWord",
+      "valueName": "RestrictImplicitInkCollection"
+    },
+    "description": "Stops Windows learning from your typing and handwriting to personalize suggestions, and stops it harvesting contacts for that. Autocorrect still works.",
+    "id": "privacy.typingPersonalization",
+    "name": "Disable typing and inking personalization",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\InputPersonalization",
+        "kind": "DWord",
+        "valueName": "RestrictImplicitInkCollection"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\InputPersonalization",
+        "kind": "DWord",
+        "valueName": "RestrictImplicitTextCollection"
+      },
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\InputPersonalization\\TrainedDataStore",
+        "kind": "DWord",
+        "valueName": "HarvestContacts"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "Control Panel\\International\\User Profile",
+        "kind": "DWord",
+        "valueName": "HttpAcceptLanguageOptOut"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "kind": "DWord",
+        "valueName": "AllowCortana"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "kind": "DWord",
+        "valueName": "AllowCloudSearch"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "kind": "DWord",
+        "valueName": "AllowCortanaAboveLock"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "kind": "DWord",
+        "valueName": "AllowSearchToUseLocation"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "kind": "DWord",
+        "valueName": "ConnectedSearchUseWeb"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+        "kind": "DWord",
+        "valueName": "CortanaConsent"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+        "kind": "DWord",
+        "valueName": "CortanaConsent2"
+      }
+    ],
+    "category": "Privacy",
+    "check": {
+      "data": "0",
+      "hive": "HKLM",
+      "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+      "kind": "DWord",
+      "valueName": "AllowCortana"
+    },
+    "description": "Turns off Cortana and cloud search hooks in Windows Search. Local search keeps working.",
+    "id": "privacy.cortana",
+    "name": "Disable Cortana search hooks",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "kind": "DWord",
+        "valueName": "AllowCortana"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "kind": "DWord",
+        "valueName": "AllowCloudSearch"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "kind": "DWord",
+        "valueName": "AllowCortanaAboveLock"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "kind": "DWord",
+        "valueName": "AllowSearchToUseLocation"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "kind": "DWord",
+        "valueName": "ConnectedSearchUseWeb"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+        "kind": "DWord",
+        "valueName": "CortanaConsent"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+        "kind": "DWord",
+        "valueName": "CortanaConsent2"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Dsh",
+        "kind": "DWord",
+        "valueName": "AllowNewsAndInterests"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Feeds",
+        "kind": "DWord",
+        "valueName": "EnableFeeds"
+      },
+      {
+        "data": "2",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Feeds",
+        "kind": "DWord",
+        "valueName": "ShellFeedsTaskbarViewMode"
+      }
+    ],
+    "category": "Privacy",
+    "check": {
+      "data": "0",
+      "hive": "HKLM",
+      "keyPath": "SOFTWARE\\Policies\\Microsoft\\Dsh",
+      "kind": "DWord",
+      "valueName": "AllowNewsAndInterests"
+    },
+    "description": "Turns off the News and Interests feed on the taskbar and its background updates. Widgets are untouched.",
+    "id": "privacy.newsInterests",
+    "name": "Disable News and Interests",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Dsh",
+        "kind": "DWord",
+        "valueName": "AllowNewsAndInterests"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Feeds",
+        "kind": "DWord",
+        "valueName": "EnableFeeds"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Feeds",
+        "kind": "DWord",
+        "valueName": "ShellFeedsTaskbarViewMode"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "kind": "DWord",
+        "valueName": "SystemPaneSuggestionsEnabled"
+      }
+    ],
+    "category": "Privacy",
+    "check": {
+      "data": "0",
+      "hive": "HKCU",
+      "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "kind": "DWord",
+      "valueName": "SystemPaneSuggestionsEnabled"
+    },
+    "description": "Stops Windows suggesting apps and features in Settings (the 'system suggestions' cards).",
+    "id": "privacy.systemSuggestions",
+    "name": "Disable Settings suggestions",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "kind": "DWord",
+        "valueName": "SystemPaneSuggestionsEnabled"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+        "kind": "DWord",
+        "valueName": "NoAutoRebootWithLoggedOnUsers"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings",
+        "kind": "DWord",
+        "valueName": "IsContinuousInnovationOptedIn"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "kind": "DWord",
+        "valueName": "ExcludeWUDriversInQualityUpdate"
+      },
+      {
+        "data": "3",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DriverSearching",
+        "kind": "DWord",
+        "valueName": "SearchOrderConfig"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\WindowsUpdate\\UpdatePolicy\\PolicyState",
+        "kind": "DWord",
+        "valueName": "ExcludeWUDrivers"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata",
+        "kind": "DWord",
+        "valueName": "PreventDeviceMetadataFromNetwork"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "kind": "DWord",
+        "valueName": "DeferFeatureUpdates"
+      },
+      {
+        "data": "365",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "kind": "DWord",
+        "valueName": "DeferFeatureUpdatesPeriodInDays"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "kind": "DWord",
+        "valueName": "DeferQualityUpdates"
+      },
+      {
+        "data": "4",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "kind": "DWord",
+        "valueName": "DeferQualityUpdatesPeriodInDays"
+      }
+    ],
+    "category": "Security",
+    "check": {
+      "data": "1",
+      "hive": "HKLM",
+      "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+      "kind": "DWord",
+      "valueName": "NoAutoRebootWithLoggedOnUsers"
+    },
+    "description": "Defers feature updates up to a year and quality updates 4 days, excludes drivers from Windows Update, and stops auto-reboots while you're signed in. You still get security updates, just later.",
+    "id": "security.windowsUpdate",
+    "name": "Configure Windows Update",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+        "kind": "DWord",
+        "valueName": "NoAutoRebootWithLoggedOnUsers"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings",
+        "kind": "DWord",
+        "valueName": "IsContinuousInnovationOptedIn"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "kind": "DWord",
+        "valueName": "ExcludeWUDriversInQualityUpdate"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DriverSearching",
+        "kind": "DWord",
+        "valueName": "SearchOrderConfig"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\WindowsUpdate\\UpdatePolicy\\PolicyState",
+        "kind": "DWord",
+        "valueName": "ExcludeWUDrivers"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata",
+        "kind": "DWord",
+        "valueName": "PreventDeviceMetadataFromNetwork"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "kind": "DWord",
+        "valueName": "DeferFeatureUpdates"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "kind": "DWord",
+        "valueName": "DeferFeatureUpdatesPeriodInDays"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "kind": "DWord",
+        "valueName": "DeferQualityUpdates"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+        "kind": "DWord",
+        "valueName": "DeferQualityUpdatesPeriodInDays"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "kind": "DWord",
+        "valueName": "DisableAIDataAnalysis"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "kind": "DWord",
+        "valueName": "AllowRecallEnablement"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "kind": "DWord",
+        "valueName": "TurnOffSavingSnapshots"
+      },
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "kind": "DWord",
+        "valueName": "DisableAIDataAnalysis"
+      },
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "kind": "DWord",
+        "valueName": "TurnOffSavingSnapshots"
+      }
+    ],
+    "category": "AI",
+    "check": {
+      "data": "1",
+      "hive": "HKLM",
+      "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+      "kind": "DWord",
+      "valueName": "DisableAIDataAnalysis"
+    },
+    "description": "Turns off Recall and its AI snapshots so Windows stops recording your screen. Already-saved snapshots are not deleted by this tweak.",
+    "id": "ai.recall",
+    "name": "Disable Recall",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "kind": "DWord",
+        "valueName": "DisableAIDataAnalysis"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "kind": "DWord",
+        "valueName": "AllowRecallEnablement"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "kind": "DWord",
+        "valueName": "TurnOffSavingSnapshots"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "kind": "DWord",
+        "valueName": "DisableAIDataAnalysis"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "kind": "DWord",
+        "valueName": "TurnOffSavingSnapshots"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "kind": "DWord",
+        "valueName": "DisableClickToDo"
+      },
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "kind": "DWord",
+        "valueName": "DisableClickToDo"
+      }
+    ],
+    "category": "AI",
+    "check": {
+      "data": "1",
+      "hive": "HKLM",
+      "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+      "kind": "DWord",
+      "valueName": "DisableClickToDo"
+    },
+    "description": "Turns off Click to Do (the AI actions popup on selected text) on Windows 11 24H2 and newer. Does nothing on older builds.",
+    "id": "ai.clickToDo",
+    "name": "Disable Click to Do",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "kind": "DWord",
+        "valueName": "DisableClickToDo"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "kind": "DWord",
+        "valueName": "DisableClickToDo"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "kind": "DWord",
+        "valueName": "CopilotCDPPageContext"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "kind": "DWord",
+        "valueName": "CopilotPageContext"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "kind": "DWord",
+        "valueName": "HubsSidebarEnabled"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "kind": "DWord",
+        "valueName": "Microsoft365CopilotChatIconEnabled"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "kind": "DWord",
+        "valueName": "EdgeEntraCopilotPageContext"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "kind": "DWord",
+        "valueName": "EdgeHistoryAISearchEnabled"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "kind": "DWord",
+        "valueName": "ComposeInlineEnabled"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "kind": "DWord",
+        "valueName": "GenAILocalFoundationalModelSettings"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "kind": "DWord",
+        "valueName": "NewTabPageBingChatEnabled"
+      }
+    ],
+    "category": "AI",
+    "check": {
+      "data": "0",
+      "hive": "HKLM",
+      "keyPath": "SOFTWARE\\Policies\\Microsoft\\Edge",
+      "kind": "DWord",
+      "valueName": "CopilotPageContext"
+    },
+    "description": "Turns off Copilot and AI features inside Edge (sidebar, history AI search, Compose, local AI model). Edge itself is untouched and keeps updating.",
+    "id": "ai.edgeAI",
+    "name": "Disable Edge AI features",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "kind": "DWord",
+        "valueName": "CopilotCDPPageContext"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "kind": "DWord",
+        "valueName": "CopilotPageContext"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "kind": "DWord",
+        "valueName": "HubsSidebarEnabled"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "kind": "DWord",
+        "valueName": "Microsoft365CopilotChatIconEnabled"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "kind": "DWord",
+        "valueName": "EdgeEntraCopilotPageContext"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "kind": "DWord",
+        "valueName": "EdgeHistoryAISearchEnabled"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "kind": "DWord",
+        "valueName": "ComposeInlineEnabled"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "kind": "DWord",
+        "valueName": "GenAILocalFoundationalModelSettings"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Edge",
+        "kind": "DWord",
+        "valueName": "NewTabPageBingChatEnabled"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+        "kind": "DWord",
+        "valueName": "DisableCocreator"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+        "kind": "DWord",
+        "valueName": "DisableGenerativeFill"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+        "kind": "DWord",
+        "valueName": "DisableImageCreator"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+        "kind": "DWord",
+        "valueName": "DisableGenerativeErase"
+      },
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+        "kind": "DWord",
+        "valueName": "DisableRemoveBackground"
+      }
+    ],
+    "category": "AI",
+    "check": {
+      "data": "1",
+      "hive": "HKLM",
+      "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+      "kind": "DWord",
+      "valueName": "DisableCocreator"
+    },
+    "description": "Turns off Cocreator, Generative Fill, Image Creator, Generative Erase and background removal in Paint. Normal painting tools are unaffected.",
+    "id": "ai.paintAI",
+    "name": "Disable Paint AI features",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+        "kind": "DWord",
+        "valueName": "DisableCocreator"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+        "kind": "DWord",
+        "valueName": "DisableGenerativeFill"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+        "kind": "DWord",
+        "valueName": "DisableImageCreator"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+        "kind": "DWord",
+        "valueName": "DisableGenerativeErase"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+        "kind": "DWord",
+        "valueName": "DisableRemoveBackground"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\WindowsNotepad",
+        "kind": "DWord",
+        "valueName": "DisableAIFeatures"
+      }
+    ],
+    "category": "AI",
+    "check": {
+      "data": "1",
+      "hive": "HKLM",
+      "keyPath": "SOFTWARE\\Policies\\WindowsNotepad",
+      "kind": "DWord",
+      "valueName": "DisableAIFeatures"
+    },
+    "description": "Turns off the AI features in Notepad (Rewrite and friends). Plain text editing is unaffected.",
+    "id": "ai.notepadAI",
+    "name": "Disable Notepad AI features",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\WindowsNotepad",
+        "kind": "DWord",
+        "valueName": "DisableAIFeatures"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+        "kind": "DWord",
+        "valueName": "TurnOffWindowsCopilot"
+      },
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+        "kind": "DWord",
+        "valueName": "TurnOffWindowsCopilot"
+      },
+      {
+        "data": "",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Blocked",
+        "kind": "String",
+        "valueName": "{CB3B0003-8088-4EDE-8769-8B354AB2FF8C}"
+      }
+    ],
+    "category": "AI",
+    "check": {
+      "data": "1",
+      "hive": "HKLM",
+      "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+      "kind": "DWord",
+      "valueName": "TurnOffWindowsCopilot"
+    },
+    "description": "Disables Copilot by policy instead of just hiding its button. Copilot is not uninstalled and can be re-enabled by reverting this.",
+    "id": "ai.copilotPolicy",
+    "name": "Disable Copilot (policy)",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+        "kind": "DWord",
+        "valueName": "TurnOffWindowsCopilot"
+      },
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+        "kind": "DWord",
+        "valueName": "TurnOffWindowsCopilot"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Blocked",
+        "kind": "String",
+        "valueName": "{CB3B0003-8088-4EDE-8769-8B354AB2FF8C}"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+        "kind": "DWord",
+        "valueName": "HiberbootEnabled"
+      }
+    ],
+    "category": "Power",
+    "check": {
+      "data": "0",
+      "hive": "HKLM",
+      "keyPath": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+      "kind": "DWord",
+      "valueName": "HiberbootEnabled"
+    },
+    "description": "Turns off Fast Startup without removing hibernation, so shutdowns are full shutdowns and hiberfil.sys stays. Fixes some driver and dual-boot quirks.",
+    "id": "power.fastStartup",
+    "name": "Disable Fast Startup (keep hibernation)",
+    "requiresReboot": true,
+    "revert": [
+      {
+        "data": "1",
+        "hive": "HKLM",
+        "keyPath": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+        "kind": "DWord",
+        "valueName": "HiberbootEnabled"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
+        "kind": "DWord",
+        "valueName": "ACSettingIndex"
+      },
+      {
+        "data": "0",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
+        "kind": "DWord",
+        "valueName": "DCSettingIndex"
+      }
+    ],
+    "category": "Power",
+    "check": {
+      "data": "0",
+      "hive": "HKLM",
+      "keyPath": "SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
+      "kind": "DWord",
+      "valueName": "ACSettingIndex"
+    },
+    "description": "Stops the PC using Wi-Fi while in Modern Standby, so a laptop truly sleeps instead of sipping battery for network tasks. Windows 11 laptops only.",
+    "id": "power.modernStandbyNet",
+    "name": "Disable Modern Standby networking",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
+        "kind": "DWord",
+        "valueName": "ACSettingIndex"
+      },
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
+        "kind": "DWord",
+        "valueName": "DCSettingIndex"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "34",
+        "hive": "HKCU",
+        "keyPath": "Control Panel\\Accessibility\\ToggleKeys",
+        "kind": "String",
+        "valueName": "Flags"
+      }
+    ],
+    "category": "Gaming",
+    "check": {
+      "data": "34",
+      "hive": "HKCU",
+      "keyPath": "Control Panel\\Accessibility\\ToggleKeys",
+      "kind": "String",
+      "valueName": "Flags"
+    },
+    "description": "Stops the Toggle Keys popup interrupting gameplay when you hold Num Lock for 5 seconds.",
+    "id": "gaming.toggleKeys",
+    "name": "Disable Toggle Keys prompt",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": "58",
+        "hive": "HKCU",
+        "keyPath": "Control Panel\\Accessibility\\ToggleKeys",
+        "kind": "String",
+        "valueName": "Flags"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "System\\GameConfigStore",
+        "kind": "DWord",
+        "valueName": "GameBarEnabled"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\GameBar",
+        "kind": "DWord",
+        "valueName": "ShowStartupPanel"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\GameBar",
+        "kind": "DWord",
+        "valueName": "UseNexusForGameBarEnabled"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\GameBar",
+        "kind": "DWord",
+        "valueName": "GamePanelStartupTipIndex"
+      }
+    ],
+    "category": "Gaming",
+    "check": {
+      "data": "0",
+      "hive": "HKCU",
+      "keyPath": "System\\GameConfigStore",
+      "kind": "DWord",
+      "valueName": "GameBarEnabled"
+    },
+    "description": "Turns off the Xbox Game Bar overlay. Game Bar is not uninstalled \u2014 revert this to turn it back on. Background recording is a separate tweak.",
+    "id": "gaming.gameBarOff",
+    "name": "Disable Game Bar",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "System\\GameConfigStore",
+        "kind": "DWord",
+        "valueName": "GameBarEnabled"
+      },
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\GameBar",
+        "kind": "DWord",
+        "valueName": "ShowStartupPanel"
+      },
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\GameBar",
+        "kind": "DWord",
+        "valueName": "UseNexusForGameBarEnabled"
+      },
+      {
+        "data": "3",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\GameBar",
+        "kind": "DWord",
+        "valueName": "GamePanelStartupTipIndex"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "kind": "DWord",
+        "valueName": "ShowSecondsInSystemClock"
+      }
+    ],
+    "category": "Taskbar",
+    "check": {
+      "data": "1",
+      "hive": "HKCU",
+      "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "kind": "DWord",
+      "valueName": "ShowSecondsInSystemClock"
+    },
+    "description": "Adds seconds to the clock in the taskbar.",
+    "id": "customize.clockSeconds",
+    "name": "Show seconds in the taskbar clock",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "kind": "DWord",
+        "valueName": "ShowSecondsInSystemClock"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "kind": "DWord",
+        "valueName": "LastActiveClick"
+      }
+    ],
+    "category": "Taskbar",
+    "check": {
+      "data": "1",
+      "hive": "HKCU",
+      "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "kind": "DWord",
+      "valueName": "LastActiveClick"
+    },
+    "description": "Clicking a grouped taskbar button jumps straight to the last active window instead of showing thumbnails.",
+    "id": "customize.lastActiveClick",
+    "name": "Taskbar last-active-click",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "kind": "DWord",
+        "valueName": "LastActiveClick"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "kind": "DWord",
+        "valueName": "IsBatteryPercentageEnabled"
+      }
+    ],
+    "category": "Taskbar",
+    "check": {
+      "data": "1",
+      "hive": "HKCU",
+      "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "kind": "DWord",
+      "valueName": "IsBatteryPercentageEnabled"
+    },
+    "description": "Shows the battery percentage next to the battery icon in the taskbar. Windows 11 only.",
+    "id": "customize.batteryPct",
+    "name": "Show battery percentage",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "kind": "DWord",
+        "valueName": "IsBatteryPercentageEnabled"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+        "kind": "DWord",
+        "valueName": "HideSCAMeetNow"
+      }
+    ],
+    "category": "Taskbar",
+    "check": {
+      "data": "1",
+      "hive": "HKCU",
+      "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+      "kind": "DWord",
+      "valueName": "HideSCAMeetNow"
+    },
+    "description": "Removes the Meet Now button from the taskbar.",
+    "id": "customize.hideMeetNow",
+    "name": "Hide the Meet Now button",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+        "kind": "DWord",
+        "valueName": "HideSCAMeetNow"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+        "kind": "DWord",
+        "valueName": "ToastEnabled"
+      },
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+        "kind": "DWord",
+        "valueName": "LockScreenToastEnabled"
+      }
+    ],
+    "category": "Taskbar",
+    "check": {
+      "data": "0",
+      "hive": "HKCU",
+      "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+      "kind": "DWord",
+      "valueName": "ToastEnabled"
+    },
+    "description": "Turns off Windows toast notifications, including on the lock screen. App notifications stop appearing.",
+    "id": "customize.noToastNotifs",
+    "name": "Disable toast notifications",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+        "kind": "DWord",
+        "valueName": "ToastEnabled"
+      },
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+        "kind": "DWord",
+        "valueName": "LockScreenToastEnabled"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "kind": "DWord",
+        "valueName": "UseCompactMode"
+      }
+    ],
+    "category": "Explorer",
+    "check": {
+      "data": "1",
+      "hive": "HKCU",
+      "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "kind": "DWord",
+      "valueName": "UseCompactMode"
+    },
+    "description": "Uses the tighter Windows 10-style spacing in File Explorer. Windows 11 only.",
+    "id": "customize.compactMode",
+    "name": "Compact view in File Explorer",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "kind": "DWord",
+        "valueName": "UseCompactMode"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "kind": "DWord",
+        "valueName": "AutoCheckSelect"
+      }
+    ],
+    "category": "Explorer",
+    "check": {
+      "data": "1",
+      "hive": "HKCU",
+      "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "kind": "DWord",
+      "valueName": "AutoCheckSelect"
+    },
+    "description": "Shows checkboxes next to files and folders so you can select several with the mouse.",
+    "id": "customize.itemCheckboxes",
+    "name": "Item checkboxes in File Explorer",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "kind": "DWord",
+        "valueName": "AutoCheckSelect"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Clipboard",
+        "kind": "DWord",
+        "valueName": "EnableClipboardHistory"
+      }
+    ],
+    "category": "Explorer",
+    "check": {
+      "data": "1",
+      "hive": "HKCU",
+      "keyPath": "SOFTWARE\\Microsoft\\Clipboard",
+      "kind": "DWord",
+      "valueName": "EnableClipboardHistory"
+    },
+    "description": "Turns on clipboard history so Win+V shows past copies instead of just the latest one.",
+    "id": "customize.clipboardHistory",
+    "name": "Enable clipboard history",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Clipboard",
+        "kind": "DWord",
+        "valueName": "EnableClipboardHistory"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "kind": "DWord",
+        "valueName": "DisallowShaking"
+      }
+    ],
+    "category": "Explorer",
+    "check": {
+      "data": "1",
+      "hive": "HKCU",
+      "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "kind": "DWord",
+      "valueName": "DisallowShaking"
+    },
+    "description": "Stops grabbing a window's title bar and shaking it from minimizing everything else.",
+    "id": "customize.noWindowShake",
+    "name": "Disable window shake (Aero Shake)",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "kind": "DWord",
+        "valueName": "DisallowShaking"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "kind": "DWord",
+        "valueName": "ShowSyncProviderNotifications"
+      }
+    ],
+    "category": "Explorer",
+    "check": {
+      "data": "0",
+      "hive": "HKCU",
+      "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "kind": "DWord",
+      "valueName": "ShowSyncProviderNotifications"
+    },
+    "description": "Stops OneDrive and other sync providers popping up notifications in File Explorer.",
+    "id": "customize.noSyncNotifs",
+    "name": "Disable Explorer sync notifications",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "kind": "DWord",
+        "valueName": "ShowSyncProviderNotifications"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+        "kind": "DWord",
+        "valueName": "{20D04FE0-3AEA-1069-A2D8-08002B30309D}"
+      }
+    ],
+    "category": "Explorer",
+    "check": {
+      "data": "0",
+      "hive": "HKCU",
+      "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+      "kind": "DWord",
+      "valueName": "{20D04FE0-3AEA-1069-A2D8-08002B30309D}"
+    },
+    "description": "Puts the This PC icon on the desktop.",
+    "id": "customize.desktopThisPC",
+    "name": "Show This PC on the desktop",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+        "kind": "DWord",
+        "valueName": "{20D04FE0-3AEA-1069-A2D8-08002B30309D}"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+        "kind": "DWord",
+        "valueName": "{645FF040-5081-101B-9F08-00AA002F954E}"
+      }
+    ],
+    "category": "Explorer",
+    "check": {
+      "data": "0",
+      "hive": "HKCU",
+      "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+      "kind": "DWord",
+      "valueName": "{645FF040-5081-101B-9F08-00AA002F954E}"
+    },
+    "description": "Puts the Recycle Bin icon on the desktop (it is shown by default; reverting restores that).",
+    "id": "customize.desktopRecycleBin",
+    "name": "Show Recycle Bin on the desktop",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+        "kind": "DWord",
+        "valueName": "{645FF040-5081-101B-9F08-00AA002F954E}"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+        "kind": "DWord",
+        "valueName": "{59031a47-3f72-44a7-89c5-5595fe6b30ee}"
+      }
+    ],
+    "category": "Explorer",
+    "check": {
+      "data": "0",
+      "hive": "HKCU",
+      "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+      "kind": "DWord",
+      "valueName": "{59031a47-3f72-44a7-89c5-5595fe6b30ee}"
+    },
+    "description": "Puts your user folder (Documents, Downloads, etc.) on the desktop.",
+    "id": "customize.desktopUserFiles",
+    "name": "Show your user folder on the desktop",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+        "kind": "DWord",
+        "valueName": "{59031a47-3f72-44a7-89c5-5595fe6b30ee}"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+        "kind": "DWord",
+        "valueName": "{F02C1A0D-BE21-4350-88B0-7367FC96EF3C}"
+      }
+    ],
+    "category": "Explorer",
+    "check": {
+      "data": "0",
+      "hive": "HKCU",
+      "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+      "kind": "DWord",
+      "valueName": "{F02C1A0D-BE21-4350-88B0-7367FC96EF3C}"
+    },
+    "description": "Puts the Network icon on the desktop.",
+    "id": "customize.desktopNetwork",
+    "name": "Show Network on the desktop",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+        "kind": "DWord",
+        "valueName": "{F02C1A0D-BE21-4350-88B0-7367FC96EF3C}"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "0",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+        "kind": "DWord",
+        "valueName": "{5399E694-6CE5-4D6C-8FCE-1D8870FDCBA0}"
+      }
+    ],
+    "category": "Explorer",
+    "check": {
+      "data": "0",
+      "hive": "HKCU",
+      "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+      "kind": "DWord",
+      "valueName": "{5399E694-6CE5-4D6C-8FCE-1D8870FDCBA0}"
+    },
+    "description": "Puts the Control Panel icon on the desktop.",
+    "id": "customize.desktopControlPanel",
+    "name": "Show Control Panel on the desktop",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+        "kind": "DWord",
+        "valueName": "{5399E694-6CE5-4D6C-8FCE-1D8870FDCBA0}"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "%windir%\\System32\\shell32.dll,-50",
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Shell Icons",
+        "kind": "String",
+        "valueName": "29"
+      }
+    ],
+    "category": "Explorer",
+    "check": {
+      "data": "%windir%\\System32\\shell32.dll,-50",
+      "hive": "HKLM",
+      "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Shell Icons",
+      "kind": "String",
+      "valueName": "29"
+    },
+    "description": "Removes the little arrow overlay on desktop shortcuts by pointing it at a blank icon in shell32. Takes effect after Explorer restarts.",
+    "id": "customize.noShortcutArrow",
+    "name": "Remove shortcut arrow overlay",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKLM",
+        "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Shell Icons",
+        "kind": "String",
+        "valueName": "29"
+      }
+    ]
+  },
+  {
+    "apply": [
+      {
+        "data": "1",
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+        "kind": "DWord",
+        "valueName": "HideRecommendedSection"
+      }
+    ],
+    "category": "Start",
+    "check": {
+      "data": "1",
+      "hive": "HKCU",
+      "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+      "kind": "DWord",
+      "valueName": "HideRecommendedSection"
+    },
+    "description": "Hides the Recommended section from the Start menu. Windows 11 only.",
+    "id": "customize.noStartRecommended",
+    "name": "Hide Recommended in Start",
+    "requiresReboot": false,
+    "revert": [
+      {
+        "data": null,
+        "hive": "HKCU",
+        "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+        "kind": "DWord",
+        "valueName": "HideRecommendedSection"
+      }
+    ]
+  },
+  {
+    "applyScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_1002') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nif ($keys.Count -eq 0) { throw 'No AMD GPU found (or its display class key could not be resolved).' }\nforeach ($k in $keys) { New-ItemProperty -Path $k -Name 'EnableULPS' -Value 0 -PropertyType DWord -Force | Out-Null }",
+    "category": "GPU",
+    "checkScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_1002') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nif ($keys.Count -eq 0) { exit 1 }\nforeach ($k in $keys) { $v = Get-ItemProperty -Path $k -Name 'EnableULPS' -ErrorAction SilentlyContinue; if (-not $v -or $v.EnableULPS -ne 0) { exit 1 } }\nexit 0",
+    "description": "Stops the AMD driver putting the second GPU to sleep (Ultra Low Power State). Can fix stutter and wake-up lag on multi-GPU systems. AMD GPUs only.",
+    "id": "gpu.amdUlps",
+    "name": "AMD: Disable ULPS",
+    "requiresReboot": true,
+    "revertScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_1002') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nforeach ($k in $keys) { Remove-ItemProperty -Path $k -Name 'EnableULPS' -ErrorAction SilentlyContinue }"
+  },
+  {
+    "applyScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_1002') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nif ($keys.Count -eq 0) { throw 'No AMD GPU found (or its display class key could not be resolved).' }\nforeach ($k in $keys) { New-ItemProperty -Path $k -Name 'DisablePowerGating' -Value 1 -PropertyType DWord -Force | Out-Null }\nforeach ($k in $keys) { New-ItemProperty -Path $k -Name 'PP_GPUPowerDownEnabled' -Value 0 -PropertyType DWord -Force | Out-Null }\nforeach ($k in $keys) { New-ItemProperty -Path $k -Name 'DisableDynamicPstate' -Value 1 -PropertyType DWord -Force | Out-Null }",
+    "category": "GPU",
+    "checkScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_1002') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nif ($keys.Count -eq 0) { exit 1 }\nforeach ($k in $keys) { $v = Get-ItemProperty -Path $k -Name 'DisablePowerGating' -ErrorAction SilentlyContinue; if (-not $v -or $v.DisablePowerGating -ne 1) { exit 1 } }\nforeach ($k in $keys) { $v = Get-ItemProperty -Path $k -Name 'PP_GPUPowerDownEnabled' -ErrorAction SilentlyContinue; if (-not $v -or $v.PP_GPUPowerDownEnabled -ne 0) { exit 1 } }\nforeach ($k in $keys) { $v = Get-ItemProperty -Path $k -Name 'DisableDynamicPstate' -ErrorAction SilentlyContinue; if (-not $v -or $v.DisableDynamicPstate -ne 1) { exit 1 } }\nexit 0",
+    "description": "Stops the AMD driver power-gating the GPU between frames. Can smooth out stutter at the cost of more power. AMD GPUs only.",
+    "id": "gpu.amdPowerGating",
+    "name": "AMD: Disable GPU power gating",
+    "requiresReboot": true,
+    "revertScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_1002') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nforeach ($k in $keys) { Remove-ItemProperty -Path $k -Name 'DisablePowerGating' -ErrorAction SilentlyContinue }\nforeach ($k in $keys) { Remove-ItemProperty -Path $k -Name 'PP_GPUPowerDownEnabled' -ErrorAction SilentlyContinue }\nforeach ($k in $keys) { Remove-ItemProperty -Path $k -Name 'DisableDynamicPstate' -ErrorAction SilentlyContinue }"
+  },
+  {
+    "applyScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_1002') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nif ($keys.Count -eq 0) { throw 'No AMD GPU found (or its display class key could not be resolved).' }\nforeach ($k in $keys) { New-ItemProperty -Path $k -Name 'DisableVCEPowerGating' -Value 1 -PropertyType DWord -Force | Out-Null }\nforeach ($k in $keys) { New-ItemProperty -Path $k -Name 'DisableVceClockGating' -Value 1 -PropertyType DWord -Force | Out-Null }\nforeach ($k in $keys) { New-ItemProperty -Path $k -Name 'EnableUvdClockGating' -Value 0 -PropertyType DWord -Force | Out-Null }\nforeach ($k in $keys) { New-ItemProperty -Path $k -Name 'EnableVceSwClockGating' -Value 0 -PropertyType DWord -Force | Out-Null }",
+    "category": "GPU",
+    "checkScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_1002') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nif ($keys.Count -eq 0) { exit 1 }\nforeach ($k in $keys) { $v = Get-ItemProperty -Path $k -Name 'DisableVCEPowerGating' -ErrorAction SilentlyContinue; if (-not $v -or $v.DisableVCEPowerGating -ne 1) { exit 1 } }\nforeach ($k in $keys) { $v = Get-ItemProperty -Path $k -Name 'DisableVceClockGating' -ErrorAction SilentlyContinue; if (-not $v -or $v.DisableVceClockGating -ne 1) { exit 1 } }\nforeach ($k in $keys) { $v = Get-ItemProperty -Path $k -Name 'EnableUvdClockGating' -ErrorAction SilentlyContinue; if (-not $v -or $v.EnableUvdClockGating -ne 0) { exit 1 } }\nforeach ($k in $keys) { $v = Get-ItemProperty -Path $k -Name 'EnableVceSwClockGating' -ErrorAction SilentlyContinue; if (-not $v -or $v.EnableVceSwClockGating -ne 0) { exit 1 } }\nexit 0",
+    "description": "Stops the AMD driver clock-gating the video encode/decode blocks. Can fix stutter in video playback and recording. AMD GPUs only.",
+    "id": "gpu.amdVideoClockGating",
+    "name": "AMD: Disable video clock gating",
+    "requiresReboot": true,
+    "revertScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_1002') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nforeach ($k in $keys) { Remove-ItemProperty -Path $k -Name 'DisableVCEPowerGating' -ErrorAction SilentlyContinue }\nforeach ($k in $keys) { Remove-ItemProperty -Path $k -Name 'DisableVceClockGating' -ErrorAction SilentlyContinue }\nforeach ($k in $keys) { Remove-ItemProperty -Path $k -Name 'EnableUvdClockGating' -ErrorAction SilentlyContinue }\nforeach ($k in $keys) { Remove-ItemProperty -Path $k -Name 'EnableVceSwClockGating' -ErrorAction SilentlyContinue }"
+  },
+  {
+    "applyScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_1002') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nif ($keys.Count -eq 0) { throw 'No AMD GPU found (or its display class key could not be resolved).' }\nforeach ($k in $keys) { New-ItemProperty -Path $k -Name 'EnableAspmL0s' -Value 0 -PropertyType DWord -Force | Out-Null }\nforeach ($k in $keys) { New-ItemProperty -Path $k -Name 'EnableAspmL1' -Value 0 -PropertyType DWord -Force | Out-Null }",
+    "category": "GPU",
+    "checkScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_1002') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nif ($keys.Count -eq 0) { exit 1 }\nforeach ($k in $keys) { $v = Get-ItemProperty -Path $k -Name 'EnableAspmL0s' -ErrorAction SilentlyContinue; if (-not $v -or $v.EnableAspmL0s -ne 0) { exit 1 } }\nforeach ($k in $keys) { $v = Get-ItemProperty -Path $k -Name 'EnableAspmL1' -ErrorAction SilentlyContinue; if (-not $v -or $v.EnableAspmL1 -ne 0) { exit 1 } }\nexit 0",
+    "description": "Turns off PCIe Active State Power Management on the AMD GPU so the link never downshifts. Can reduce latency spikes. AMD GPUs only.",
+    "id": "gpu.amdAspm",
+    "name": "AMD: Disable GPU ASPM",
+    "requiresReboot": true,
+    "revertScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_1002') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nforeach ($k in $keys) { Remove-ItemProperty -Path $k -Name 'EnableAspmL0s' -ErrorAction SilentlyContinue }\nforeach ($k in $keys) { Remove-ItemProperty -Path $k -Name 'EnableAspmL1' -ErrorAction SilentlyContinue }"
+  },
+  {
+    "applyScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_10DE') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nif ($keys.Count -eq 0) { throw 'No NVIDIA GPU found (or its display class key could not be resolved).' }\nforeach ($k in $keys) { New-ItemProperty -Path $k -Name 'DisableDynamicPstate' -Value 1 -PropertyType DWord -Force | Out-Null }",
+    "category": "GPU",
+    "checkScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_10DE') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nif ($keys.Count -eq 0) { exit 1 }\nforeach ($k in $keys) { $v = Get-ItemProperty -Path $k -Name 'DisableDynamicPstate' -ErrorAction SilentlyContinue; if (-not $v -or $v.DisableDynamicPstate -ne 1) { exit 1 } }\nexit 0",
+    "description": "Stops the NVIDIA driver switching power states dynamically, so the GPU stays at a steady clock. Can smooth out stutter at the cost of more power. NVIDIA GPUs only.",
+    "id": "gpu.nvidiaDynPstate",
+    "name": "NVIDIA: Disable dynamic p-state",
+    "requiresReboot": true,
+    "revertScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_10DE') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nforeach ($k in $keys) { Remove-ItemProperty -Path $k -Name 'DisableDynamicPstate' -ErrorAction SilentlyContinue }"
+  },
+  {
+    "applyScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_10DE') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nif ($keys.Count -eq 0) { throw 'No NVIDIA GPU found (or its display class key could not be resolved).' }\nforeach ($k in $keys) { New-ItemProperty -Path $k -Name 'DisableASyncPstates' -Value 1 -PropertyType DWord -Force | Out-Null }",
+    "category": "GPU",
+    "checkScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_10DE') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nif ($keys.Count -eq 0) { exit 1 }\nforeach ($k in $keys) { $v = Get-ItemProperty -Path $k -Name 'DisableASyncPstates' -ErrorAction SilentlyContinue; if (-not $v -or $v.DisableASyncPstates -ne 1) { exit 1 } }\nexit 0",
+    "description": "Stops the NVIDIA driver changing power states asynchronously. Can reduce frame-time spikes. NVIDIA GPUs only.",
+    "id": "gpu.nvidiaAsyncPstates",
+    "name": "NVIDIA: Disable async p-states",
+    "requiresReboot": true,
+    "revertScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_10DE') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nforeach ($k in $keys) { Remove-ItemProperty -Path $k -Name 'DisableASyncPstates' -ErrorAction SilentlyContinue }"
+  },
+  {
+    "applyScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_8086') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nif ($keys.Count -eq 0) { throw 'No Intel GPU found (or its display class key could not be resolved).' }\nforeach ($k in $keys) { New-ItemProperty -Path $k -Name 'Display1_DisableAsyncFlips' -Value 1 -PropertyType DWord -Force | Out-Null }",
+    "category": "GPU",
+    "checkScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_8086') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nif ($keys.Count -eq 0) { exit 1 }\nforeach ($k in $keys) { $v = Get-ItemProperty -Path $k -Name 'Display1_DisableAsyncFlips' -ErrorAction SilentlyContinue; if (-not $v -or $v.Display1_DisableAsyncFlips -ne 1) { exit 1 } }\nexit 0",
+    "description": "Turns off asynchronous flips on Intel graphics. Can fix flicker and stutter in some games. Intel GPUs only.",
+    "id": "gpu.intelAsyncFlips",
+    "name": "Intel: Disable async flips",
+    "requiresReboot": true,
+    "revertScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_8086') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nforeach ($k in $keys) { Remove-ItemProperty -Path $k -Name 'Display1_DisableAsyncFlips' -ErrorAction SilentlyContinue }"
+  },
+  {
+    "applyScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_8086') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nif ($keys.Count -eq 0) { throw 'No Intel GPU found (or its display class key could not be resolved).' }\nforeach ($k in $keys) { New-ItemProperty -Path $k -Name 'AdaptiveVsyncEnable' -Value 0 -PropertyType DWord -Force | Out-Null }",
+    "category": "GPU",
+    "checkScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_8086') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nif ($keys.Count -eq 0) { exit 1 }\nforeach ($k in $keys) { $v = Get-ItemProperty -Path $k -Name 'AdaptiveVsyncEnable' -ErrorAction SilentlyContinue; if (-not $v -or $v.AdaptiveVsyncEnable -ne 0) { exit 1 } }\nexit 0",
+    "description": "Turns off adaptive vsync on Intel graphics so the driver stops adjusting sync to the frame rate. Intel GPUs only.",
+    "id": "gpu.intelAdaptiveVsync",
+    "name": "Intel: Disable adaptive vsync",
+    "requiresReboot": true,
+    "revertScript": "$ErrorActionPreference = 'Stop'\n$guid = '{4d36e968-e325-11ce-bfc1-08002be10318}'\n$keys = @()\nforeach ($v in Get-CimInstance Win32_VideoController -ErrorAction Stop) {\nif ($v.PNPDeviceID -notmatch 'VEN_8086') { continue }\n$drv = (Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\$($v.PNPDeviceID)\" -Name Driver -ErrorAction SilentlyContinue).Driver\nif (-not $drv) { continue }\n$p = $drv -split '\\\\', 2\nif ($p.Count -ne 2 -or $p[0] -ne $guid -or $p[1] -notmatch '^\\d{4}$') { continue }\n$keys += \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\$guid\\$($p[1])\"\n}\nforeach ($k in $keys) { Remove-ItemProperty -Path $k -Name 'AdaptiveVsyncEnable' -ErrorAction SilentlyContinue }"
   }
 ]

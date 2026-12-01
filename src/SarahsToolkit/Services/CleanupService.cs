@@ -93,11 +93,12 @@ namespace SarahsToolkit.Services
 
                     try
                     {
+                        var exclude = ResolveExcludeDirs(cat);
                         foreach (var rawPath in cat.Paths)
                         {
                             foreach (var search in ResolveSearchPaths(rawPath))
                             {
-                                foreach (var file in SafeEnumerateFiles(search.Dir, search.Pattern))
+                                foreach (var file in SafeEnumerateFiles(search.Dir, search.Pattern, exclude))
                                 {
                                     ct.ThrowIfCancellationRequested();
                                     try
@@ -119,6 +120,13 @@ namespace SarahsToolkit.Services
                                     }
                                 }
                             }
+                        }
+                        // Prune the empty folders the clean left behind,
+                        // deepest first — the cleaned roots themselves stay.
+                        foreach (var rawPath in cat.Paths)
+                        {
+                            foreach (var search in ResolveSearchPaths(rawPath))
+                                DeleteEmptyDirectories(search.Dir, exclude);
                         }
                     }
                     finally
@@ -180,11 +188,12 @@ namespace SarahsToolkit.Services
             if (cat.Special == "recyclebin") return (0, 0);
             long total = 0;
             long files = 0;
+            var exclude = ResolveExcludeDirs(cat);
             foreach (var rawPath in cat.Paths)
             {
                 foreach (var search in ResolveSearchPaths(rawPath))
                 {
-                    foreach (var file in SafeEnumerateFiles(search.Dir, search.Pattern))
+                    foreach (var file in SafeEnumerateFiles(search.Dir, search.Pattern, exclude))
                     {
                         try { total += new FileInfo(file).Length; files++; }
                         catch { }
@@ -258,7 +267,8 @@ namespace SarahsToolkit.Services
         // a cycle terminates instead of looping forever.
         private const int MaxEnumerateDepth = 32;
 
-        private static IEnumerable<string> SafeEnumerateFiles(string dir, string pattern)
+        private static IEnumerable<string> SafeEnumerateFiles(string dir, string pattern,
+            HashSet<string> exclude = null)
         {
             var stack = new Stack<(string Dir, int Depth)>();
             stack.Push((dir, 0));
@@ -278,9 +288,71 @@ namespace SarahsToolkit.Services
                     bool isReparse = false;
                     try { isReparse = (File.GetAttributes(d) & FileAttributes.ReparsePoint) != 0; }
                     catch { continue; }
-                    if (!isReparse) stack.Push((d, depth + 1));
+                    if (isReparse) continue;
+                    if (exclude != null && exclude.Contains(NormalizeDir(d))) continue;
+                    stack.Push((d, depth + 1));
                 }
             }
+        }
+
+        /// <summary>
+        /// Deletes directories left empty by a clean, deepest first, so a
+        /// cleaned tree doesn't leave a skeleton of empty folders behind.
+        /// Never deletes the cleaned root itself, reparse points, or
+        /// excluded directories (e.g. %TEMP%\.net).
+        /// </summary>
+        private static void DeleteEmptyDirectories(string root, HashSet<string> exclude)
+        {
+            var dirs = new List<string>();
+            var stack = new Stack<(string Dir, int Depth)>();
+            stack.Push((root, 0));
+            while (stack.Count > 0)
+            {
+                var (current, depth) = stack.Pop();
+                if (depth > MaxEnumerateDepth) continue;
+                string[] subdirs = Array.Empty<string>();
+                try { subdirs = Directory.GetDirectories(current); }
+                catch { }
+                foreach (var d in subdirs)
+                {
+                    bool isReparse = false;
+                    try { isReparse = (File.GetAttributes(d) & FileAttributes.ReparsePoint) != 0; }
+                    catch { continue; }
+                    if (isReparse) continue;
+                    if (exclude != null && exclude.Contains(NormalizeDir(d))) continue;
+                    dirs.Add(d);
+                    stack.Push((d, depth + 1));
+                }
+            }
+            // Deepest first: children are longer paths than their parents.
+            dirs.Sort((a, b) => b.Length.CompareTo(a.Length));
+            foreach (var d in dirs)
+            {
+                try
+                {
+                    if (Directory.Exists(d) && Directory.GetFileSystemEntries(d).Length == 0)
+                        Directory.Delete(d);
+                }
+                catch { }
+            }
+        }
+
+        private static string NormalizeDir(string dir)
+        {
+            try { return Path.GetFullPath(dir).TrimEnd('\\'); }
+            catch { return dir.TrimEnd('\\'); }
+        }
+
+        private static HashSet<string> ResolveExcludeDirs(CleanupCategory cat)
+        {
+            var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (cat.ExcludeDirs == null) return set;
+            foreach (var raw in cat.ExcludeDirs)
+            {
+                try { set.Add(NormalizeDir(Environment.ExpandEnvironmentVariables(raw))); }
+                catch { }
+            }
+            return set;
         }
     }
 }

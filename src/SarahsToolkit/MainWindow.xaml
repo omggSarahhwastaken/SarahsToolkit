@@ -960,10 +960,30 @@
                                         <Button Content="Driver versions" Width="120" Margin="0,0,8,8" Click="DriverVersions_Click"/>
                                     </WrapPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                                        <TextBlock Text="Disable startup entries (e.g. 0,2,3):" VerticalAlignment="Center"
+                                        <TextBlock Text="Startup entries (e.g. 0,2,3):" VerticalAlignment="Center"
                                                    Foreground="{StaticResource DkMutedBrush}"/>
                                         <TextBox x:Name="StartupIndicesBox" Width="140" Margin="8,0,8,0" VerticalAlignment="Center"/>
-                                        <Button Content="Disable" Width="80" Click="DisableStartup_Click"/>
+                                        <Button Content="Disable" Width="80" Margin="0,0,8,0" Click="DisableStartup_Click"/>
+                                        <Button Content="Restore" Width="80" Margin="0,0,8,0" Click="RestoreStartup_Click"/>
+                                        <Button Content="Open location" Width="100" Click="OpenStartupLocation_Click"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </GroupBox>
+                            <GroupBox Header="Scheduled tasks" Margin="0,0,0,10" Padding="10">
+                                <StackPanel>
+                                    <WrapPanel>
+                                        <Button Content="List tasks" Width="110" Margin="0,0,8,8" Click="ScheduledTasks_Click"/>
+                                        <TextBlock Text="Shows every scheduled task with its state, last run and next run. Disabling is reversible; deleting is not."
+                                                   VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource DkMutedBrush}"/>
+                                    </WrapPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                        <TextBlock Text="Tasks (e.g. 0,2,3):" VerticalAlignment="Center"
+                                                   Foreground="{StaticResource DkMutedBrush}"/>
+                                        <TextBox x:Name="ScheduledTaskIndicesBox" Width="140" Margin="8,0,8,0" VerticalAlignment="Center"/>
+                                        <Button Content="Enable" Width="80" Margin="0,0,8,0" Click="EnableScheduledTasks_Click"/>
+                                        <Button Content="Disable" Width="80" Margin="0,0,8,0" Click="DisableScheduledTasks_Click"/>
+                                        <Button Content="Run" Width="60" Margin="0,0,8,0" Click="RunScheduledTask_Click"/>
+                                        <Button Content="Delete" Width="80" Click="DeleteScheduledTask_Click"/>
                                     </StackPanel>
                                 </StackPanel>
                             </GroupBox>

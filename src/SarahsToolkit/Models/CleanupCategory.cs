@@ -12,5 +12,8 @@ namespace SarahsToolkit.Models
         public string Special { get; set; } // "recyclebin" or null
         public List<string> StopServices { get; set; } = new List<string>();
         public List<string> StartServices { get; set; } = new List<string>();
+        // Directories under a cleaned path that are never scanned or
+        // deleted (e.g. %TEMP%\.net, which the .NET runtime uses live).
+        public List<string> ExcludeDirs { get; set; } = new List<string>();
     }
 }

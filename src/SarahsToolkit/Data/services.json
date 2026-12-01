@@ -190,5 +190,197 @@
     "displayName": "Payments and NFC/SE Manager",
     "description": "Handles NFC tap-to-pay and secure elements on the PC.",
     "impact": "NFC payments from the PC stop. Most desktops don't have NFC anyway."
+  },
+  {
+    "name": "AJRouter",
+    "displayName": "AllJoyn Router",
+    "description": "Routes messages for AllJoyn, an old IoT protocol for smart devices to talk to each other.",
+    "impact": "AllJoyn-based smart devices and apps stop working. Irrelevant on most home PCs."
+  },
+  {
+    "name": "AppVClient",
+    "displayName": "App-V Client",
+    "description": "Runs Microsoft Application Virtualization (App-V) apps \u2014 virtualized apps streamed from a server.",
+    "impact": "Virtualized App-V apps won't run. Irrelevant on a home PC."
+  },
+  {
+    "name": "AssignedAccessManagerSvc",
+    "displayName": "Assigned Access Manager",
+    "description": "Sets up kiosk mode, where the PC only runs one locked-down app.",
+    "impact": "Kiosk/assigned-access setups stop working. Irrelevant on a personal PC."
+  },
+  {
+    "name": "DialogBlockingService",
+    "displayName": "Dialog Blocking Service",
+    "description": "Blocks pop-up dialogs on locked-down or kiosk devices.",
+    "impact": "Dialog blocking on kiosk devices stops. Nothing changes on a normal PC."
+  },
+  {
+    "name": "UevAgentService",
+    "displayName": "User Experience Virtualization",
+    "description": "Roams your app settings between PCs signed in with the same account.",
+    "impact": "Settings roaming between PCs stops. Irrelevant on a single PC."
+  },
+  {
+    "name": "RemoteAccess",
+    "displayName": "Routing and Remote Access",
+    "description": "Lets this PC act as a VPN or dial-up server for other computers.",
+    "impact": "This PC can't host VPN or dial-up connections. Connecting to a VPN yourself still works."
+  },
+  {
+    "name": "WSearch",
+    "displayName": "Windows Search",
+    "description": "Indexes your files so Start and File Explorer searches return instantly.",
+    "impact": "Searches get noticeably slower (no index) but still work. Re-enable this if you search a lot."
+  },
+  {
+    "name": "PcaSvc",
+    "displayName": "Program Compatibility Assistant",
+    "description": "Pops up warnings when an old program has known compatibility problems.",
+    "impact": "Compatibility warnings for old programs stop. The programs themselves still run."
+  },
+  {
+    "name": "DcpSvc",
+    "displayName": "Data Collection Publishing Service",
+    "description": "Lets Microsoft's own apps upload data to the cloud.",
+    "impact": "First-party apps can't upload data to Microsoft's cloud. Nothing you use breaks."
+  },
+  {
+    "name": "diagnosticshub.standardcollector.service",
+    "displayName": "Diagnostics Hub Standard Collector",
+    "description": "Collects diagnostic events for Visual Studio's diagnostics tools.",
+    "impact": "Visual Studio diagnostic collection stops. Irrelevant without Visual Studio."
+  },
+  {
+    "name": "wercplsupport",
+    "displayName": "Problem Reports Control Panel Support",
+    "description": "Powers the 'View problem reports' page in Control Panel.",
+    "impact": "You can't view past problem reports in Control Panel. Crash reporting itself is separate."
+  },
+  {
+    "name": "lfsvc",
+    "displayName": "Geolocation Service",
+    "description": "Gives apps your PC's location (from Wi-Fi and sensors).",
+    "impact": "Apps can't get your location. That's the point \u2014 maps and weather lose it too."
+  },
+  {
+    "name": "SensorDataService",
+    "displayName": "Sensor Data Service",
+    "description": "Delivers sensor readings (light, motion, orientation) to apps.",
+    "impact": "Sensor-based features stop. Most desktops have no sensors anyway."
+  },
+  {
+    "name": "SensorService",
+    "displayName": "Sensor Service",
+    "description": "Manages the PC's sensors and brokers access to them.",
+    "impact": "Sensors stop reporting. Most desktops have no sensors anyway."
+  },
+  {
+    "name": "SensrSvc",
+    "displayName": "Sensor Monitoring Service",
+    "description": "Monitors sensor activity on the PC.",
+    "impact": "Sensor monitoring stops. Most desktops have no sensors anyway."
+  },
+  {
+    "name": "PrintNotify",
+    "displayName": "Printer Extensions and Notifications",
+    "description": "Shows printer status notifications and extensions.",
+    "impact": "Printer notifications stop. Printing itself still works."
+  },
+  {
+    "name": "bthserv",
+    "displayName": "Bluetooth Support Service",
+    "description": "Makes Bluetooth work \u2014 discovery, pairing, connections.",
+    "impact": "Bluetooth stops working entirely. Don't disable this if you use Bluetooth headphones, mice or controllers."
+  },
+  {
+    "name": "BthAvctpSvc",
+    "displayName": "Bluetooth AVCTP Service",
+    "description": "Handles Bluetooth audio/video remote-control commands (play, pause, skip).",
+    "impact": "Media buttons on Bluetooth headsets stop working. Bluetooth audio itself is separate."
+  },
+  {
+    "name": "BTAGService",
+    "displayName": "Bluetooth Audio Gateway Service",
+    "description": "Routes audio to Bluetooth headsets and speakers.",
+    "impact": "Bluetooth headsets and speakers stop working. Don't disable this if you use them."
+  },
+  {
+    "name": "BthHFSrv",
+    "displayName": "Bluetooth Handsfree Service",
+    "description": "Handles hands-free calling over Bluetooth (car kits, headsets).",
+    "impact": "Bluetooth hands-free calling stops. Normal Bluetooth audio is separate."
+  },
+  {
+    "name": "WbioSrvc",
+    "displayName": "Windows Biometric Service",
+    "description": "Runs fingerprint and face recognition for Windows Hello.",
+    "impact": "Windows Hello fingerprint and face sign-in stop working. PIN and password still work."
+  },
+  {
+    "name": "TermService",
+    "displayName": "Remote Desktop Services",
+    "description": "Lets other computers remote into this PC.",
+    "impact": "Nobody can remote into this PC. Remoting out from this PC still works."
+  },
+  {
+    "name": "UmRdpService",
+    "displayName": "Remote Desktop UserMode Port Redirector",
+    "description": "Redirects printers, drives and devices into Remote Desktop sessions.",
+    "impact": "Device redirection in Remote Desktop stops."
+  },
+  {
+    "name": "SessionEnv",
+    "displayName": "Remote Desktop Configuration",
+    "description": "Configures Remote Desktop sessions on this PC.",
+    "impact": "Remote Desktop session configuration stops. Only matters if this PC hosts RDP sessions."
+  },
+  {
+    "name": "LanmanServer",
+    "displayName": "Server",
+    "description": "Shares this PC's files and printers with other computers on the network.",
+    "impact": "Other computers can't open files or printers shared from this PC. Opening shares on other PCs still works."
+  },
+  {
+    "name": "FDResPub",
+    "displayName": "Function Discovery Resource Publication",
+    "description": "Announces this PC on the network so other devices can find it.",
+    "impact": "Other devices can't discover this PC by browsing the network."
+  },
+  {
+    "name": "fdPHost",
+    "displayName": "Function Discovery Provider Host",
+    "description": "Discovers other devices (printers, media servers) on the network.",
+    "impact": "This PC stops discovering network devices automatically."
+  },
+  {
+    "name": "SSDPSRV",
+    "displayName": "SSDP Discovery",
+    "description": "Discovers UPnP devices (smart TVs, routers, consoles) on the network.",
+    "impact": "UPnP device discovery stops. Devices you already use keep working."
+  },
+  {
+    "name": "upnphost",
+    "displayName": "UPnP Device Host",
+    "description": "Lets this PC act as a UPnP device for other computers.",
+    "impact": "This PC can't be used as a UPnP device. Only matters on home media setups."
+  },
+  {
+    "name": "WSAIFabricSvc",
+    "displayName": "Windows AI Fabric Service",
+    "description": "Backend service for Windows AI features (Recall, Click to Do).",
+    "impact": "AI features stop. Set this to Manual, not Disabled \u2014 fully disabling it can break taskbar and tray icons on Windows 11 24H2/25H2."
+  },
+  {
+    "name": "edgeupdate",
+    "displayName": "Microsoft Edge Update Service",
+    "description": "Keeps Microsoft Edge updated in the background.",
+    "impact": "Edge stops updating itself. Update it manually or through Windows Update instead. Edge itself is not removed."
+  },
+  {
+    "name": "edgeupdatem",
+    "displayName": "Microsoft Edge Update Service (Machine)",
+    "description": "Machine-wide version of the Edge update service.",
+    "impact": "Edge stops updating itself. Update it manually or through Windows Update instead. Edge itself is not removed."
   }
 ]

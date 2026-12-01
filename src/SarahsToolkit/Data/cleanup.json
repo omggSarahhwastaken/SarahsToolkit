@@ -1,6 +1,9 @@
 [
   {
     "Description": "Your account's temp folders",
+    "ExcludeDirs": [
+      "%TEMP%\\.net"
+    ],
     "Id": "temp.user",
     "Name": "User temp files",
     "Paths": [

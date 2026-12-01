@@ -34,6 +34,7 @@ namespace SarahsToolkit
         private readonly CleanHistoryService _cleanHistory = new CleanHistoryService();
         private readonly DiagnosticsService _diag = new DiagnosticsService();
         private List<StartupEntry> _startupEntries = new List<StartupEntry>();
+        private List<ScheduledTaskEntry> _scheduledTasks = new List<ScheduledTaskEntry>();
         private readonly DebloatService _debloat = new DebloatService();
         private readonly ServiceOptimizerService _services = new ServiceOptimizerService();
         private readonly ToolsService _tools = new ToolsService();
@@ -505,7 +506,7 @@ namespace SarahsToolkit
             {
                 _tweakDefs = _tweaks.LoadTweaks();
                 BuildConflictMap();
-                BuildTweakTab(OptimizePanel, new[] { "Privacy", "Gaming", "Performance", "Network", "Power" });
+                BuildTweakTab(OptimizePanel, new[] { "Privacy", "Gaming", "Performance", "Network", "Power", "AI", "GPU" });
                 BuildTweakTab(CustomizePanel, new[] { "Theme", "Taskbar", "Explorer", "Start" });
                 BuildTweakTab(SecurityTweaksPanel, new[] { "Security" });
             }
@@ -2211,7 +2212,7 @@ namespace SarahsToolkit
                     "Sarah's Toolkit", MessageBoxButton.OK, MessageBoxImage.Warning);
             // Re-sync the Optimize/Customize/Security toggles and the
             // preset ratings, like a preset apply does.
-            BuildTweakTab(OptimizePanel, new[] { "Privacy", "Gaming", "Performance", "Network", "Power" });
+            BuildTweakTab(OptimizePanel, new[] { "Privacy", "Gaming", "Performance", "Network", "Power", "AI", "GPU" });
             BuildTweakTab(CustomizePanel, new[] { "Theme", "Taskbar", "Explorer", "Start" });
             BuildTweakTab(SecurityTweaksPanel, new[] { "Security" });
             RefreshPresetRatings();
@@ -2626,7 +2627,7 @@ namespace SarahsToolkit
                 MessageBox.Show("Some preset changes failed:\n" + string.Join("\n", errors),
                     "Sarah's Toolkit", MessageBoxButton.OK, MessageBoxImage.Warning);
             // Re-sync the Optimize/Customize/Security toggles and the ratings.
-            BuildTweakTab(OptimizePanel, new[] { "Privacy", "Gaming", "Performance", "Network", "Power" });
+            BuildTweakTab(OptimizePanel, new[] { "Privacy", "Gaming", "Performance", "Network", "Power", "AI", "GPU" });
             BuildTweakTab(CustomizePanel, new[] { "Theme", "Taskbar", "Explorer", "Start" });
             BuildTweakTab(SecurityTweaksPanel, new[] { "Security" });
             RefreshPresetRatings();
@@ -4030,7 +4031,7 @@ namespace SarahsToolkit
                 }
             }
             // Re-sync the Optimize toggles.
-            BuildTweakTab(OptimizePanel, new[] { "Privacy", "Gaming", "Performance", "Network", "Power" });
+            BuildTweakTab(OptimizePanel, new[] { "Privacy", "Gaming", "Performance", "Network", "Power", "AI", "GPU" });
             string msg = "Recommended tweaks: " + applied + " applied";
             if (already > 0) msg += ", " + already + " already on";
             if (skipped > 0) msg += ", " + skipped + " unreadable";
@@ -4297,9 +4298,11 @@ namespace SarahsToolkit
         {
             try
             {
-                // Scheduled tasks are pre-filtered by the scan (disabled ones
-                // are never emitted), so they always count as enabled here.
-                if (location.StartsWith("SCHED:", StringComparison.OrdinalIgnoreCase))
+                // Scheduled tasks and UWP tasks are pre-filtered by the scan
+                // (disabled ones are never emitted), so they always count
+                // as enabled here.
+                if (location.StartsWith("SCHED:", StringComparison.OrdinalIgnoreCase) ||
+                    location.StartsWith("UWP:", StringComparison.OrdinalIgnoreCase))
                     return false;
                 bool isRegistry = location.StartsWith("HKCU", StringComparison.OrdinalIgnoreCase) ||
                                   location.StartsWith("HKLM", StringComparison.OrdinalIgnoreCase);
@@ -4446,6 +4449,210 @@ namespace SarahsToolkit
             if (confirm != MessageBoxResult.Yes) return;
             await RunToolAsync("Disable startup entries", () => _diag.DisableStartupAsync(selected));
             await RefreshStartupListAsync();
+        }
+
+        private async void RestoreStartup_Click(object sender, RoutedEventArgs e)
+        {
+            await RunToolAsync("Restore startup entries", () => _diag.RestoreStartupAsync());
+            await RefreshStartupListAsync();
+        }
+
+        private void OpenStartupLocation_Click(object sender, RoutedEventArgs e)
+        {
+            if (_startupEntries.Count == 0)
+            {
+                MessageBox.Show("Press 'Startup manager' first to list the entries.", "Sarah's Toolkit", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            var indices = ParseIndexTokens(StartupIndicesBox.Text);
+            if (indices.Count == 0)
+            {
+                MessageBox.Show("Type one index (e.g. 0) in the box first.", "Sarah's Toolkit", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            var entry = _startupEntries.Find(x => x.Index == indices[0]);
+            if (entry == null)
+            {
+                MessageBox.Show("No startup entry with index " + indices[0] + ".", "Sarah's Toolkit", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            string path = ExtractExecutablePath(entry.Command);
+            if (string.IsNullOrEmpty(path))
+            {
+                MessageBox.Show("Could not work out a file path for '" + entry.Name + "'.", "Sarah's Toolkit", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            try
+            {
+                if (File.Exists(path))
+                    Process.Start(new ProcessStartInfo("explorer.exe", "/select,\"" + path + "\"") { UseShellExecute = true });
+                else if (Directory.Exists(path))
+                    Process.Start(new ProcessStartInfo("explorer.exe", "\"" + path + "\"") { UseShellExecute = true });
+                else
+                    MessageBox.Show("File not found: " + path, "Sarah's Toolkit", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not open the location: " + ex.Message, "Sarah's Toolkit", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        /// <summary>
+        /// Pulls the executable out of a startup command line. Handles quoted
+        /// paths ("C:\App\app.exe" --flag) and bare paths, and skips past
+        /// launcher wrappers (cmd /c, powershell -File, rundll32...) to the
+        /// first quoted path after them.
+        /// </summary>
+        private static string ExtractExecutablePath(string command)
+        {
+            if (string.IsNullOrWhiteSpace(command)) return "";
+            string c = command.Trim();
+            if (c.StartsWith("\""))
+            {
+                int end = c.IndexOf('"', 1);
+                return end > 1 ? c.Substring(1, end - 1) : "";
+            }
+            int sp = c.IndexOf(' ');
+            string first = sp < 0 ? c : c.Substring(0, sp);
+            string lower = first.ToLowerInvariant();
+            if (lower == "cmd" || lower == "cmd.exe" || lower == "powershell" || lower == "powershell.exe" ||
+                lower == "pwsh" || lower == "pwsh.exe" || lower == "rundll32" || lower == "rundll32.exe" ||
+                lower == "explorer" || lower == "explorer.exe" || lower == "wscript" || lower == "cscript" || lower == "mshta")
+            {
+                int q = c.IndexOf('"', sp < 0 ? 0 : sp);
+                if (q >= 0)
+                {
+                    int end = c.IndexOf('"', q + 1);
+                    if (end > q + 1) return c.Substring(q + 1, end - q - 1);
+                }
+                return "";
+            }
+            return first;
+        }
+
+        private static List<int> ParseIndexTokens(string text)
+        {
+            var result = new List<int>();
+            if (string.IsNullOrWhiteSpace(text)) return result;
+            foreach (var token in text.Split(new[] { ',', ';', ' ' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                if (int.TryParse(token.Trim(), out int v)) result.Add(v);
+            }
+            return result;
+        }
+
+        // ---------- Scheduled Tasks manager ----------
+
+        private async void ScheduledTasks_Click(object sender, RoutedEventArgs e)
+        {
+            await RefreshScheduledTasksAsync();
+        }
+
+        private async Task RefreshScheduledTasksAsync()
+        {
+            SetStatus("Reading scheduled tasks...");
+            ToolsLog("=== Scheduled tasks ===");
+            try
+            {
+                var r = await _diag.ListScheduledTasksAsync();
+                _scheduledTasks.Clear();
+                ToolsLog("Idx | Name | State | Path | Last run | Next run");
+                int visible = 0;
+                foreach (var line in (r.Output ?? "").Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    var parts = line.Split('|');
+                    if (parts.Length < 6) continue;
+                    var entry = new ScheduledTaskEntry
+                    {
+                        Index = visible,
+                        Name = parts[1].Trim(),
+                        Path = parts[2].Trim(),
+                        State = parts[3].Trim(),
+                        LastRun = parts[4].Trim(),
+                        NextRun = parts[5].Trim()
+                    };
+                    _scheduledTasks.Add(entry);
+                    string p = entry.Path + entry.Name;
+                    if (p.Length > 70) p = p.Substring(0, 70) + "...";
+                    ToolsLog(visible + " | " + entry.Name + " | " + entry.State + " | " + p +
+                        (string.IsNullOrEmpty(entry.LastRun) ? "" : " | last " + entry.LastRun) +
+                        (string.IsNullOrEmpty(entry.NextRun) ? "" : " | next " + entry.NextRun));
+                    visible++;
+                }
+                if (_scheduledTasks.Count == 0)
+                    ToolsLog("(no scheduled tasks found)");
+                else
+                    ToolsLog("Type indices (e.g. 0,2,3) in the box to enable, disable, run or delete them. Deleting a task cannot be undone.");
+            }
+            catch (Exception ex)
+            {
+                ToolsLog("FAILED: " + ex.Message);
+            }
+            SetStatus("Scheduled task list ready.");
+        }
+
+        private List<ScheduledTaskEntry> ParseSelectedScheduledTasks()
+        {
+            var result = new List<ScheduledTaskEntry>();
+            if (_scheduledTasks.Count == 0)
+            {
+                MessageBox.Show("Press 'List tasks' first to load the scheduled tasks.", "Sarah's Toolkit", MessageBoxButton.OK, MessageBoxImage.Information);
+                return result;
+            }
+            var indices = ParseIndexTokens(ScheduledTaskIndicesBox.Text);
+            if (indices.Count == 0)
+            {
+                MessageBox.Show("Type one or more indices (e.g. 0,2,3) in the box first.", "Sarah's Toolkit", MessageBoxButton.OK, MessageBoxImage.Information);
+                return result;
+            }
+            foreach (int i in indices)
+            {
+                var entry = _scheduledTasks.Find(x => x.Index == i);
+                if (entry != null) result.Add(entry);
+            }
+            return result;
+        }
+
+        private async void EnableScheduledTasks_Click(object sender, RoutedEventArgs e)
+        {
+            var selected = ParseSelectedScheduledTasks();
+            if (selected.Count == 0) return;
+            await RunToolAsync("Enable scheduled tasks", () => _diag.SetScheduledTaskStateAsync(selected, true));
+            await RefreshScheduledTasksAsync();
+        }
+
+        private async void DisableScheduledTasks_Click(object sender, RoutedEventArgs e)
+        {
+            var selected = ParseSelectedScheduledTasks();
+            if (selected.Count == 0) return;
+            await RunToolAsync("Disable scheduled tasks", () => _diag.SetScheduledTaskStateAsync(selected, false));
+            await RefreshScheduledTasksAsync();
+        }
+
+        private async void RunScheduledTask_Click(object sender, RoutedEventArgs e)
+        {
+            var selected = ParseSelectedScheduledTasks();
+            if (selected.Count == 0) return;
+            if (selected.Count > 1)
+            {
+                MessageBox.Show("Run works on one task at a time — type a single index.", "Sarah's Toolkit", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            await RunToolAsync("Run scheduled task", () => _diag.RunScheduledTaskAsync(selected[0]));
+            await RefreshScheduledTasksAsync();
+        }
+
+        private async void DeleteScheduledTask_Click(object sender, RoutedEventArgs e)
+        {
+            var selected = ParseSelectedScheduledTasks();
+            if (selected.Count == 0) return;
+            string names = string.Join(", ", selected.Select(x => "'" + x.Name + "'"));
+            if (MessageBox.Show("Delete " + selected.Count + " scheduled task(s)?\n\n" + names + "\n\nThis cannot be undone.",
+                "Sarah's Toolkit", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+                return;
+            foreach (var entry in selected)
+                await RunToolAsync("Delete scheduled task", () => _diag.DeleteScheduledTaskAsync(entry));
+            await RefreshScheduledTasksAsync();
         }
 
         private async void ShaderSweep_Click(object sender, RoutedEventArgs e)
