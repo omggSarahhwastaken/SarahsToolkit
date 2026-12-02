@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Net.Http;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Text;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using SarahsToolkit.Models;
@@ -14,7 +16,9 @@ namespace SarahsToolkit.Services
 {
     /// <summary>
     /// System diagnostics and repair tools, mirroring Sarah's Optimizer's
-    /// menu options. Results are shown in the app; nothing phones home.
+    /// menu options. Results are shown in the app; the troubleshoot report
+    /// can be posted to Discord only when the user says yes each time —
+    /// nothing is ever sent silently.
     /// </summary>
     public class DiagnosticsService
     {
@@ -337,25 +341,240 @@ namespace SarahsToolkit.Services
             return Task.Run(() => PowerShellRunner.RunScript(script, 10));
         }
 
-        public Task<PowerShellResult> TroubleshootAsync()
+        /// <summary>
+        /// Structured result of a troubleshoot run. DisplayOutput is the
+        /// tool log text (the [REPORT] marker lines are stripped out);
+        /// Issues/Fixes are what the Discord report is built from.
+        /// HasIssues is true when anything was found OR fixed, matching
+        /// the Optimizer's red-embed rule.
+        /// </summary>
+        public class TroubleshootReport
         {
+            public PowerShellResult Result { get; set; }
+            public string DisplayOutput { get; set; }
+            public bool HasIssues { get; set; }
+            public List<string> Issues { get; set; } = new List<string>();
+            public List<string> Fixes { get; set; } = new List<string>();
+        }
+
+        // Secret gist holding the troubleshoot webhook URL (one JSON file,
+        // {"webhook": "..."}). Only the gist ID lives in the repo — the URL
+        // itself is never in source, data files, or settings. Fetched at
+        // runtime; if it can't be reached the report simply isn't offered.
+        private const string TroubleshootWebhookGistUrl =
+            "https://gist.githubusercontent.com/omggSarahhwastaken/54a8cf8959152b4b83e107c18d7aedfd/raw/toolkit-webhook.json";
+
+        /// <summary>
+        /// Fetches the Discord webhook URL for troubleshoot reports from the
+        /// private gist. Returns null when unreachable or malformed — never
+        /// throws, so reporting just isn't offered.
+        /// </summary>
+        public static async Task<string> FetchTroubleshootWebhookUrlAsync()
+        {
+            try
+            {
+                using (var http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) })
+                {
+                    string json = await http.GetStringAsync(TroubleshootWebhookGistUrl);
+                    using (var doc = JsonDocument.Parse(json))
+                    {
+                        if (doc.RootElement.TryGetProperty("webhook", out var w))
+                        {
+                            string url = w.GetString();
+                            if (!string.IsNullOrWhiteSpace(url) &&
+                                url.StartsWith("https://discord.com/api/webhooks/", StringComparison.Ordinal))
+                                return url.Trim();
+                        }
+                    }
+                }
+            }
+            catch { /* unreachable or bad gist: reporting unavailable */ }
+            return null;
+        }
+
+        /// <summary>
+        /// Posts a troubleshoot report as a Discord embed. Red when issues
+        /// were found or fixes applied, green when the scan came back clean.
+        /// No hardware identification — the Reporter field is the machine
+        /// name only, and the user is shown it before anything is sent.
+        /// </summary>
+        public static async Task<bool> PostTroubleshootReportAsync(
+            string webhookUrl, TroubleshootReport report, string version, string windowsBuild)
+        {
+            try
+            {
+                bool hasIssues = report.HasIssues;
+                string desc;
+                if (hasIssues)
+                {
+                    var sb = new StringBuilder();
+                    sb.Append("**Detected Issues:**\n");
+                    sb.Append(report.Issues.Count > 0
+                        ? string.Join("\n", report.Issues)
+                        : "None recorded.");
+                    if (report.Fixes.Count > 0)
+                    {
+                        sb.Append("\n\n**Auto-Fix Actions Taken:**\n");
+                        sb.Append(string.Join("\n", report.Fixes));
+                    }
+                    desc = sb.ToString();
+                }
+                else
+                {
+                    desc = "System scan completed successfully. No critical errors or issues were detected.";
+                }
+                if (desc.Length > 4000) desc = desc.Substring(0, 3997) + "...";
+                var payload = new
+                {
+                    embeds = new[]
+                    {
+                        new
+                        {
+                            title = (hasIssues ? "[!] " : "[+] ") + "Auto-Troubleshoot Report (Version " + version + ")",
+                            color = hasIssues ? 15158332 : 3066993,
+                            description = desc,
+                            fields = new[]
+                            {
+                                new { name = "Toolkit Version", value = version, inline = true },
+                                new { name = "Windows Build", value = windowsBuild, inline = true },
+                                new { name = "Reporter", value = Environment.MachineName, inline = true }
+                            },
+                            footer = new { text = "Sarah's Toolkit " + version },
+                            timestamp = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
+                        }
+                    }
+                };
+                string json = JsonSerializer.Serialize(payload);
+                using (var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) })
+                using (var content = new StringContent(json, Encoding.UTF8, "application/json"))
+                {
+                    var resp = await http.PostAsync(webhookUrl, content);
+                    return resp.IsSuccessStatusCode;
+                }
+            }
+            catch { return false; }
+        }
+
+        public Task<TroubleshootReport> TroubleshootWithReportAsync()
+        {
+            // Port of the Optimizer's auto-troubleshoot (:gen_tshoot_ps),
+            // with the Toolkit's own grouped event counts and all-disks
+            // listing kept. The script tracks issues/fixes in $issuesLog /
+            // $fixedActions and prints them as [REPORT] marker lines at the
+            // end, which the C# side parses out of the displayed output.
             string script =
-                "Write-Output '=== Event log errors (last 2 hours, top 3) ==='; " +
+                "$issuesLog = @(); " +
+                "$fixedActions = @(); " +
+                "Write-Output '=== Event log errors (last 2 hours) ==='; " +
                 "try { " +
                 "$errs = Get-WinEvent -FilterHashtable @{LogName='System','Application'; Level=1,2; StartTime=(Get-Date).AddHours(-2)} -ErrorAction SilentlyContinue | Group-Object ProviderName | Sort-Object Count -Descending | Select-Object -First 3; " +
                 "if ($errs) { foreach ($e in $errs) { Write-Output ($e.Name + ': ' + $e.Count + ' errors') } } else { Write-Output 'No errors in the last 2 hours.' } " +
                 "} catch { Write-Output 'Event log check skipped.' }; " +
+                "try { " +
+                "$sysEvents = Get-WinEvent -FilterHashtable @{LogName='System'; Level=2; StartTime=(Get-Date).AddHours(-2)} -ErrorAction SilentlyContinue | Select-Object -First 3; " +
+                "if ($sysEvents) { foreach ($ev in $sysEvents) { " +
+                "$msg = \"[Event ID $($ev.Id)] $($ev.Message -replace '[\\r\\n]+',' ')\"; " +
+                "if ($msg.Length -gt 300) { $msg = $msg.Substring(0, 297) + \"...\" }; " +
+                "Write-Output $msg; " +
+                "$issuesLog += \"System Log Error: $msg\" } } else { Write-Output 'No individual System errors in the last 2 hours.' }; " +
+                "} catch { Write-Output 'Individual error details skipped.' }; " +
                 "Write-Output '=== Network ==='; " +
                 "if (Test-Connection -ComputerName 1.1.1.1 -Count 2 -Quiet -ErrorAction SilentlyContinue) { Write-Output 'Internet: OK' } " +
-                "else { Write-Output 'Internet: FAILED - flushing DNS and resetting Winsock...'; Clear-DnsClientCache; ipconfig /flushdns | Out-Null; netsh winsock reset | Out-Null; Write-Output 'Network stack reset. Reboot recommended.' }; " +
+                "else { $tcpOk = $false; " +
+                "try { $tcpOk = Test-NetConnection -ComputerName 8.8.8.8 -Port 53 -InformationLevel Quiet -WarningAction SilentlyContinue } catch { }; " +
+                "if ($tcpOk) { Write-Output 'Internet: OK (ping blocked, TCP works)' } " +
+                "else { Write-Output 'Internet: FAILED - flushing DNS and resetting Winsock and TCP/IP...'; " +
+                "$issuesLog += \"Network connectivity issue detected (8.8.8.8 unreachable). Running auto-fix...\"; " +
+                "Clear-DnsClientCache; ipconfig /flushdns | Out-Null; netsh winsock reset | Out-Null; " +
+                "netsh int ip reset \"$env:TEMP\\sarahs_netsh_reset.log\" | Out-Null; " +
+                "Remove-Item \"$env:TEMP\\sarahs_netsh_reset.log\" -Force -ErrorAction SilentlyContinue; " +
+                "$fixedActions += \"Reset Winsock, TCP/IP stack, and flushed DNS.\"; " +
+                "Write-Output 'Network stack reset. Reboot recommended.' } }; " +
                 "Write-Output '=== Drive health ==='; " +
-                "Get-PhysicalDisk -ErrorAction SilentlyContinue | ForEach-Object { Write-Output ($_.FriendlyName + ': ' + $_.HealthStatus) }; " +
-                "Write-Output '=== Crash history ==='; " +
-                "$bsod = (Get-WinEvent -FilterHashtable @{LogName='System'; Id=1001} -ErrorAction SilentlyContinue | Measure-Object).Count; " +
-                "$up = (Get-WinEvent -FilterHashtable @{LogName='System'; Id=41; ProviderName='Microsoft-Windows-Kernel-Power'} -ErrorAction SilentlyContinue | Measure-Object).Count; " +
-                "Write-Output ('Blue screen events: ' + $bsod + ', unexpected shutdowns: ' + $up); " +
+                "Get-PhysicalDisk -ErrorAction SilentlyContinue | ForEach-Object { Write-Output ($_.FriendlyName + ': ' + $_.HealthStatus); if ($_.HealthStatus -ne 'Healthy') { $issuesLog += \"Disk Health Warning: $($_.FriendlyName) reports health status $($_.HealthStatus).\" } }; " +
+                "Write-Output '=== Crash history (last 30 days) ==='; " +
+                "try { " +
+                "$cutoff30 = (Get-Date).AddDays(-30); " +
+                "$bsodMap = @{ " +
+                "'a' = @('IRQL_NOT_LESS_OR_EQUAL', 'Usually a bad driver or faulty RAM.', 'Update drivers, then run Windows Memory Diagnostic.'); " +
+                "'1a' = @('MEMORY_MANAGEMENT', 'Usually faulty RAM.', 'Run Windows Memory Diagnostic.'); " +
+                "'1e' = @('KMODE_EXCEPTION_NOT_HANDLED', 'A driver crashed the kernel.', 'Update drivers, especially anything installed recently.'); " +
+                "'24' = @('NTFS_FILE_SYSTEM', 'Disk or file-system corruption.', 'Run chkdsk /f and check drive health.'); " +
+                "'2e' = @('DATA_BUS_ERROR', 'Hardware fault, usually RAM.', 'Run Windows Memory Diagnostic.'); " +
+                "'3b' = @('SYSTEM_SERVICE_EXCEPTION', 'Usually a bad driver.', 'Update drivers.'); " +
+                "'3d' = @('INTERRUPT_EXCEPTION_NOT_HANDLED', 'Usually a bad driver.', 'Update drivers.'); " +
+                "'4a' = @('IRQL_GT_ZERO_AT_SYSTEM_SERVICE', 'Usually a bad driver.', 'Update drivers.'); " +
+                "'50' = @('PAGE_FAULT_IN_NONPAGED_AREA', 'RAM, driver, or disk issue.', 'Run Memory Diagnostic and update drivers.'); " +
+                "'51' = @('REGISTRY_ERROR', 'Registry or disk corruption.', 'Check drive health.'); " +
+                "'74' = @('BAD_SYSTEM_CONFIG_INFO', 'Boot configuration or registry damage.', 'Use Windows Startup Repair.'); " +
+                "'77' = @('KERNEL_STACK_INPAGE_ERROR', 'Disk could not page data in.', 'Check drive health.'); " +
+                "'7a' = @('KERNEL_DATA_INPAGE_ERROR', 'Disk or RAM problem.', 'Check drive health, then run Memory Diagnostic.'); " +
+                "'7e' = @('SYSTEM_THREAD_EXCEPTION_NOT_HANDLED', 'Usually a bad driver.', 'Update drivers.'); " +
+                "'7f' = @('UNEXPECTED_KERNEL_MODE_TRAP', 'Hardware fault or unstable overclock.', 'Undo any overclocks and check temperatures.'); " +
+                "'9f' = @('DRIVER_POWER_STATE_FAILURE', 'Driver mishandled sleep or power (common on laptops).', 'Update drivers, especially WiFi and GPU.'); " +
+                "'c2' = @('BAD_POOL_CALLER', 'Usually a bad driver.', 'Update drivers.'); " +
+                "'c4' = @('DRIVER_VERIFIER_DETECTED_VIOLATION', 'Driver Verifier caught a misbehaving driver.', 'Update or remove the flagged driver.'); " +
+                "'c5' = @('DRIVER_CORRUPTED_EXPOOL', 'Usually a bad driver.', 'Update drivers.'); " +
+                "'ce' = @('DRIVER_UNLOADED_WITHOUT_CANCELLING_PENDING_OPERATIONS', 'A driver unloaded unsafely.', 'Update drivers.'); " +
+                "'d1' = @('DRIVER_IRQL_NOT_LESS_OR_EQUAL', 'Usually a bad driver.', 'Update drivers.'); " +
+                "'ea' = @('THREAD_STUCK_IN_DEVICE_DRIVER', 'The GPU driver hung.', 'Clean-reinstall the GPU driver.'); " +
+                "'ef' = @('CRITICAL_PROCESS_DIED', 'A critical Windows process died (disk or driver).', 'Check drive health and update drivers.'); " +
+                "'f4' = @('CRITICAL_OBJECT_TERMINATION', 'A critical process was terminated (hardware or disk).', 'Check drive health.'); " +
+                "'101' = @('CLOCK_WATCHDOG_TIMEOUT', 'A CPU core stopped responding (overclock or CPU issue).', 'Undo any overclocks and check temperatures.'); " +
+                "'124' = @('WHEA_UNCORRECTABLE_ERROR', 'Hardware fault (CPU, RAM, or PCIe).', 'Check temperatures, reseat RAM, undo overclocks.'); " +
+                "'12b' = @('FAULTY_HARDWARE_CORRUPTED_PAGE', 'Faulty RAM.', 'Run Windows Memory Diagnostic.'); " +
+                "'133' = @('DPC_WATCHDOG_VIOLATION', 'Usually a bad driver, often storage.', 'Update SSD and chipset drivers.'); " +
+                "'139' = @('KERNEL_SECURITY_CHECK_FAILURE', 'Driver or RAM corruption.', 'Update drivers, then run Memory Diagnostic.'); " +
+                "'13a' = @('KERNEL_MODE_HEAP_CORRUPTION', 'Usually a bad driver.', 'Update drivers.'); " +
+                "'154' = @('UNEXPECTED_STORE_EXCEPTION', 'The storage device is failing.', 'Back up important files now, then check drive health.'); " +
+                "'1c8' = @('MANUALLY_INITIATED_CRASH', 'Triggered on purpose with a crash tool.', 'Nothing to fix.'); " +
+                "}; " +
+                "$crashLines = @(); $codeCounts = @{}; " +
+                "$bugEvents = Get-WinEvent -FilterHashtable @{LogName='System'; ID=1001; StartTime=$cutoff30} -ErrorAction SilentlyContinue | Where-Object { $_.ProviderName -match 'WER-SystemErrorReporting' -and $_.Message -match '0x[0-9a-fA-F]' } | Select-Object -First 10; " +
+                "foreach ($bev in $bugEvents) { " +
+                "$bm = [regex]::Match([string]$bev.Message, '0x([0-9a-fA-F]{1,8})(?![0-9a-fA-F])'); " +
+                "if ($bm.Success) { " +
+                "$bkey = $bm.Groups[1].Value.TrimStart('0').ToLower(); " +
+                "if ($bkey -eq '') { $bkey = '0' }; " +
+                "if ($codeCounts.ContainsKey($bkey)) { $codeCounts[$bkey]++ } else { $codeCounts[$bkey] = 1 }; " +
+                "if ($bsodMap.ContainsKey($bkey)) { $binfo = $bsodMap[$bkey] } else { $binfo = @('UNKNOWN_STOP_CODE', 'Not in the lookup table.', 'Search the stop code online.') }; " +
+                "$bwhen = ('{0:MM-dd}' -f $bev.TimeCreated); " +
+                "$crashLines += \"  $bwhen  0x$bkey $($binfo[0]) - $($binfo[1]) First try: $($binfo[2])\" }; }; " +
+                "$nBug = $crashLines.Count; " +
+                "foreach ($ck in @($codeCounts.Keys)) { if ($codeCounts[$ck] -ge 3) { $crashLines += \"  [!] 0x$ck happened $($codeCounts[$ck])x - recurring, not a one-off.\" } }; " +
+                "$pwrCount = 0; " +
+                "$pwrRaw = Get-WinEvent -FilterHashtable @{LogName='System'; ID=41; StartTime=$cutoff30} -ErrorAction SilentlyContinue | Where-Object { $_.ProviderName -match 'Kernel-Power' }; " +
+                "if ($pwrRaw) { $pwrCount = @($pwrRaw).Count }; " +
+                "if ($nBug -gt 0 -or $pwrCount -gt 0) { " +
+                "if ($nBug -gt 0) { Write-Output (\"$nBug blue screen(s) in the last 30 days:\") } else { Write-Output 'No blue screens in the last 30 days.' }; " +
+                "foreach ($cl in $crashLines) { Write-Output $cl }; " +
+                "if ($pwrCount -gt 0) { $pwrLine = \"  + $pwrCount sudden shutdown(s) with no blue screen (power loss or hard freeze).\"; Write-Output $pwrLine; $crashLines += $pwrLine }; " +
+                "$issuesLog += (\"Crash history (last 30 days):`n\" + ($crashLines -join \"`n\")) } " +
+                "else { Write-Output 'No blue screens or sudden shutdowns in the last 30 days.' } " +
+                "} catch { Write-Output 'Crash history check skipped.' }; " +
+                "Write-Output ('[REPORT] ISSUES=' + $issuesLog.Count); " +
+                "foreach ($ri in $issuesLog) { Write-Output ('[REPORT] ISSUE ' + (($ri -replace \"`n\", ' | ') -replace \"`r\", '')) }; " +
+                "Write-Output ('[REPORT] FIXES=' + $fixedActions.Count); " +
+                "foreach ($rf in $fixedActions) { Write-Output ('[REPORT] FIX ' + $rf) }; " +
                 "Write-Output 'Auto-troubleshoot complete.'";
-            return Task.Run(() => PowerShellRunner.RunScript(script, 10));
+            return Task.Run(() =>
+            {
+                var r = PowerShellRunner.RunScript(script, 10);
+                var report = new TroubleshootReport { Result = r };
+                var display = new StringBuilder();
+                foreach (var line in (r.Output ?? "").Split(new[] { "\r\n", "\n" }, StringSplitOptions.None))
+                {
+                    if (line.StartsWith("[REPORT] ISSUE ", StringComparison.Ordinal))
+                        report.Issues.Add(line.Substring("[REPORT] ISSUE ".Length));
+                    else if (line.StartsWith("[REPORT] FIX ", StringComparison.Ordinal))
+                        report.Fixes.Add(line.Substring("[REPORT] FIX ".Length));
+                    else if (!line.StartsWith("[REPORT] ", StringComparison.Ordinal))
+                        display.AppendLine(line);
+                }
+                report.HasIssues = report.Issues.Count > 0 || report.Fixes.Count > 0;
+                report.DisplayOutput = display.ToString().Trim();
+                return report;
+            });
         }
 
         public Task<PowerShellResult> PackageUpdaterAsync()

@@ -4671,7 +4671,50 @@ namespace SarahsToolkit
 
         private async void Troubleshoot_Click(object sender, RoutedEventArgs e)
         {
-            await RunToolAsync("Auto-troubleshoot", () => _diag.TroubleshootAsync());
+            SetStatus("Auto-troubleshoot...");
+            ToolsLog("=== Auto-troubleshoot ===");
+            DiagnosticsService.TroubleshootReport report;
+            try
+            {
+                report = await _diag.TroubleshootWithReportAsync();
+                string output = string.IsNullOrEmpty(report.DisplayOutput)
+                    ? "(no output)" : report.DisplayOutput;
+                ToolsLog(output);
+                if (!string.IsNullOrEmpty(report.Result.Error))
+                    ToolsLog("Errors: " + report.Result.Error.Trim());
+            }
+            catch (Exception ex)
+            {
+                ToolsLog("FAILED: " + ex.Message);
+                SetStatus("Auto-troubleshoot finished.");
+                return;
+            }
+            SetStatus("Auto-troubleshoot finished.");
+
+            // Reporting is opt-in per run: the webhook URL lives in a
+            // private gist (never in the repo) and is fetched here. If it
+            // can't be reached, the report just isn't offered.
+            string webhookUrl = await DiagnosticsService.FetchTroubleshootWebhookUrlAsync();
+            if (string.IsNullOrWhiteSpace(webhookUrl))
+            {
+                ToolsLog("Troubleshoot report: Discord webhook unavailable, skipping.");
+                return;
+            }
+            var confirm = MessageBox.Show(
+                "Send this troubleshoot report to Discord?\n\n" +
+                "Reporter: " + Environment.MachineName + "\n" +
+                "Issues found: " + report.Issues.Count + "\n" +
+                "Fixes applied: " + report.Fixes.Count + "\n\n" +
+                "Nothing is sent unless you say yes.",
+                "Sarah's Toolkit", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (confirm != MessageBoxResult.Yes) return;
+            string version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "?";
+            string build = Environment.OSVersion.Version.Build.ToString();
+            bool posted = await DiagnosticsService.PostTroubleshootReportAsync(
+                webhookUrl, report, version, build);
+            ToolsLog(posted
+                ? "Troubleshoot report posted to Discord."
+                : "Troubleshoot report could not be posted.");
         }
 
         private async void PackageUpdater_Click(object sender, RoutedEventArgs e)
