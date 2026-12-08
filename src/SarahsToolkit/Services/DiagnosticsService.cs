@@ -57,17 +57,17 @@ namespace SarahsToolkit.Services
                 "$now = Get-Date; " +
                 "function Show-Driver($label, $ver, $dateStr, $flagOld, $note) { " +
                 "$d = $null; try { $d = [System.Management.ManagementDateTimeConverter]::ToDateTime($dateStr) } catch { }; " +
-                "$age = ''; if ($d) { $days = [math]::Floor(($now - $d).TotalDays); $age = ' | ' + $d.ToString('yyyy-MM-dd') + ' (' + $days + ' days old)'; if ($flagOld -and $days -gt 180) { $age += ' — OLD, check for an update' } }; " +
-                "if ($note) { $age += ' — ' + $note }; " +
+                "$age = ''; if ($d) { $days = [math]::Floor(($now - $d).TotalDays); $age = ' | ' + $d.ToString('yyyy-MM-dd') + ' (' + $days + ' days old)'; if ($flagOld -and $days -gt 180) { $age += ' | OLD, check for an update' } }; " +
+                "if ($note) { $age += ' | ' + $note }; " +
                 "Write-Output ($label + ' | v' + $ver + $age) }; " +
                 "$vc = Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch 'Virtual|Basic Display|Remote' }; " +
-                "if (@($vc).Count -eq 0) { Write-Output 'GPU: no driver found (Microsoft Basic Display Adapter only) — install your GPU driver' }; " +
+                "if (@($vc).Count -eq 0) { Write-Output 'GPU: no driver found (Microsoft Basic Display Adapter only). Install your GPU driver' }; " +
                 "foreach ($g in $vc) { Show-Driver ('GPU: ' + $g.Name) $g.DriverVersion $g.DriverDate $true '' }; " +
                 "$drivers = Get-CimInstance Win32_PnPSignedDriver -ErrorAction SilentlyContinue | Where-Object { $_.DriverVersion }; " +
                 "foreach ($d in ($drivers | Where-Object { $_.DeviceClass -eq 'Net' -and $_.DeviceName -notmatch 'WAN Miniport|Virtual|Hyper-V' })) { Show-Driver ('Network: ' + $d.DeviceName) $d.DriverVersion $d.DriverDate $true '' }; " +
                 "foreach ($d in ($drivers | Where-Object { $_.DeviceClass -eq 'Media' -and $_.DeviceName -notmatch 'Virtual' })) { Show-Driver ('Audio: ' + $d.DeviceName) $d.DriverVersion $d.DriverDate $false '' }; " +
                 "foreach ($d in ($drivers | Where-Object { $_.DeviceClass -eq 'Bluetooth' })) { Show-Driver ('Bluetooth: ' + $d.DeviceName) $d.DriverVersion $d.DriverDate $false '' }; " +
-                "foreach ($d in ($drivers | Where-Object { $_.DeviceClass -eq 'System' -and $_.DeviceName -match 'Chipset|SMBus|LPC|PCI Express Root|Host Bridge' })) { Show-Driver ('Chipset: ' + $d.DeviceName) $d.DriverVersion $d.DriverDate $false 'OEM driver — check your laptop vendor''s support page for updates' }; " +
+                "foreach ($d in ($drivers | Where-Object { $_.DeviceClass -eq 'System' -and $_.DeviceName -match 'Chipset|SMBus|LPC|PCI Express Root|Host Bridge' })) { Show-Driver ('Chipset: ' + $d.DeviceName) $d.DriverVersion $d.DriverDate $false 'OEM driver. Check your laptop vendor''s support page for updates' }; " +
                 "Write-Output ''; " +
                 "Write-Output 'Download the latest drivers from your vendor (Toolkit never installs drivers itself):'; " +
                 "Write-Output '  NVIDIA: https://www.nvidia.com/drivers'; " +
@@ -90,7 +90,7 @@ namespace SarahsToolkit.Services
                 "@{ Name='Chrome cache'; Path=\"$env:LOCALAPPDATA\\Google\\Chrome\\User Data\\Default\\Cache\" }," +
                 "@{ Name='Edge cache'; Path=\"$env:LOCALAPPDATA\\Microsoft\\Edge\\User Data\\Default\\Cache\" }," +
                 "@{ Name='Discord cache'; Path=\"$env:APPDATA\\discord\\Cache\" }," +
-                "@{ Name='Spotify cache'; Path=\"$env:APPDATA\\Spotify\\Storage\" }," +
+                "@{ Name='Spotify data'; Path=\"$env:APPDATA\\Spotify\\Storage\" }," +
                 "@{ Name='NVIDIA DXCache'; Path=\"$env:LOCALAPPDATA\\NVIDIA\\DXCache\" }," +
                 "@{ Name='Steam shadercache'; Path='C:\\Program Files (x86)\\Steam\\steamapps\\shadercache' }" +
                 "); " +
@@ -180,10 +180,15 @@ namespace SarahsToolkit.Services
                 var locs = (e.Locations != null && e.Locations.Count > 0)
                     ? e.Locations : new List<string> { e.Location };
                 sb.Append("$nm = '" + name + "'; ");
-                sb.Append("New-Item -Path \"$reg\\$nm\" -Force -ErrorAction SilentlyContinue | Out-Null; ");
-                sb.Append("Set-ItemProperty -Path \"$reg\\$nm\" -Name 'Name' -Value $nm -ErrorAction SilentlyContinue; ");
-                sb.Append("Set-ItemProperty -Path \"$reg\\$nm\" -Name 'Command' -Value '" + cmd + "' -ErrorAction SilentlyContinue; ");
-                sb.Append("Set-ItemProperty -Path \"$reg\\$nm\" -Name 'Location' -Value '" +
+                // The name becomes the backup key's name. A name with a
+                // backslash would make New-Item create nested keys instead
+                // of one key, and * / ? are path wildcards — sanitize the
+                // key name, but keep the real name in the 'Name' value.
+                sb.Append("$key = $nm.Replace('\\', '_').Replace('*', '_').Replace('?', '_'); ");
+                sb.Append("New-Item -Path \"$reg\\$key\" -Force -ErrorAction SilentlyContinue | Out-Null; ");
+                sb.Append("Set-ItemProperty -Path \"$reg\\$key\" -Name 'Name' -Value $nm -ErrorAction SilentlyContinue; ");
+                sb.Append("Set-ItemProperty -Path \"$reg\\$key\" -Name 'Command' -Value '" + cmd + "' -ErrorAction SilentlyContinue; ");
+                sb.Append("Set-ItemProperty -Path \"$reg\\$key\" -Name 'Location' -Value '" +
                     string.Join(";", locs).Replace("'", "''") + "' -ErrorAction SilentlyContinue; ");
                 foreach (var loc in locs)
                 {
@@ -222,7 +227,10 @@ namespace SarahsToolkit.Services
             sb.Append("$reg = 'HKCU:\\SOFTWARE\\SarahsToolkit\\DisabledStartup'; ");
             sb.Append("if (-not (Test-Path $reg)) { Write-Output 'Nothing to restore.'; exit 0 }; ");
             sb.Append("Get-ChildItem $reg | ForEach-Object { ");
-            sb.Append("$nm = $_.PSChildName; ");
+            // The key name may be sanitized (see DisableStartupAsync), so
+            // read the real entry name from the stored 'Name' value first;
+            // PSChildName is only the fallback for keys that lack it.
+            sb.Append("$nm = (Get-ItemProperty -Path $_.PSPath -Name 'Name' -ErrorAction SilentlyContinue).Name; if ([string]::IsNullOrEmpty($nm)) { $nm = $_.PSChildName }; ");
             sb.Append("$locs = (Get-ItemProperty -Path $_.PSPath -Name 'Location' -ErrorAction SilentlyContinue).Location; ");
             sb.Append("$cmd = (Get-ItemProperty -Path $_.PSPath -Name 'Command' -ErrorAction SilentlyContinue).Command; ");
             sb.Append("foreach ($loc in ($locs -split ';')) { ");
@@ -421,7 +429,7 @@ namespace SarahsToolkit.Services
                 }
                 else
                 {
-                    desc = "System scan completed successfully. No critical errors or issues were detected.";
+                    desc = "Scan finished. No errors or issues found.";
                 }
                 if (desc.Length > 4000) desc = desc.Substring(0, 3997) + "...";
                 var payload = new
@@ -546,9 +554,9 @@ namespace SarahsToolkit.Services
                 "$pwrRaw = Get-WinEvent -FilterHashtable @{LogName='System'; ID=41; StartTime=$cutoff30} -ErrorAction SilentlyContinue | Where-Object { $_.ProviderName -match 'Kernel-Power' }; " +
                 "if ($pwrRaw) { $pwrCount = @($pwrRaw).Count }; " +
                 "if ($nBug -gt 0 -or $pwrCount -gt 0) { " +
-                "if ($nBug -gt 0) { Write-Output (\"$nBug blue screen(s) in the last 30 days:\") } else { Write-Output 'No blue screens in the last 30 days.' }; " +
+                "if ($nBug -gt 0) { if ($nBug -eq 1) { Write-Output '1 blue screen in the last 30 days:' } else { Write-Output (\"$nBug blue screens in the last 30 days:\") } } else { Write-Output 'No blue screens in the last 30 days.' }; " +
                 "foreach ($cl in $crashLines) { Write-Output $cl }; " +
-                "if ($pwrCount -gt 0) { $pwrLine = \"  + $pwrCount sudden shutdown(s) with no blue screen (power loss or hard freeze).\"; Write-Output $pwrLine; $crashLines += $pwrLine }; " +
+                "if ($pwrCount -gt 0) { if ($pwrCount -eq 1) { $pwrLine = \"  + 1 sudden shutdown with no blue screen (power loss or hard freeze).\" } else { $pwrLine = \"  + $pwrCount sudden shutdowns with no blue screen (power loss or hard freeze).\" }; Write-Output $pwrLine; $crashLines += $pwrLine }; " +
                 "$issuesLog += (\"Crash history (last 30 days):`n\" + ($crashLines -join \"`n\")) } " +
                 "else { Write-Output 'No blue screens or sudden shutdowns in the last 30 days.' } " +
                 "} catch { Write-Output 'Crash history check skipped.' }; " +
@@ -608,7 +616,7 @@ namespace SarahsToolkit.Services
                 "$ctx = $storeType.GetMethod('GetDefault').Invoke($null, $null); " +
                 "$upd = Await-Op ($ctx.GetAppAndOptionalStorePackageUpdatesAsync()) 60000; " +
                 "if ($upd -and $upd.Count -gt 0) { " +
-                "Write-Output ('Found ' + $upd.Count + ' Microsoft Store update(s), installing (10 minute limit)...'); " +
+                "if ($upd.Count -eq 1) { Write-Output 'Found 1 Microsoft Store update, installing (10 minute limit)...' } else { Write-Output ('Found ' + $upd.Count + ' Microsoft Store updates, installing (10 minute limit)...') }; " +
                 "$r = Await-Op ($ctx.RequestDownloadAndInstallStorePackageUpdatesAsync($upd)) 600000; " +
                 "Write-Output 'Microsoft Store updates finished.' } " +
                 "else { Write-Output 'No Microsoft Store updates available.' } } " +
@@ -724,7 +732,7 @@ namespace SarahsToolkit.Services
             sb.Append("$n++; ");
             sb.Append("Remove-Item $d -Recurse -Force -ErrorAction SilentlyContinue; } }; ");
             sb.Append("if ($n -eq 0) { Write-Output 'No driver installer leftover folders found.' } ");
-            sb.Append("else { Write-Output ('Removed ' + $n + ' folder(s). Freed: ' + [math]::Round($total / 1GB, 2) + ' GB') }; ");
+            sb.Append("else { if ($n -eq 1) { Write-Output ('Removed 1 folder. Freed: ' + [math]::Round($total / 1GB, 2) + ' GB') } else { Write-Output ('Removed ' + $n + ' folders. Freed: ' + [math]::Round($total / 1GB, 2) + ' GB') } }; ");
             return Task.Run(() => PowerShellRunner.RunScript(sb.ToString(), 10));
         }
 
@@ -778,7 +786,12 @@ namespace SarahsToolkit.Services
                 sb.Append("$pick = @($real | Where-Object { $_.Name -match 'NVIDIA|GeForce|AMD|Radeon' }); ");
                 sb.Append("$gpu = $(if ($pick.Count -gt 0) { $pick[0].Name } elseif ($real.Count -gt 0) { $real[0].Name } else { '' }); ");
                 sb.Append("$os = Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue; ");
-                sb.Append("$up = (Get-Date) - $os.LastBootUpTime; ");
+                // If that CIM call fails ($os is $null), subtracting its
+                // LastBootUpTime throws and the whole script dies before
+                // any line is printed — dashboard loses RAM, uptime, build
+                // and reboot from one failed call. Guard it and only print
+                // UPTIME when there is one.
+                sb.Append("$up = $null; if ($os -and $os.LastBootUpTime) { $up = (Get-Date) - $os.LastBootUpTime }; ");
                 sb.Append("Write-Output ('CPU=' + $cpu); ");
                 sb.Append("Write-Output ('GPU=' + $gpu); ");
                 // RAM comes out as raw KB integers, not rounded decimals:
@@ -787,7 +800,7 @@ namespace SarahsToolkit.Services
                 // Integers have no separator, so they can't be misread.
                 sb.Append("Write-Output ('RAMTOTALKB=' + $os.TotalVisibleMemorySize); ");
                 sb.Append("Write-Output ('RAMFREEKB=' + $os.FreePhysicalMemory); ");
-                sb.Append("Write-Output ('UPTIME=' + $up.Days + 'd ' + $up.Hours + 'h ' + $up.Minutes + 'm'); ");
+                sb.Append("if ($up) { Write-Output ('UPTIME=' + $up.Days + 'd ' + $up.Hours + 'h ' + $up.Minutes + 'm') }; ");
                 sb.Append("Write-Output ('BUILD=' + $os.BuildNumber); ");
                 // Only Windows servicing/update keys count as "restart pending". PendingFileRenameOperations
                 // is set by ordinary third-party installers and survives Fast Startup shutdowns, so it

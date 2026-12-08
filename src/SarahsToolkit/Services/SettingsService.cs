@@ -26,6 +26,12 @@ namespace SarahsToolkit.Services
         // any save used to cement defaults over the user's real config and
         // destroy the only good backup in the process.
         private bool _brokenConfig;
+        // True when the main file existed at Load() time but failed to parse.
+        // The backup may still have loaded fine, so this is not a broken
+        // config — but Save() must not back the corrupt main file up over
+        // the good backup: File.Replace would move the corrupt file into
+        // .bak and leave nothing to recover from.
+        private bool _mainFileBad;
 
         public SettingsService()
         {
@@ -49,6 +55,7 @@ namespace SarahsToolkit.Services
             LoadedOk = false;
             HadFile = false;
             _brokenConfig = false;
+            _mainFileBad = false;
             bool mainOk = false;
             if (File.Exists(SettingsPath))
             {
@@ -59,6 +66,10 @@ namespace SarahsToolkit.Services
                     if (s != null) { Settings = s; mainOk = true; }
                 }
                 catch { /* corrupt or locked: fall through to the backup */ }
+                // The main file failed to parse but the backup may still be
+                // good. Remember that so Save() drops the corrupt file
+                // instead of backing it up over the good backup.
+                if (!mainOk) _mainFileBad = true;
             }
             // The main file can be unreadable for transient reasons (a torn
             // write from a killed save, an AV lock, a full disk). A failure
@@ -95,8 +106,20 @@ namespace SarahsToolkit.Services
                 File.WriteAllText(tmp, json);
                 if (File.Exists(SettingsPath))
                 {
-                    try { if (File.Exists(BackupPath)) File.Delete(BackupPath); } catch { }
-                    File.Replace(tmp, SettingsPath, BackupPath);
+                    if (_mainFileBad)
+                    {
+                        // The main file is the corrupt one Load() recovered
+                        // from. Drop it instead of backing it up — the .bak
+                        // holds the good config and must survive this save.
+                        try { File.Delete(SettingsPath); } catch { }
+                        _mainFileBad = false;
+                        File.Move(tmp, SettingsPath);
+                    }
+                    else
+                    {
+                        try { if (File.Exists(BackupPath)) File.Delete(BackupPath); } catch { }
+                        File.Replace(tmp, SettingsPath, BackupPath);
+                    }
                 }
                 else
                 {
@@ -161,7 +184,7 @@ namespace SarahsToolkit.Services
             // importing that would silently wipe the user's real config.
             // Require at least one recognised settings property to be present.
             if (!LooksLikeSettingsFile(raw))
-                throw new InvalidOperationException("That file doesn't look like a Sarah's Toolkit settings export — it has none of the settings fields.");
+                throw new InvalidOperationException("That file doesn't look like a Sarah's Toolkit settings export. It has none of the settings fields.");
             Settings = imported;
             _brokenConfig = false;
             LoadedOk = true;

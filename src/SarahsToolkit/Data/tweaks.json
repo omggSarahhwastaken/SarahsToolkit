@@ -1690,7 +1690,7 @@
       "kind": "DWord",
       "valueName": "NoDriveTypeAutoRun"
     },
-    "description": "Stops USB drives from auto-running programs when plugged in \u2014 the classic way infected sticks spread. You can still open them manually.",
+    "description": "Stops USB drives from auto-running programs when plugged in. That's the classic way infected sticks spread. You can still open them manually.",
     "id": "security.usbAutorun",
     "name": "Disable USB autorun",
     "recommended": true,
@@ -2156,7 +2156,7 @@
       "kind": "DWord",
       "valueName": "HibernateEnabled"
     },
-    "description": "Removes hiberfil.sys and frees disk space equal to your RAM size (16 GB on this PC). Fast Startup still works. Reverting turns hibernation back on.",
+    "description": "Removes hiberfil.sys and frees disk space equal to your RAM size. Fast Startup still works. Reverting turns hibernation back on.",
     "id": "perf.hibernate",
     "name": "Disable hibernation",
     "requiresReboot": false,
@@ -2552,7 +2552,7 @@
       "kind": "DWord",
       "valueName": "AllowDevelopmentWithoutDevLicense"
     },
-    "description": "Enables Developer Mode so you can install and test unsigned apps. Slightly lowers a security barrier \u2014 only enable if you develop or sideload apps.",
+    "description": "Enables Developer Mode so you can install and test unsigned apps. Slightly lowers a security barrier. Only enable if you develop or sideload apps.",
     "id": "perf.devMode",
     "name": "Developer Mode",
     "requiresReboot": false,
@@ -4117,7 +4117,7 @@
       "kind": "DWord",
       "valueName": "GameBarEnabled"
     },
-    "description": "Turns off the Xbox Game Bar overlay. Game Bar is not uninstalled \u2014 revert this to turn it back on. Background recording is a separate tweak.",
+    "description": "Turns off the Xbox Game Bar overlay. Game Bar is not uninstalled. Revert this to turn it back on. Background recording is a separate tweak.",
     "id": "gaming.gameBarOff",
     "name": "Disable Game Bar",
     "requiresReboot": false,

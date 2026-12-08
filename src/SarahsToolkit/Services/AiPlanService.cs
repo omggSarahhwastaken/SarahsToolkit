@@ -88,7 +88,7 @@ namespace SarahsToolkit.Services
             {
                 foreach (string id in BatteryApplyIds)
                     TryAdd(plan, added, tweaks, tweakService, id,
-                        "You asked for longer battery — " + ReasonFor(tweaks, id), true);
+                        "You asked for longer battery: " + ReasonFor(tweaks, id), true);
             }
             else
             {
@@ -97,7 +97,7 @@ namespace SarahsToolkit.Services
                     if (plan.Items.Count >= MaxItems) break;
                     if (!goalCats.Contains(tw.Category, StringComparer.OrdinalIgnoreCase)) continue;
                     TryAdd(plan, added, tweaks, tweakService, tw.Id,
-                        "You asked for " + goalLabel + " — " + ReasonFor(tweaks, tw.Id), true);
+                        "You asked for " + goalLabel + ": " + ReasonFor(tweaks, tw.Id), true);
                 }
             }
 
@@ -112,9 +112,9 @@ namespace SarahsToolkit.Services
                 {
                     string ram = "Your " + snap.RamTotalGb.ToString("0") + " GB of RAM";
                     TryAdd(plan, added, tweaks, tweakService, "perf.sysMain",
-                        ram + " — " + ReasonFor(tweaks, "perf.sysMain"), false);
+                        ram + ": " + ReasonFor(tweaks, "perf.sysMain"), false);
                     TryAdd(plan, added, tweaks, tweakService, "perf.prefetch",
-                        ram + " — " + ReasonFor(tweaks, "perf.prefetch"), false);
+                        ram + ": " + ReasonFor(tweaks, "perf.prefetch"), false);
                 }
                 // Nearly full disk: hibernation's file is RAM-sized, so
                 // removing it is the biggest single free-space win here.
@@ -123,7 +123,7 @@ namespace SarahsToolkit.Services
                 if (snap != null && snap.DiskFreeGb > 0 && snap.DiskFreeGb < 64)
                 {
                     TryAdd(plan, added, tweaks, tweakService, "perf.hibernate",
-                        "Only " + snap.DiskFreeGb.ToString("0") + " GB free on your disk — removing " +
+                        "Only " + snap.DiskFreeGb.ToString("0") + " GB free on your disk. Removing " +
                         "hiberfil.sys frees roughly your RAM's worth of space (" +
                         snap.RamTotalGb.ToString("0") + " GB).", false);
                 }
@@ -139,7 +139,7 @@ namespace SarahsToolkit.Services
                         if (plan.Items.Count >= MaxItems) break;
                         if (!string.Equals(tw.Category, "Power", StringComparison.OrdinalIgnoreCase)) continue;
                         TryAdd(plan, added, tweaks, tweakService, tw.Id,
-                            "You're on a laptop — " + ReasonFor(tweaks, tw.Id), false);
+                            "You're on a laptop: " + ReasonFor(tweaks, tw.Id), false);
                     }
                 }
             }
@@ -152,13 +152,13 @@ namespace SarahsToolkit.Services
                     if (plan.Items.Count >= MaxItems) break;
                     if (!tw.Recommended) continue;
                     TryAdd(plan, added, tweaks, tweakService, tw.Id,
-                        "Recommended — " + ReasonFor(tweaks, tw.Id), false);
+                        "Recommended: " + ReasonFor(tweaks, tw.Id), false);
                 }
             }
 
             // Notes, not tweaks.
             if (snap != null && snap.PendingReboot)
-                plan.Notes.Add("Windows has a reboot pending — restart first so earlier changes finish before you judge this plan.");
+                plan.Notes.Add("Windows has a reboot pending. Restart first so earlier changes finish before you judge this plan.");
             if (batterySaving)
             {
                 var onNow = new List<string>();
@@ -174,7 +174,7 @@ namespace SarahsToolkit.Services
                         ? string.Join(", ", onNow)
                         : string.Join(", ", onNow.Take(3)) + ", and " + (onNow.Count - 3) + " more";
                     plan.Notes.Add("Already on and using extra battery: " + names +
-                        ". Revert them from the Presets page for the full saving.");
+                        ". Revert them from the Presets page to save the most battery.");
                 }
             }
             return plan;
@@ -198,7 +198,7 @@ namespace SarahsToolkit.Services
         }
 
         // The tweak's own description, first sentence, lowercased so it
-        // reads after the "You asked for … — " lead-in.
+        // reads after the "You asked for …: " lead-in.
         private static string ReasonFor(List<TweakDefinition> tweaks, string id)
         {
             var tw = tweaks.FirstOrDefault(t => string.Equals(t.Id, id, StringComparison.OrdinalIgnoreCase));

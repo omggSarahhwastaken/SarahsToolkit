@@ -84,7 +84,7 @@ namespace SarahsToolkit.Services
             sb.Append("$wfMsg = 'WiFi signal: ' + $p + '% (' + $g + ')'; } ");
             sb.Append("} catch { }; ");
             sb.Append("Write-Output ('WIFI|' + $wfMsg); ");
-            sb.Append("if (-not (Test-Path $exe)) { throw 'Speedtest CLI is missing — try running the test again' }; ");
+            sb.Append("if (-not (Test-Path $exe)) { throw 'Speedtest CLI is missing. Try running the test again' }; ");
             sb.Append("$out = & $exe --accept-license --accept-gdpr --format=json --progress=no 2>$null; ");
             // The CLI prints one JSON object per line, and can also print
             // log lines (type "log") next to the result — joining them all

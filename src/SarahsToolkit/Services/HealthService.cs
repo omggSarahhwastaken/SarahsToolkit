@@ -216,7 +216,7 @@ namespace SarahsToolkit.Services
                     if (t.StartsWith("OK:")) done.Add(t.Substring(3));
                     else if (t.StartsWith("FAIL:")) failed.Add(t.Substring(5));
                     else if (t == "NO_SSD")
-                        return new MaintenanceResult { Success = true, Summary = "No SSDs found — nothing to trim." };
+                        return new MaintenanceResult { Success = true, Summary = "No SSDs found. Nothing to trim." };
                 }
                 if (done.Count == 0 && failed.Count == 0)
                     return new MaintenanceResult { Success = false, Summary = "Couldn't run ReTrim. Is the drive an SSD?" };
@@ -261,7 +261,7 @@ namespace SarahsToolkit.Services
                     return new MaintenanceResult
                     {
                         Success = true,
-                        Summary = "No integrity violations found — system files are healthy."
+                        Summary = "No integrity violations found. System files are healthy."
                     };
                 if (all.IndexOf("successfully repaired",
                     StringComparison.OrdinalIgnoreCase) >= 0)
@@ -275,7 +275,7 @@ namespace SarahsToolkit.Services
                     return new MaintenanceResult
                     {
                         Success = false,
-                        Summary = "Found corrupt files it couldn't fix — run DISM RestoreHealth, then SFC again."
+                        Summary = "Found corrupt files it couldn't fix. Run DISM RestoreHealth, then SFC again."
                     };
                 if (r.ExitCode == 99)
                     return new MaintenanceResult { Success = false, Summary = "Timed out after 30 minutes." };

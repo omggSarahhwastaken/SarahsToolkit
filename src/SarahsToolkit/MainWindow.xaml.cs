@@ -223,7 +223,7 @@ namespace SarahsToolkit
             if (!_settings.Settings.TrayBalloonShown)
             {
                 _tray.ShowBalloonTip(3000, "Sarah's Toolkit",
-                    "Still running — double-click the tray icon to reopen, or right-click it to exit.",
+                    "Still running. Double-click the tray icon to reopen, or right-click it to exit.",
                     System.Windows.Forms.ToolTipIcon.Info);
                 _settings.Settings.TrayBalloonShown = true;
                 _settings.Save();
@@ -1354,7 +1354,7 @@ namespace SarahsToolkit
         {
             if (_maintRunning) return;
             SetMaintRunning(true);
-            MaintDismStatus.Text = "Running — this can take several minutes…";
+            MaintDismStatus.Text = "Running. This can take several minutes…";
             try
             {
                 var r = await _health.RunComponentCleanupAsync();
@@ -1368,7 +1368,7 @@ namespace SarahsToolkit
         {
             if (_maintRunning) return;
             SetMaintRunning(true);
-            MaintSfcStatus.Text = "Running — this can take several minutes…";
+            MaintSfcStatus.Text = "Running. This can take several minutes…";
             try
             {
                 var r = await _health.RunSfcAsync();
@@ -1525,7 +1525,7 @@ namespace SarahsToolkit
                     {
                         score -= 10;
                         fixes.Add(Tuple.Create(
-                            wu.PendingCount + " Windows update(s) waiting", "Health"));
+                            (wu.PendingCount == 1 ? "1 Windows update waiting" : wu.PendingCount + " Windows updates waiting"), "Health"));
                     }
                 }
                 catch { }
@@ -2080,7 +2080,7 @@ namespace SarahsToolkit
                             _aiSnap.RamTotalGb.ToString("0") + " GB RAM" +
                             (_aiHasBattery ? " · laptop" : "");
                     else
-                        AiStatus.Text = "Couldn't read your PC's specs — the plan will use your request only.";
+                        AiStatus.Text = "Couldn't read your PC's specs. The plan will use your request only.";
                 });
             });
             return _aiSpecsTask;
@@ -2160,7 +2160,7 @@ namespace SarahsToolkit
                 AiPlanPanel.Children.Add(cb);
                 _aiPlanRows.Add(Tuple.Create(cb, item));
             }
-            AiStatus.Text = plan.Items.Count + " tweaks in your plan — uncheck any you don't want, then Apply.";
+            AiStatus.Text = plan.Items.Count + " tweaks in your plan. Uncheck any you don't want, then Apply.";
             AiApplyButton.IsEnabled = true;
             AiAskButton.IsEnabled = true;
         }
@@ -2177,7 +2177,7 @@ namespace SarahsToolkit
             if (selected.Count == 0) return;
             bool needsReboot = selected.Any(t => t.RequiresReboot);
             var confirm = MessageBox.Show(
-                "Apply " + selected.Count + " tweak(s) from your AI plan?" +
+                "Apply " + selected.Count + (selected.Count == 1 ? " tweak" : " tweaks") + " from your AI plan?" +
                 (needsReboot ? "\n\nRestart Windows afterwards for full effect." : ""),
                 "Sarah's Toolkit", MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (confirm != MessageBoxResult.Yes) return;
@@ -2204,7 +2204,7 @@ namespace SarahsToolkit
             // _tweaks.Apply already records the power backup (same path
             // presets use), so reverting from Optimize still restores
             // the user's own values.
-            string result = applied > 0 ? "Applied " + applied + " tweak(s)" : "Nothing applied";
+            string result = applied > 0 ? "Applied " + applied + (applied == 1 ? " tweak" : " tweaks") : "Nothing applied";
             if (failed > 0) result += ", " + failed + " failed";
             if (needsReboot && applied > 0) result += ". Restart Windows for full effect";
             if (failed > 0)
@@ -2295,7 +2295,7 @@ namespace SarahsToolkit
                             left.Children.Add(new TextBlock
                             {
                                 Text = "⚠ Conflicts with " + string.Join(", ", conflicts) +
-                                       " — they change the same setting, so the last one applied wins.",
+                                       ". They change the same setting, so the last one applied wins.",
                                 TextWrapping = TextWrapping.Wrap,
                                 Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F0A832")),
                                 Margin = new Thickness(0, 2, 0, 0),
@@ -2560,7 +2560,7 @@ namespace SarahsToolkit
             if (impact.Measurable == 0)
                 return "☆☆☆☆☆  Can't measure on this PC";
             if (impact.Pending == 0)
-                return "✓ Already applied — nothing to gain right now";
+                return "✓ Already applied. Nothing to gain right now";
             double frac = (double)impact.Pending / impact.Measurable;
             string stars = frac >= 0.8 ? "★★★★★"
                 : frac >= 0.6 ? "★★★★☆"
@@ -2573,7 +2573,7 @@ namespace SarahsToolkit
                 : frac >= 0.2 ? "low impact"
                 : "minimal impact";
             return stars + "  " + impact.Pending + " of " + impact.Measurable +
-                " changes pending — " + level;
+                " changes pending. " + char.ToUpper(level[0]) + level.Substring(1);
         }
 
         private void PresetApply_Click(object sender, RoutedEventArgs e)
@@ -2588,7 +2588,7 @@ namespace SarahsToolkit
             bool needsReboot = PresetNeedsReboot(preset);
             var confirm = MessageBox.Show(
                 "Apply the " + preset.Name + " preset?\n\nThis will change " +
-                impact.Pending + " setting(s)." +
+                impact.Pending + (impact.Pending == 1 ? " setting." : " settings.") +
                 (needsReboot ? "\n\nRestart Windows afterwards for full effect." : ""),
                 "Sarah's Toolkit", MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (confirm != MessageBoxResult.Yes) return;
@@ -2683,8 +2683,8 @@ namespace SarahsToolkit
                         : Math.Abs(delta).ToString("0") + "s " +
                           (delta > 0 ? "faster" : "slower");
                     string note = bootId != s.BootBaselineBootId
-                        ? " — measured across reboots since then"
-                        : " — restart Windows to measure the difference";
+                        ? ". Measured across reboots since then"
+                        : ". Restart Windows to measure the difference";
                     PresetBootImpact.Text = "Measured boot impact: " + s.BootBaselinePreset +
                         " applied " + s.BootBaselineDate + ", boot went " +
                         s.BootBaselineAvgSec.ToString("0") + "s → " +
@@ -3111,7 +3111,7 @@ namespace SarahsToolkit
             if (freq == "Off")
                 ScheduleStatus.Text = "Scheduled cleaning is off.";
             else if (!hasLastRun)
-                ScheduleStatus.Text = "Never run on a schedule yet — first run on the next launch.";
+                ScheduleStatus.Text = "Never run on a schedule yet. First run is on the next launch.";
             else if (freq == "Startup")
                 ScheduleStatus.Text = "Last scheduled clean: " + lastRun.ToString("MMM d, h:mm tt") +
                     " · Runs again every time the app starts.";
@@ -3131,7 +3131,7 @@ namespace SarahsToolkit
             {
                 ScheduleHistoryList.Children.Add(new TextBlock
                 {
-                    Text = "Nothing here yet — run a clean and it'll show up.",
+                    Text = "Nothing here yet. Run a clean and it'll show up.",
                     Foreground = muted
                 });
             }
@@ -3329,7 +3329,7 @@ namespace SarahsToolkit
         {
             var top = _reportCats.Where(c => c.Item2 > 0).OrderByDescending(c => c.Item2).Take(4).ToList();
             var sb = new StringBuilder();
-            sb.AppendLine("🧹 Sarah's Toolkit — " + _reportMode);
+            sb.AppendLine("Sarah's Toolkit: " + _reportMode);
             sb.AppendLine("💾 " + FormatBytes(_reportBytes) + " freed · " + _reportFiles.ToString("N0") + " files");
             sb.AppendLine("⏱ " + FormatDuration(_reportSeconds) + " · 📅 " + _reportDate.ToString("MMM d, yyyy"));
             if (_reportSkipped > 0)
@@ -3338,7 +3338,7 @@ namespace SarahsToolkit
             {
                 sb.AppendLine("Top categories:");
                 foreach (var c in top)
-                    sb.AppendLine("• " + c.Item1 + " — " + FormatBytes(c.Item2) + " · " + c.Item3.ToString("N0") + " files");
+                    sb.AppendLine("• " + c.Item1 + ": " + FormatBytes(c.Item2) + " · " + c.Item3.ToString("N0") + " files");
             }
             return sb.ToString().TrimEnd();
         }
@@ -3351,7 +3351,7 @@ namespace SarahsToolkit
                 return;
             }
             Clipboard.SetText(BuildReportText());
-            SetStatus("Report copied — paste it into Discord.");
+            SetStatus("Report copied. Paste it into Discord.");
         }
 
         private void CopyCardImage_Click(object sender, RoutedEventArgs e)
@@ -3368,7 +3368,7 @@ namespace SarahsToolkit
             var bmp = new RenderTargetBitmap(1280, 720, 192, 192, PixelFormats.Pbgra32);
             bmp.Render(card);
             Clipboard.SetImage(bmp);
-            SetStatus("Card image copied — paste it into Discord.");
+            SetStatus("Card image copied. Paste it into Discord.");
         }
 
         private Border BuildReportCard()
@@ -3381,7 +3381,7 @@ namespace SarahsToolkit
             stack.Children.Add(new TextBlock { Text = FormatBytes(_reportBytes) + " freed", FontSize = 46, FontWeight = FontWeights.Bold, Foreground = accent, Margin = new Thickness(0, 0, 0, 4) });
             stack.Children.Add(new TextBlock { Text = _reportFiles.ToString("N0") + " files · " + FormatDuration(_reportSeconds) + " · " + _reportDate.ToString("MMM d, yyyy"), FontSize = 14, Foreground = Brushes.White, Margin = new Thickness(0, 0, 0, 16) });
             foreach (var c in _reportCats.Where(c => c.Item2 > 0).OrderByDescending(c => c.Item2).Take(3))
-                stack.Children.Add(new TextBlock { Text = c.Item1 + " — " + FormatBytes(c.Item2), FontSize = 13, Foreground = muted, Margin = new Thickness(0, 0, 0, 2) });
+                stack.Children.Add(new TextBlock { Text = c.Item1 + ": " + FormatBytes(c.Item2), FontSize = 13, Foreground = muted, Margin = new Thickness(0, 0, 0, 2) });
             stack.Children.Add(new TextBlock { Text = "Cleaned with Sarah's Toolkit", FontSize = 11, Foreground = muted, Margin = new Thickness(0, 16, 0, 0) });
             return new Border
             {
@@ -3474,13 +3474,13 @@ namespace SarahsToolkit
                 DebloatPanel.Children.Add(new TextBlock
                 {
                     Text = _debloatLoadFailed
-                        ? "Couldn't load the debloat list — the check didn't run."
-                        : "All good — none of the listed bloatware apps are installed on this PC.",
+                        ? "Couldn't load the debloat list. The check didn't run."
+                        : "All good. None of the listed bloatware apps are installed on this PC.",
                     Foreground = (Brush)FindResource("DkMutedBrush"),
                     TextWrapping = TextWrapping.Wrap
                 });
             }
-            SetStatus(installed + " installed app(s) shown" +
+            SetStatus(installed + (installed == 1 ? " installed app shown" : " installed apps shown") +
                 (hidden > 0 ? ", " + hidden + " not installed (hidden)" : "") + ".");
         }
 
@@ -3499,7 +3499,7 @@ namespace SarahsToolkit
                 return;
             }
             var confirm = MessageBox.Show(
-                "Remove " + selected.Count + " app(s)?\n\n" +
+                "Remove " + selected.Count + (selected.Count == 1 ? " app?\n\n" : " apps?\n\n") +
                 string.Join("\n", selected.Select(a => "• " + a.Name)) +
                 "\n\nTo get one back later, reinstall it from the Microsoft Store.",
                 "Sarah's Toolkit", MessageBoxButton.YesNo, MessageBoxImage.Warning);
@@ -3608,7 +3608,7 @@ namespace SarahsToolkit
                 var def = (ServiceDefinition)cb.Tag;
                 cb.IsEnabled = def.Status != "Missing";
                 cb.IsChecked = false;
-                desc.Text = def.Description + "  —  Status: " + def.Status +
+                desc.Text = def.Description + " | Status: " + def.Status +
                             ", Startup: " + def.StartType +
                             (def.Status == "Missing" ? " (not present on this PC)" : "");
                 cb.Foreground = def.StartType == "Disabled" ? muted : normal;
@@ -3638,7 +3638,7 @@ namespace SarahsToolkit
                 return;
             }
             var confirm = MessageBox.Show(
-                "Disable " + selected.Count + " service(s)? They will be set to Disabled and stopped.\n\n" +
+                "Disable " + selected.Count + (selected.Count == 1 ? " service? It will be set to Disabled and stopped.\n\n" : " services? They will be set to Disabled and stopped.\n\n") +
                 string.Join("\n", selected.Select(s => "• " + s.DisplayName)) +
                 "\n\nRestore any of them later with 'Restore selected'.",
                 "Sarah's Toolkit", MessageBoxButton.YesNo, MessageBoxImage.Warning);
@@ -4093,7 +4093,7 @@ namespace SarahsToolkit
                 ? (apps.Count == 0
                     ? "No known apps found. You can still add folders manually below."
                     : "Everything detected is already excluded. You can still add folders manually below.")
-                : "Found " + visible.Count + " known app(s). Uncheck any you don't want excluded.";
+                : "Found " + visible.Count + (visible.Count == 1 ? " known app. Uncheck it if you don't want it excluded." : " known apps. Uncheck any you don't want excluded.");
             if (!string.IsNullOrEmpty(err))
                 DefenderStatusLabel.Text = "Could not read current exclusions: " + err;
             }
@@ -4124,12 +4124,12 @@ namespace SarahsToolkit
                     DefenderStatusLabel.Text = "Nothing selected.";
                     return;
                 }
-                DefenderStatusLabel.Text = "Adding " + paths.Count + " exclusion(s)…";
+                DefenderStatusLabel.Text = "Adding " + paths.Count + (paths.Count == 1 ? " exclusion…" : " exclusions…");
                 string err = "";
                 bool ok = await Task.Run(() => DefenderExclusionService.TryAddExclusions(paths, out err));
                 if (ok)
                 {
-                    DefenderStatusLabel.Text = "Excluded " + paths.Count + " folder(s). Defender will skip them in real-time scans.";
+                    DefenderStatusLabel.Text = "Excluded " + paths.Count + (paths.Count == 1 ? " folder. Defender will skip it in real-time scans." : " folders. Defender will skip them in real-time scans.");
                     ToolsLog("Defender exclusions added: " + string.Join(", ", paths.Select(CensorUserName)));
                 }
                 else
@@ -4205,7 +4205,7 @@ namespace SarahsToolkit
             try
             {
                 ulong before = MemoryService.GetAvailableBytes();
-                MemoryAvailLabel.Text = "Available: " + MemoryService.FormatGb(before) + " — purging…";
+                MemoryAvailLabel.Text = "Available: " + MemoryService.FormatGb(before) + ". Purging…";
                 SetStatus("Purging standby cache...");
                 string err = "";
                 bool ok = await Task.Run(() => MemoryService.TryPurgeStandbyList(out err));
@@ -4214,7 +4214,7 @@ namespace SarahsToolkit
                 if (ok)
                 {
                     double freedGb = Math.Max(0, (after - before) / 1073741824.0);
-                    string msg = "Purged the standby cache — freed " + freedGb.ToString("0.0") + " GB (" +
+                    string msg = "Purged the standby cache. Freed " + freedGb.ToString("0.0") + " GB (" +
                         MemoryService.FormatGb(before) + " → " + MemoryService.FormatGb(after) + " available).";
                     MemoryResultLabel.Text = msg;
                     ToolsLog("Memory purge: " + msg);
@@ -4240,7 +4240,7 @@ namespace SarahsToolkit
             try
             {
                 ulong before = MemoryService.GetAvailableBytes();
-                MemoryAvailLabel.Text = "Available: " + MemoryService.FormatGb(before) + " — freeing memory…";
+                MemoryAvailLabel.Text = "Available: " + MemoryService.FormatGb(before) + ". Freeing memory…";
                 SetStatus("Freeing memory (deep)...");
                 string err = "";
                 int trimmed = 0;
@@ -4635,7 +4635,7 @@ namespace SarahsToolkit
             if (selected.Count == 0) return;
             if (selected.Count > 1)
             {
-                MessageBox.Show("Run works on one task at a time — type a single index.", "Sarah's Toolkit", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Run works on one task at a time. Type a single index.", "Sarah's Toolkit", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
             await RunToolAsync("Run scheduled task", () => _diag.RunScheduledTaskAsync(selected[0]));
@@ -4647,7 +4647,7 @@ namespace SarahsToolkit
             var selected = ParseSelectedScheduledTasks();
             if (selected.Count == 0) return;
             string names = string.Join(", ", selected.Select(x => "'" + x.Name + "'"));
-            if (MessageBox.Show("Delete " + selected.Count + " scheduled task(s)?\n\n" + names + "\n\nThis cannot be undone.",
+            if (MessageBox.Show("Delete " + selected.Count + (selected.Count == 1 ? " scheduled task?\n\n" : " scheduled tasks?\n\n") + names + "\n\nThis cannot be undone.",
                 "Sarah's Toolkit", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
                 return;
             foreach (var entry in selected)
@@ -4864,7 +4864,7 @@ namespace SarahsToolkit
                     string dlUrl = info.Url +
                         (info.Url.Contains("?") ? "&" : "?") +
                         "t=" + DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-                    // The installer is hosted base64-encoded in the gist (gists are text-only).
+                    // The installer comes from the GitHub release; the manifest's encoding field says how it is stored ("raw" = plain bytes, "base64" = base64 text).
                     byte[] bytes;
                     if (string.Equals(info.Encoding, "base64", StringComparison.OrdinalIgnoreCase))
                         bytes = Convert.FromBase64String(await client.GetStringAsync(dlUrl));
@@ -4944,7 +4944,7 @@ namespace SarahsToolkit
                                     _perf.FormatTemp(idle) + " idle baseline)";
                     }
                 }
-                PerfStatus.Text = "Logging: " + s.Game + " — CPU " + s.CpuPct.ToString("0") +
+                PerfStatus.Text = "Logging: " + s.Game + ". CPU " + s.CpuPct.ToString("0") +
                     "% • RAM " + s.RamUsedGb.ToString("0.0") + "/" + s.RamTotalGb.ToString("0.0") + " GB" +
                     tempPart;
             }
@@ -5014,7 +5014,7 @@ namespace SarahsToolkit
                 }
                 else
                 {
-                    SetStatus("No temperature sensor found — baseline not recorded.");
+                    SetStatus("No temperature sensor found. Baseline not recorded.");
                 }
             }
             finally
@@ -5079,41 +5079,41 @@ namespace SarahsToolkit
                      !string.IsNullOrWhiteSpace(t.CheckScript)) &&
                     (string.IsNullOrWhiteSpace(t.RevertScript) ||
                      (t.Check == null && string.IsNullOrWhiteSpace(t.CheckScript))));
-                DevLogLine(((bad == 0 && dupes == 0 && scriptBad == 0) ? "PASS" : "FAIL") + ": tweaks.json — " +
+                DevLogLine(((bad == 0 && dupes == 0 && scriptBad == 0) ? "PASS" : "FAIL") + ": tweaks.json: " +
                     tweaks.Count + " tweaks, " + bad + " invalid, " + dupes + " duplicate ids, " +
                     scriptTweaks + " script tweaks (" + scriptBad + " missing revert/check)");
             }
-            catch (Exception ex) { DevLogLine("FAIL: tweaks.json — " + ex.Message); }
+            catch (Exception ex) { DevLogLine("FAIL: tweaks.json: " + ex.Message); }
 
             try
             {
                 var cats = _cleanup.LoadCategories();
                 int bad = cats.Count(c => string.IsNullOrWhiteSpace(c.Id) ||
                     string.IsNullOrWhiteSpace(c.Name) || c.Paths == null);
-                DevLogLine(((bad == 0 && cats.Count > 0) ? "PASS" : "FAIL") + ": cleanup.json — " +
+                DevLogLine(((bad == 0 && cats.Count > 0) ? "PASS" : "FAIL") + ": cleanup.json: " +
                     cats.Count + " categories, " + bad + " invalid");
             }
-            catch (Exception ex) { DevLogLine("FAIL: cleanup.json — " + ex.Message); }
+            catch (Exception ex) { DevLogLine("FAIL: cleanup.json: " + ex.Message); }
 
             try
             {
                 var apps = _debloat.LoadApps();
                 int bad = apps.Count(a => string.IsNullOrWhiteSpace(a.Id) ||
                     string.IsNullOrWhiteSpace(a.Name));
-                DevLogLine((bad == 0 ? "PASS" : "FAIL") + ": debloat.json — " +
+                DevLogLine((bad == 0 ? "PASS" : "FAIL") + ": debloat.json: " +
                     apps.Count + " apps, " + bad + " invalid");
             }
-            catch (Exception ex) { DevLogLine("FAIL: debloat.json — " + ex.Message); }
+            catch (Exception ex) { DevLogLine("FAIL: debloat.json: " + ex.Message); }
 
             try
             {
                 var svcs = _services.LoadDefinitions();
                 int bad = svcs.Count(s => string.IsNullOrWhiteSpace(s.Name) ||
                     string.IsNullOrWhiteSpace(s.DisplayName));
-                DevLogLine((bad == 0 ? "PASS" : "FAIL") + ": services.json — " +
+                DevLogLine((bad == 0 ? "PASS" : "FAIL") + ": services.json: " +
                     svcs.Count + " services, " + bad + " invalid");
             }
-            catch (Exception ex) { DevLogLine("FAIL: services.json — " + ex.Message); }
+            catch (Exception ex) { DevLogLine("FAIL: services.json: " + ex.Message); }
 
             try
             {
@@ -5128,10 +5128,10 @@ namespace SarahsToolkit
                         .Concat(p.Revert ?? Enumerable.Empty<string>()))
                     .Count(id => !tweakIds.Contains(id));
                 DevLogLine(((bad == 0 && dangling == 0) ? "PASS" : "FAIL") +
-                    ": presets.json — " + presets.Count + " presets, " +
+                    ": presets.json: " + presets.Count + " presets, " +
                     bad + " invalid, " + dangling + " dangling tweak refs");
             }
-            catch (Exception ex) { DevLogLine("FAIL: presets.json — " + ex.Message); }
+            catch (Exception ex) { DevLogLine("FAIL: presets.json: " + ex.Message); }
 
             try
             {
@@ -5172,9 +5172,9 @@ namespace SarahsToolkit
                         }
                     }
                 }
-                DevLogLine((violations == 0 ? "PASS" : "FAIL") + ": preset power order — plan switch first on apply, last on revert (" + violations + " violations)");
+                DevLogLine((violations == 0 ? "PASS" : "FAIL") + ": preset power order: plan switch first on apply, last on revert (" + violations + " violations)");
             }
-            catch (Exception ex) { DevLogLine("FAIL: preset power order — " + ex.Message); }
+            catch (Exception ex) { DevLogLine("FAIL: preset power order: " + ex.Message); }
 
             try
             {
@@ -5192,24 +5192,24 @@ namespace SarahsToolkit
                     probe.ImportFrom(exported);
                     string a = JsonSerializer.Serialize(_settings.Settings);
                     string b = JsonSerializer.Serialize(probe.Settings);
-                    DevLogLine((a == b ? "PASS" : "FAIL") + ": settings round-trip — ExportTo/ImportFrom, all fields");
+                    DevLogLine((a == b ? "PASS" : "FAIL") + ": settings round-trip: ExportTo/ImportFrom, all fields");
                 }
                 finally
                 {
                     try { Directory.Delete(tmp, true); } catch { }
                 }
             }
-            catch (Exception ex) { DevLogLine("FAIL: settings round-trip — " + ex.Message); }
+            catch (Exception ex) { DevLogLine("FAIL: settings round-trip: " + ex.Message); }
 
             try
             {
                 var releases = _games.LoadUpcoming();
                 int bad = releases.Count(r => string.IsNullOrWhiteSpace(r.Title) ||
                     r.Date == default(DateTime));
-                DevLogLine((bad == 0 ? "PASS" : "FAIL") + ": game_releases.json — " +
+                DevLogLine((bad == 0 ? "PASS" : "FAIL") + ": game_releases.json: " +
                     releases.Count + " upcoming releases, " + bad + " invalid");
             }
-            catch (Exception ex) { DevLogLine("FAIL: game_releases.json — " + ex.Message); }
+            catch (Exception ex) { DevLogLine("FAIL: game_releases.json: " + ex.Message); }
         }
 
         private async void DevUpdateCheck_Click(object sender, RoutedEventArgs e)
@@ -5230,7 +5230,7 @@ namespace SarahsToolkit
                 if (!info.Available && !string.IsNullOrEmpty(info.Message))
                     DevLogLine("INFO: " + info.Message);
             }
-            catch (Exception ex) { DevLogLine("FAIL: update check — " + ex.Message); }
+            catch (Exception ex) { DevLogLine("FAIL: update check: " + ex.Message); }
         }
 
         private async void DevPayloadCheck_Click(object sender, RoutedEventArgs e)
@@ -5271,7 +5271,7 @@ namespace SarahsToolkit
                         ", installer footer " + (footer ? "OK" : "BAD"));
                 }
             }
-            catch (Exception ex) { DevLogLine("FAIL: payload — " + ex.Message); }
+            catch (Exception ex) { DevLogLine("FAIL: payload: " + ex.Message); }
         }
 
         private async void DevEnvCheck_Click(object sender, RoutedEventArgs e)
@@ -5295,7 +5295,7 @@ namespace SarahsToolkit
                 }
                 catch (Exception ex)
                 {
-                    Dispatcher.Invoke(new Action(() => DevLogLine("FAIL: admin check — " + ex.Message)));
+                    Dispatcher.Invoke(new Action(() => DevLogLine("FAIL: admin check: " + ex.Message)));
                 }
                 Dispatcher.Invoke(new Action(() => DevLogLine(
                     "INFO: OS " + Environment.OSVersion.Version +
@@ -5309,7 +5309,7 @@ namespace SarahsToolkit
                 }
                 catch (Exception ex)
                 {
-                    Dispatcher.Invoke(new Action(() => DevLogLine("FAIL: PowerShell — " + ex.Message)));
+                    Dispatcher.Invoke(new Action(() => DevLogLine("FAIL: PowerShell: " + ex.Message)));
                 }
             });
         }
@@ -5330,7 +5330,7 @@ namespace SarahsToolkit
                 if (!nav || !page)
                 {
                     bad++;
-                    DevLogLine("FAIL: " + p + " — nav button found: " + nav + ", page found: " + page);
+                    DevLogLine("FAIL: " + p + ": nav button found: " + nav + ", page found: " + page);
                 }
             }
             if (bad == 0)
@@ -5352,7 +5352,7 @@ namespace SarahsToolkit
                 DevLogLine(spark.Values.Length == 4 ? "PASS: sparkline control constructs"
                     : "FAIL: sparkline control");
             }
-            catch (Exception ex) { DevLogLine("FAIL: sparkline — " + ex.Message); }
+            catch (Exception ex) { DevLogLine("FAIL: sparkline: " + ex.Message); }
 
             try
             {
@@ -5362,13 +5362,13 @@ namespace SarahsToolkit
                 LogVitalRange("Memory", _vitals.Ram, 0, 100, v => v.ToString("0") + "%");
                 LogVitalRange("Disk", _vitals.Disk, 0, 100, v => v.ToString("0") + "%");
                 if (double.IsNaN(_vitals.NetMbps))
-                    DevLogLine("INFO: network — no interface counters on this machine");
+                    DevLogLine("INFO: network: no interface counters on this machine");
                 else if (_vitals.NetMbps < 0)
-                    DevLogLine("FAIL: network — negative throughput: " + _vitals.NetMbps);
+                    DevLogLine("FAIL: network: negative throughput: " + _vitals.NetMbps);
                 else
                     DevLogLine("PASS: network = " + FormatMbps(_vitals.NetMbps));
                 if (double.IsNaN(_vitals.PingMs))
-                    DevLogLine("INFO: ping — ICMP blocked or no network");
+                    DevLogLine("INFO: ping: ICMP blocked or no network");
                 else if (_vitals.PingMs < 0 || _vitals.PingMs > 10000)
                     DevLogLine("FAIL: ping out of range: " + _vitals.PingMs);
                 else
@@ -5381,14 +5381,14 @@ namespace SarahsToolkit
                 }
                 DevLogLine("PASS: vital histories within capacity");
             }
-            catch (Exception ex) { DevLogLine("FAIL: vitals sampling — " + ex.Message); }
+            catch (Exception ex) { DevLogLine("FAIL: vitals sampling: " + ex.Message); }
         }
 
         private void LogVitalRange(string name, double v, double min, double max,
             Func<double, string> format)
         {
             if (double.IsNaN(v))
-                DevLogLine("INFO: " + name + " — counter unavailable on this machine");
+                DevLogLine("INFO: " + name + ": counter unavailable on this machine");
             else if (v < min || v > max)
                 DevLogLine("FAIL: " + name + " out of range: " + v);
             else
@@ -5403,7 +5403,7 @@ namespace SarahsToolkit
                 var b = await _health.GetBatteryInfoAsync();
                 if (!b.HasBattery)
                 {
-                    DevLogLine("PASS: battery query — no battery detected, handled as desktop");
+                    DevLogLine("PASS: battery query: no battery detected, handled as desktop");
                 }
                 else if (!double.IsNaN(b.HealthPercent) &&
                     (b.HealthPercent < 0 || b.HealthPercent > 110))
@@ -5412,41 +5412,41 @@ namespace SarahsToolkit
                 }
                 else
                 {
-                    DevLogLine("PASS: battery query — health " +
+                    DevLogLine("PASS: battery query: health " +
                         (double.IsNaN(b.HealthPercent) ? "unknown"
                             : b.HealthPercent.ToString("0") + "%") +
                         ", cycles " + (b.CycleCount >= 0 ? b.CycleCount.ToString() : "unknown"));
                 }
             }
-            catch (Exception ex) { DevLogLine("FAIL: battery query — " + ex.Message); }
+            catch (Exception ex) { DevLogLine("FAIL: battery query: " + ex.Message); }
 
             try
             {
                 var disks = await _health.GetDiskHealthAsync();
                 if (disks.Count == 0)
                 {
-                    DevLogLine("FAIL: disk health — no disks returned");
+                    DevLogLine("FAIL: disk health: no disks returned");
                 }
                 else
                 {
                     bool sane = disks.All(d => !string.IsNullOrWhiteSpace(d.Name) &&
                         (d.WearPercent == -1 || (d.WearPercent >= 0 && d.WearPercent <= 100)) &&
                         (d.TemperatureC == -1 || (d.TemperatureC >= 0 && d.TemperatureC < 120)));
-                    DevLogLine((sane ? "PASS" : "FAIL") + ": disk health — " +
-                        disks.Count + " disk(s), values " + (sane ? "sane" : "out of range"));
+                    DevLogLine((sane ? "PASS" : "FAIL") + ": disk health: " +
+                        disks.Count + (disks.Count == 1 ? " disk, values " : " disks, values ") + (sane ? "sane" : "out of range"));
                 }
             }
-            catch (Exception ex) { DevLogLine("FAIL: disk health — " + ex.Message); }
+            catch (Exception ex) { DevLogLine("FAIL: disk health: " + ex.Message); }
 
             try
             {
                 DevLogLine("INFO: Windows Update check can take a minute on first run…");
                 var u = await _health.GetWindowsUpdateInfoAsync();
                 DevLogLine(u.Checked
-                    ? "PASS: Windows Update query — " + u.PendingCount + " pending"
-                    : "FAIL: Windows Update query — no result");
+                    ? "PASS: Windows Update query: " + u.PendingCount + " pending"
+                    : "FAIL: Windows Update query: no result");
             }
-            catch (Exception ex) { DevLogLine("FAIL: Windows Update query — " + ex.Message); }
+            catch (Exception ex) { DevLogLine("FAIL: Windows Update query: " + ex.Message); }
 
             // Maintenance buttons exist and are wired; the actions themselves are
             // never run here because this suite promises not to change the system.
