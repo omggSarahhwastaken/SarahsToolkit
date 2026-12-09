@@ -458,9 +458,15 @@ static void DoInstall(const char *selfPath) {
 
     /* ---- Step 1: extract ---------------------------------------- */
     printf("[1/2] Extracting application files...\n");
-    _snprintf(appDir, sizeof(appDir), "%sstkapp", tmp);
+    /* Unique per run: a fixed %TEMP%\stkapp let any process pre-create
+     * the folder (or leave a crashed run's files behind) and have them
+     * swept into the install. PID + tick count makes the name
+     * unguessable enough that a pre-planted dir can't be targeted. */
+    _snprintf(appDir, sizeof(appDir), "%sstkapp_%lu_%lu", tmp,
+              (unsigned long)GetCurrentProcessId(), (unsigned long)GetTickCount());
     appDir[sizeof(appDir) - 1] = 0;
-    _snprintf(zipPath, sizeof(zipPath), "%sstkapp.zip", tmp);
+    _snprintf(zipPath, sizeof(zipPath), "%sstkapp_%lu_%lu.zip", tmp,
+              (unsigned long)GetCurrentProcessId(), (unsigned long)GetTickCount());
     zipPath[sizeof(zipPath) - 1] = 0;
     if (!ExtractPayload(selfPath, appDir, zipPath))
         Fail("Could not extract the application files.");

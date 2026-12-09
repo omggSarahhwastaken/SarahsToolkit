@@ -24,7 +24,7 @@ namespace SarahsToolkit.Services
             return Task.Run(() =>
             {
                 var sb = new StringBuilder();
-                sb.AppendLine("$ids = @(" + string.Join(",", apps.Select(a => "'" + a.Id + "'")) + ")");
+                sb.AppendLine("$ids = @(" + string.Join(",", apps.Select(a => "'" + a.Id.Replace("'", "''") + "'")) + ")");
                 sb.AppendLine("foreach ($id in $ids) {");
                 sb.AppendLine("  $pat = $id + '*'");
                 sb.AppendLine("  $n = @(Get-AppxPackage -Name $pat -AllUsers -ErrorAction SilentlyContinue).Count");
@@ -49,7 +49,7 @@ namespace SarahsToolkit.Services
             return Task.Run(() =>
             {
                 var sb = new StringBuilder();
-                sb.AppendLine("$junk = @(" + string.Join(",", ids.Select(i => "'" + i + "'")) + ")");
+                sb.AppendLine("$junk = @(" + string.Join(",", ids.Select(i => "'" + i.Replace("'", "''") + "'")) + ")");
                 sb.AppendLine("$prov = @(Get-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue)");
                 sb.AppendLine("foreach ($j in $junk) {");
                 sb.AppendLine("  $pat = $j + '*'");

@@ -49,21 +49,40 @@ namespace SarahsToolkit.Services
         // it is missing or broken — re-downloading it on every test made
         // each run wait on the download and fail outright when the CDN
         // hiccupped. A --version check proves the cached copy still runs.
+        // The download and the cached exe are both pinned by SHA-256:
+        // the cached copy sits in %TEMP% under a predictable name, and
+        // without a hash check anything that can write there could swap
+        // in a different binary for this elevated app to execute.
+        private const string SpeedTestZipHash =
+            "13e3d888b845d301a556419e31f14ab9bff57e3f06089ef2fd3bdc9ba6841efa";
+        private const string SpeedTestExeHash =
+            "c73c4ac2a7cdc48829fe0f9d7ec91ca41c8b434490d4eb3205aad69c7aa3b921";
+
         public Task<PowerShellResult> EnsureSpeedTestCliAsync()
         {
             var sb = new StringBuilder();
             sb.Append("$workDir = Join-Path $env:TEMP 'sarahs_toolkit_speedtest'; ");
             sb.Append("$zip = Join-Path $workDir 'speedtest.zip'; ");
             sb.Append("$exe = Join-Path $workDir 'speedtest.exe'; ");
+            sb.Append("$zipHash = '" + SpeedTestZipHash + "'; ");
+            sb.Append("$exeHash = '" + SpeedTestExeHash + "'; ");
             sb.Append("try { ");
             sb.Append("if (Test-Path $exe) { ");
-            sb.Append("& $exe --version 2>$null | Out-Null; ");
-            sb.Append("if ($LASTEXITCODE -eq 0) { Write-Output 'OK|cached' } else { Remove-Item $exe -Force -ErrorAction SilentlyContinue } }; ");
+            // Hash first, execute second: the --version check runs the
+            // binary, so a swapped cached copy must never reach it.
+            sb.Append("$h = (Get-FileHash -Path $exe -Algorithm SHA256 -ErrorAction Stop).Hash; ");
+            sb.Append("if ($h -ne $exeHash) { Remove-Item $exe -Force -ErrorAction SilentlyContinue } ");
+            sb.Append("else { & $exe --version 2>$null | Out-Null; ");
+            sb.Append("if ($LASTEXITCODE -eq 0) { Write-Output 'OK|cached' } else { Remove-Item $exe -Force -ErrorAction SilentlyContinue } } }; ");
             sb.Append("if (-not (Test-Path $exe)) { ");
             sb.Append("New-Item -ItemType Directory -Path $workDir -Force | Out-Null; ");
             sb.Append("Invoke-WebRequest -Uri 'https://install.speedtest.net/app/cli/ookla-speedtest-1.2.0-win64.zip' -OutFile $zip -UseBasicParsing -ErrorAction Stop; ");
+            sb.Append("$zh = (Get-FileHash -Path $zip -Algorithm SHA256 -ErrorAction Stop).Hash; ");
+            sb.Append("if ($zh -ne $zipHash) { Remove-Item $zip -Force -ErrorAction SilentlyContinue; throw 'speedtest download failed its integrity check' }; ");
             sb.Append("Expand-Archive -Path $zip -DestinationPath $workDir -Force -ErrorAction Stop; ");
             sb.Append("if (-not (Test-Path $exe)) { throw 'speedtest.exe missing after extraction' }; ");
+            sb.Append("$eh = (Get-FileHash -Path $exe -Algorithm SHA256 -ErrorAction Stop).Hash; ");
+            sb.Append("if ($eh -ne $exeHash) { Remove-Item $exe -Force -ErrorAction SilentlyContinue; throw 'speedtest.exe failed its integrity check' }; ");
             sb.Append("Remove-Item $zip -Force -ErrorAction SilentlyContinue; ");
             sb.Append("Write-Output 'OK|downloaded' } ");
             sb.Append("} catch { Write-Output ('ERROR|' + $_.Exception.Message) } ");

@@ -53,6 +53,12 @@ namespace SarahsToolkit.Services
                                 Available = false,
                                 Message = "You're on v" + current + ". No releases published yet."
                             };
+                        if (!IsTrustedDownloadUrl(dl))
+                            return new UpdateInfo
+                            {
+                                Available = false,
+                                Message = "Update check failed: the published download address is not a trusted GitHub address. You're still on v" + current + "."
+                            };
                         if (!TryParseVersion(latest))
                             return new UpdateInfo
                             {
@@ -83,6 +89,22 @@ namespace SarahsToolkit.Services
             {
                 return new UpdateInfo { Available = false, Message = "Update check failed: " + ex.Message };
             }
+        }
+
+        // The manifest is the only thing standing between the user and
+        // whatever download URL it names, so the address is allow-listed:
+        // HTTPS to github.com (release assets) or objects.githubusercontent.com.
+        // A compromised manifest must never be able to point the updater
+        // at an arbitrary host or downgrade to plain HTTP. (The SHA-256 in
+        // the manifest only guards the download itself — it is set by the
+        // same manifest, so it can't catch a manifest that was tampered
+        // with. The gist account stays the root trust here.)
+        private static bool IsTrustedDownloadUrl(string url)
+        {
+            if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)) return false;
+            if (!string.Equals(uri.Scheme, "https", StringComparison.OrdinalIgnoreCase)) return false;
+            return string.Equals(uri.Host, "github.com", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(uri.Host, "objects.githubusercontent.com", StringComparison.OrdinalIgnoreCase);
         }
 
         private static bool IsNewer(string latest, string current)

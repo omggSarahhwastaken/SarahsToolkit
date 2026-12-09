@@ -24,7 +24,7 @@ namespace SarahsToolkit.Services
             return Task.Run(() =>
             {
                 var sb = new StringBuilder();
-                sb.AppendLine("$svcs = @(" + string.Join(",", defs.Select(d => "'" + d.Name + "'")) + ")");
+                sb.AppendLine("$svcs = @(" + string.Join(",", defs.Select(d => "'" + d.Name.Replace("'", "''") + "'")) + ")");
                 sb.AppendLine("foreach ($s in $svcs) {");
                 sb.AppendLine("  $svc = Get-Service -Name $s -ErrorAction SilentlyContinue");
                 sb.AppendLine("  if ($svc) { Write-Output ($s + '|' + $svc.Status + '|' + $svc.StartType) }");
@@ -64,7 +64,7 @@ namespace SarahsToolkit.Services
         private static string BuildScript(List<string> names, string startupType)
         {
             var sb = new StringBuilder();
-            sb.AppendLine("$svcs = @(" + string.Join(",", names.Select(n => "'" + n + "'")) + ")");
+            sb.AppendLine("$svcs = @(" + string.Join(",", names.Select(n => "'" + n.Replace("'", "''") + "'")) + ")");
             sb.AppendLine("$n = 0");
             sb.AppendLine("foreach ($s in $svcs) {");
             sb.AppendLine("  if (Get-Service -Name $s -ErrorAction SilentlyContinue) {");

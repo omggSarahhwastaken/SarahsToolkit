@@ -87,7 +87,7 @@ namespace SarahsToolkit.Services
 
                     if (cat.StopServices != null && cat.StopServices.Count > 0)
                     {
-                        string names = string.Join(",", cat.StopServices.Select(n => "'" + n + "'"));
+                        string names = string.Join(",", cat.StopServices.Select(n => "'" + n.Replace("'", "''") + "'"));
                         PowerShellRunner.RunScript("Stop-Service -Name " + names + " -Force -ErrorAction SilentlyContinue", 1);
                     }
 
@@ -135,7 +135,7 @@ namespace SarahsToolkit.Services
                         // cancelled or blew up mid-category.
                         if (cat.StartServices != null && cat.StartServices.Count > 0)
                         {
-                            string names = string.Join(",", cat.StartServices.Select(n => "'" + n + "'"));
+                            string names = string.Join(",", cat.StartServices.Select(n => "'" + n.Replace("'", "''") + "'"));
                             PowerShellRunner.RunScript("Start-Service -Name " + names + " -ErrorAction SilentlyContinue", 1);
                         }
                     }
