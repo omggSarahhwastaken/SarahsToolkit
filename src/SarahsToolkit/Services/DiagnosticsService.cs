@@ -3,11 +3,9 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Net.Http;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Text;
-using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using SarahsToolkit.Models;
@@ -104,7 +102,7 @@ namespace SarahsToolkit.Services
 
         public Task<PowerShellResult> SfcScanAsync()
         {
-            return Task.Run(() => PowerShellRunner.RunScript("sfc /scannow", 30));
+            return Task.Run(() => PowerShellRunner.RunScript("& \"$env:SystemRoot\\System32\\sfc.exe\" /scannow", 30));
         }
 
         public Task<PowerShellResult> ListStartupAsync()
@@ -259,9 +257,16 @@ namespace SarahsToolkit.Services
             return Task.Run(() => PowerShellRunner.RunScript(script, 2));
         }
 
+        private const string NoReparseHelpers =
+            "function Test-Reparse($p) { $i = Get-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue; if (-not $i) { return $true }; return [bool]($i.Attributes -band [System.IO.FileAttributes]::ReparsePoint) }; " +
+            "function Remove-ReparseLink($p) { $i = Get-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue; if (-not $i) { return }; if ($i.PSIsContainer) { & \"$env:SystemRoot\\System32\\cmd.exe\" /c rmdir \"$p\" 2>$null | Out-Null } else { Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue } }; " +
+            "function Clear-TreeNoReparse($root) { if (Test-Reparse $root) { return }; foreach ($c in @(Get-ChildItem -LiteralPath $root -Force -ErrorAction SilentlyContinue)) { if ($c.Attributes -band [System.IO.FileAttributes]::ReparsePoint) { Remove-ReparseLink $c.FullName; continue }; if ($c.PSIsContainer) { Clear-TreeNoReparse $c.FullName; Remove-Item -LiteralPath $c.FullName -Force -ErrorAction SilentlyContinue } else { Remove-Item -LiteralPath $c.FullName -Force -ErrorAction SilentlyContinue } } }; " +
+            "function Get-TreeFilesNoReparse($root) { $out = @(); if (Test-Reparse $root) { return $out }; $st = New-Object System.Collections.Stack; $st.Push($root); while ($st.Count -gt 0) { $cur = $st.Pop(); foreach ($c in @(Get-ChildItem -LiteralPath $cur -Force -ErrorAction SilentlyContinue)) { if ($c.Attributes -band [System.IO.FileAttributes]::ReparsePoint) { continue }; if ($c.PSIsContainer) { $st.Push($c.FullName) } else { $out += $c } } }; return $out }; " +
+            "function Get-TreeSizeNoReparse($root) { $s = (Get-TreeFilesNoReparse $root | Measure-Object -Property Length -Sum).Sum; if ($s) { return $s }; return 0 }; ";
+
         public Task<PowerShellResult> ShaderSweepAsync()
         {
-            string script =
+            string script = NoReparseHelpers +
                 "$paths = @(" +
                 "\"$env:LOCALAPPDATA\\NVIDIA\\DXCache\"," +
                 "\"$env:LOCALAPPDATA\\NVIDIA\\GLCache\"," +
@@ -275,8 +280,8 @@ namespace SarahsToolkit.Services
                 "); " +
                 "$n = 0; " +
                 "foreach ($p in $paths) { " +
-                "if (Test-Path -LiteralPath $p) { " +
-                "Get-ChildItem -LiteralPath $p -Force -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue; " +
+                "if ((Test-Path -LiteralPath $p) -and -not (Test-Reparse $p)) { " +
+                "Clear-TreeNoReparse $p; " +
                 "$n++ } }; " +
                 "Write-Output (\"Shader sweep done (\" + $n + \" locations cleared). Reboot recommended.\")";
             return Task.Run(() => PowerShellRunner.RunScript(script, 5));
@@ -286,7 +291,7 @@ namespace SarahsToolkit.Services
         {
             string script =
                 "Write-Output 'Resetting BITS transfer queue...'; " +
-                "bitsadmin /reset /allusers | Out-Null; " +
+                "& \"$env:SystemRoot\\System32\\bitsadmin.exe\" /reset /allusers | Out-Null; " +
                 "$svcs = @('bits', 'wuauserv', 'cryptsvc', 'msiserver'); " +
                 "foreach ($s in $svcs) { Stop-Service -Name $s -Force -ErrorAction SilentlyContinue }; " +
                 "$results = @(); " +
@@ -311,89 +316,6 @@ namespace SarahsToolkit.Services
             public bool HasIssues { get; set; }
             public List<string> Issues { get; set; } = new List<string>();
             public List<string> Fixes { get; set; } = new List<string>();
-        }
-
-        private const string TroubleshootWebhookGistUrl =
-            "https://gist.githubusercontent.com/omggSarahhwastaken/54a8cf8959152b4b83e107c18d7aedfd/raw/toolkit-webhook.json";
-
-        public static async Task<string> FetchTroubleshootWebhookUrlAsync()
-        {
-            try
-            {
-                using (var http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) })
-                {
-                    string json = await http.GetStringAsync(TroubleshootWebhookGistUrl);
-                    using (var doc = JsonDocument.Parse(json))
-                    {
-                        if (doc.RootElement.TryGetProperty("webhook", out var w))
-                        {
-                            string url = w.GetString();
-                            if (!string.IsNullOrWhiteSpace(url) &&
-                                url.StartsWith("https://discord.com/api/webhooks/", StringComparison.Ordinal))
-                                return url.Trim();
-                        }
-                    }
-                }
-            }
-            catch { }
-            return null;
-        }
-
-        public static async Task<bool> PostTroubleshootReportAsync(
-            string webhookUrl, TroubleshootReport report, string version, string windowsBuild)
-        {
-            try
-            {
-                bool hasIssues = report.HasIssues;
-                string desc;
-                if (hasIssues)
-                {
-                    var sb = new StringBuilder();
-                    sb.Append("**Detected Issues:**\n");
-                    sb.Append(report.Issues.Count > 0
-                        ? string.Join("\n", report.Issues)
-                        : "None recorded.");
-                    if (report.Fixes.Count > 0)
-                    {
-                        sb.Append("\n\n**Auto-Fix Actions Taken:**\n");
-                        sb.Append(string.Join("\n", report.Fixes));
-                    }
-                    desc = sb.ToString();
-                }
-                else
-                {
-                    desc = "Scan finished. No errors or issues found.";
-                }
-                if (desc.Length > 4000) desc = desc.Substring(0, 3997) + "...";
-                var payload = new
-                {
-                    embeds = new[]
-                    {
-                        new
-                        {
-                            title = (hasIssues ? "[!] " : "[+] ") + "Auto-Troubleshoot Report (Version " + version + ")",
-                            color = hasIssues ? 15158332 : 3066993,
-                            description = desc,
-                            fields = new[]
-                            {
-                                new { name = "Toolkit Version", value = version, inline = true },
-                                new { name = "Windows Build", value = windowsBuild, inline = true },
-                                new { name = "Reporter", value = Environment.MachineName, inline = true }
-                            },
-                            footer = new { text = "Sarah's Toolkit " + version },
-                            timestamp = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
-                        }
-                    }
-                };
-                string json = JsonSerializer.Serialize(payload);
-                using (var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) })
-                using (var content = new StringContent(json, Encoding.UTF8, "application/json"))
-                {
-                    var resp = await http.PostAsync(webhookUrl, content);
-                    return resp.IsSuccessStatusCode;
-                }
-            }
-            catch { return false; }
         }
 
         public Task<TroubleshootReport> TroubleshootWithReportAsync()
@@ -421,8 +343,8 @@ namespace SarahsToolkit.Services
                 "if ($tcpOk) { Write-Output 'Internet: OK (ping blocked, TCP works)' } " +
                 "else { Write-Output 'Internet: FAILED - flushing DNS and resetting Winsock and TCP/IP...'; " +
                 "$issuesLog += \"Network connectivity issue detected (8.8.8.8 unreachable). Running auto-fix...\"; " +
-                "Clear-DnsClientCache; ipconfig /flushdns | Out-Null; netsh winsock reset | Out-Null; " +
-                "netsh int ip reset \"$env:TEMP\\sarahs_netsh_reset.log\" | Out-Null; " +
+                "Clear-DnsClientCache; & \"$env:SystemRoot\\System32\\ipconfig.exe\" /flushdns | Out-Null; & \"$env:SystemRoot\\System32\\netsh.exe\" winsock reset | Out-Null; " +
+                "& \"$env:SystemRoot\\System32\\netsh.exe\" int ip reset \"$env:TEMP\\sarahs_netsh_reset.log\" | Out-Null; " +
                 "Remove-Item \"$env:TEMP\\sarahs_netsh_reset.log\" -Force -ErrorAction SilentlyContinue; " +
                 "$fixedActions += \"Reset Winsock, TCP/IP stack, and flushed DNS.\"; " +
                 "Write-Output 'Network stack reset. Reboot recommended.' } }; " +
@@ -513,16 +435,100 @@ namespace SarahsToolkit.Services
             });
         }
 
-        public Task<PowerShellResult> PackageUpdaterAsync()
+        public class PackageUpdate
+        {
+            public string Name { get; set; } = "";
+            public string Id { get; set; } = "";
+            public string Version { get; set; } = "";
+            public string Available { get; set; } = "";
+        }
+
+        public Task<List<PackageUpdate>> ListPackageUpdatesAsync()
         {
             string script =
-                "Write-Output 'Upgrading installed packages with winget (10 minute limit)...'; " +
-                "$p = Start-Process -FilePath 'winget' -ArgumentList 'upgrade --all --accept-package-agreements --accept-source-agreements --disable-interactivity --silent' -PassThru -WindowStyle Hidden; " +
-                "if (-not $p.WaitForExit(600000)) { try { $p.Kill() } catch {}; Write-Output 'winget hit the 10 minute limit and was stopped (run Package Updater again later).' } " +
-                "elseif ($p.ExitCode -eq 0) { Write-Output 'winget finished successfully.' } " +
-                "elseif ($p.ExitCode -eq -1978335189) { Write-Output 'winget finished: no applicable updates found.' } " +
-                "else { Write-Output ('winget finished with failures (exit code ' + $p.ExitCode + '). Run ''winget upgrade --all'' in a terminal for details.') }";
-            return Task.Run(() => PowerShellRunner.RunScript(script, 12));
+                "$winget = (Get-Command winget.exe -ErrorAction SilentlyContinue).Source; " +
+                "if (-not $winget) { Write-Output 'ERROR|winget was not found on this PC.'; exit 0 }; " +
+                "& $winget upgrade --accept-source-agreements --disable-interactivity 2>&1 | ForEach-Object { Write-Output $_ }";
+            return Task.Run(() =>
+            {
+                var r = PowerShellRunner.RunScript(script, 5);
+                return ParsePackageUpdates(r.Output ?? "");
+            });
+        }
+
+        public static List<PackageUpdate> ParsePackageUpdates(string output)
+        {
+            var list = new List<PackageUpdate>();
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            int idAt = -1, versionAt = -1, availableAt = -1, sourceAt = -1;
+            foreach (var rawLine in output.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None))
+            {
+                string line = rawLine.TrimEnd();
+                if (line.StartsWith("Name", StringComparison.Ordinal) &&
+                    line.Contains(" Id ") && line.Contains("Version") && line.Contains("Available"))
+                {
+                    idAt = line.IndexOf("Id", StringComparison.Ordinal);
+                    versionAt = line.IndexOf("Version", StringComparison.Ordinal);
+                    availableAt = line.IndexOf("Available", StringComparison.Ordinal);
+                    sourceAt = line.IndexOf("Source", StringComparison.Ordinal);
+                    continue;
+                }
+                if (idAt < 0) continue;
+                if (line.Length <= idAt || string.IsNullOrWhiteSpace(line))
+                {
+                    continue;
+                }
+                if (line.TrimStart().StartsWith("-")) continue;
+                string Slice(int from, int to)
+                {
+                    if (from >= line.Length) return "";
+                    int end = to > from && to <= line.Length ? to : line.Length;
+                    return line.Substring(from, end - from).Trim();
+                }
+                string name = Slice(0, idAt);
+                string id = Slice(idAt, versionAt);
+                string version = Slice(versionAt, availableAt);
+                string available = Slice(availableAt, sourceAt);
+                if (id.Length == 0 || id.Contains(" ") || name.Length == 0) continue;
+                bool idOk = true;
+                foreach (char c in id)
+                {
+                    if (!(char.IsLetterOrDigit(c) || c == '.' || c == '-' || c == '_' || c == '+'))
+                        idOk = false;
+                }
+                if (!idOk) continue;
+                if (!seen.Add(id)) continue;
+                list.Add(new PackageUpdate
+                {
+                    Name = name,
+                    Id = id,
+                    Version = version,
+                    Available = available
+                });
+            }
+            return list;
+        }
+
+        public Task<PowerShellResult> PackageUpdaterAsync(List<string> ids)
+        {
+            var sb = new StringBuilder();
+            sb.Append("$winget = (Get-Command winget.exe -ErrorAction SilentlyContinue).Source; ");
+            sb.Append("if (-not $winget) { Write-Output 'winget was not found on this PC.'; exit 0 }; ");
+            sb.Append("$ids = @(");
+            for (int i = 0; i < ids.Count; i++)
+            {
+                if (i > 0) sb.Append(", ");
+                sb.Append("'" + ids[i].Replace("'", "''") + "'");
+            }
+            sb.Append("); ");
+            sb.Append("foreach ($id in $ids) { ");
+            sb.Append("Write-Output ('Updating ' + $id + '...'); ");
+            sb.Append("& $winget upgrade --id $id --exact --accept-package-agreements --accept-source-agreements --disable-interactivity --silent 2>&1 | ForEach-Object { Write-Output $_ }; ");
+            sb.Append("if ($LASTEXITCODE -eq 0) { Write-Output ('Done: ' + $id) } ");
+            sb.Append("elseif ($LASTEXITCODE -eq -1978335189) { Write-Output ('Already up to date: ' + $id) } ");
+            sb.Append("else { Write-Output ('Failed: ' + $id + ' (exit code ' + $LASTEXITCODE + ')') } }; ");
+            sb.Append("Write-Output 'Package updates finished.'");
+            return Task.Run(() => PowerShellRunner.RunScript(sb.ToString(), 15));
         }
 
         public Task<PowerShellResult> StoreUpdaterAsync()
@@ -550,9 +556,9 @@ namespace SarahsToolkit.Services
         {
             string script =
                 "Write-Output 'Clearing event logs...'; " +
-                "wevtutil el | ForEach-Object { wevtutil cl \"$_\" 2>$null }; " +
+                "& \"$env:SystemRoot\\System32\\wevtutil.exe\" el | ForEach-Object { & \"$env:SystemRoot\\System32\\wevtutil.exe\" cl \"$_\" 2>$null }; " +
                 "Write-Output 'Running DISM component cleanup (this takes a while)...'; " +
-                "Dism.exe /Online /Cleanup-Image /StartComponentCleanup | Out-Null; " +
+                "& \"$env:SystemRoot\\System32\\Dism.exe\" /Online /Cleanup-Image /StartComponentCleanup | Out-Null; " +
                 "Write-Output 'System maintenance done.'";
             return Task.Run(() => PowerShellRunner.RunScript(script, 20));
         }
@@ -568,15 +574,15 @@ namespace SarahsToolkit.Services
         public Task<PowerShellResult> ClearCrashDumpsAsync()
         {
             var sb = new StringBuilder();
+            sb.Append(NoReparseHelpers);
             sb.Append("$total = 0; ");
             sb.Append("$targets = @('C:\\Windows\\Minidump', \"$env:PROGRAMDATA\\Microsoft\\Windows\\WER\", \"$env:LOCALAPPDATA\\CrashDumps\", 'C:\\Windows\\MEMORY.DMP'); ");
             sb.Append("foreach ($t in $targets) { ");
-            sb.Append("$it = Get-Item $t -Force -ErrorAction SilentlyContinue; ");
+            sb.Append("$it = Get-Item -LiteralPath $t -Force -ErrorAction SilentlyContinue; ");
             sb.Append("if (-not $it) { continue }; ");
-            sb.Append("$size = (Get-ChildItem $t -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum; ");
-            sb.Append("if ($size) { $total += $size }; ");
-            sb.Append("if ($it.PSIsContainer) { Remove-Item \"$t\\*\" -Recurse -Force -ErrorAction SilentlyContinue } ");
-            sb.Append("else { Remove-Item $t -Force -ErrorAction SilentlyContinue } }; ");
+            sb.Append("if ($it.Attributes -band [System.IO.FileAttributes]::ReparsePoint) { continue }; ");
+            sb.Append("if ($it.PSIsContainer) { $total += Get-TreeSizeNoReparse $t; Clear-TreeNoReparse $t } ");
+            sb.Append("else { $total += $it.Length; Remove-Item -LiteralPath $t -Force -ErrorAction SilentlyContinue } }; ");
             sb.Append("Write-Output ('Crash dumps cleared. Freed: ' + [math]::Round($total / 1MB, 1) + ' MB'); ");
             return Task.Run(() => PowerShellRunner.RunScript(sb.ToString(), 5));
         }
@@ -603,6 +609,7 @@ namespace SarahsToolkit.Services
                 "$env:APPDATA\\Signal\\logs"
             };
             var sb = new StringBuilder();
+            sb.Append(NoReparseHelpers);
             sb.Append("$total = 0; $n = 0; ");
             sb.Append("$patterns = @(");
             for (int i = 0; i < patterns.Length; i++)
@@ -614,7 +621,8 @@ namespace SarahsToolkit.Services
             sb.Append("foreach ($pat in $patterns) { ");
             sb.Append("foreach ($r in (Resolve-Path $pat -ErrorAction SilentlyContinue)) { ");
             sb.Append("$p = $r.Path; ");
-            sb.Append("$files = Get-ChildItem $p -Recurse -Force -File -ErrorAction SilentlyContinue | Where-Object { $_.Extension -match '^\\.(log|dmp|txt)$' }; ");
+            sb.Append("if (Test-Reparse $p) { continue }; ");
+            sb.Append("$files = @(Get-TreeFilesNoReparse $p | Where-Object { $_.Extension -match '^\\.(log|dmp|txt)$' }); ");
             sb.Append("$size = ($files | Measure-Object -Property Length -Sum).Sum; ");
             sb.Append("if ($size) { $total += $size }; ");
             sb.Append("$n++; ");
@@ -626,13 +634,17 @@ namespace SarahsToolkit.Services
         public Task<PowerShellResult> RemoveWindowsOldAsync()
         {
             var sb = new StringBuilder();
-            sb.Append("if (-not (Test-Path 'C:\\Windows.old')) { Write-Output 'No Windows.old folder found. Nothing to remove.' } ");
+            sb.Append(NoReparseHelpers);
+            sb.Append("if (-not (Test-Path -LiteralPath 'C:\\Windows.old')) { Write-Output 'No Windows.old folder found. Nothing to remove.' } ");
+            sb.Append("elseif (Test-Reparse 'C:\\Windows.old') { Write-Output 'Windows.old is a link, not a real folder. Nothing was removed.' } ");
             sb.Append("else { ");
-            sb.Append("$size = (Get-ChildItem 'C:\\Windows.old' -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum; ");
-            sb.Append("takeown /F 'C:\\Windows.old' /A /R /D Y >$null 2>&1; ");
-            sb.Append("icacls 'C:\\Windows.old' /grant '*S-1-5-32-544:F' /T /C /Q >$null 2>&1; ");
-            sb.Append("Remove-Item 'C:\\Windows.old' -Recurse -Force -ErrorAction SilentlyContinue; ");
-            sb.Append("if (Test-Path 'C:\\Windows.old') { Write-Output 'Windows.old could not be fully removed.' } ");
+            sb.Append("$size = Get-TreeSizeNoReparse 'C:\\Windows.old'; ");
+            sb.Append("Clear-TreeNoReparse 'C:\\Windows.old'; ");
+            sb.Append("& \"$env:SystemRoot\\System32\\takeown.exe\" /F 'C:\\Windows.old' /A /R /D Y >$null 2>&1; ");
+            sb.Append("& \"$env:SystemRoot\\System32\\icacls.exe\" 'C:\\Windows.old' /grant '*S-1-5-32-544:F' /T /C /Q >$null 2>&1; ");
+            sb.Append("Clear-TreeNoReparse 'C:\\Windows.old'; ");
+            sb.Append("Remove-Item -LiteralPath 'C:\\Windows.old' -Force -ErrorAction SilentlyContinue; ");
+            sb.Append("if (Test-Path -LiteralPath 'C:\\Windows.old') { Write-Output 'Windows.old could not be fully removed.' } ");
             sb.Append("else { Write-Output ('Windows.old removed. Freed: ' + [math]::Round($size / 1GB, 2) + ' GB') } }; ");
             return Task.Run(() => PowerShellRunner.RunScript(sb.ToString(), 15));
         }
@@ -640,13 +652,14 @@ namespace SarahsToolkit.Services
         public Task<PowerShellResult> RemoveDriverLeftoversAsync()
         {
             var sb = new StringBuilder();
+            sb.Append(NoReparseHelpers);
             sb.Append("$total = 0; $n = 0; ");
             sb.Append("foreach ($d in @('C:\\AMD', 'C:\\NVIDIA', 'C:\\Intel')) { ");
-            sb.Append("if (Test-Path $d) { ");
-            sb.Append("$size = (Get-ChildItem $d -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum; ");
-            sb.Append("if ($size) { $total += $size }; ");
+            sb.Append("if ((Test-Path -LiteralPath $d) -and -not (Test-Reparse $d)) { ");
+            sb.Append("$total += Get-TreeSizeNoReparse $d; ");
             sb.Append("$n++; ");
-            sb.Append("Remove-Item $d -Recurse -Force -ErrorAction SilentlyContinue; } }; ");
+            sb.Append("Clear-TreeNoReparse $d; ");
+            sb.Append("Remove-Item -LiteralPath $d -Force -ErrorAction SilentlyContinue; } }; ");
             sb.Append("if ($n -eq 0) { Write-Output 'No driver installer leftover folders found.' } ");
             sb.Append("else { if ($n -eq 1) { Write-Output ('Removed 1 folder. Freed: ' + [math]::Round($total / 1GB, 2) + ' GB') } else { Write-Output ('Removed ' + $n + ' folders. Freed: ' + [math]::Round($total / 1GB, 2) + ' GB') } }; ");
             return Task.Run(() => PowerShellRunner.RunScript(sb.ToString(), 10));
@@ -655,7 +668,7 @@ namespace SarahsToolkit.Services
         public Task<PowerShellResult> DeleteRestorePointsAsync()
         {
             string script =
-                "vssadmin delete shadows /all /quiet 2>&1 | Out-Null; " +
+                "& \"$env:SystemRoot\\System32\\vssadmin.exe\" delete shadows /all /quiet 2>&1 | Out-Null; " +
                 "Write-Output 'System restore points deleted.'";
             return Task.Run(() => PowerShellRunner.RunScript(script, 5));
         }
@@ -664,7 +677,7 @@ namespace SarahsToolkit.Services
         {
             var sb = new StringBuilder();
             sb.Append("$wasOpen = @(Get-Process 'WinStore.App' -ErrorAction SilentlyContinue).Count -gt 0; ");
-            sb.Append("Start-Process wsreset.exe -Wait; ");
+            sb.Append("Start-Process \"$env:SystemRoot\\System32\\wsreset.exe\" -Wait; ");
             sb.Append("Start-Sleep -Seconds 2; ");
             sb.Append("if (-not $wasOpen) { Stop-Process -Name 'WinStore.App' -Force -ErrorAction SilentlyContinue }; ");
             sb.Append("Write-Output 'Microsoft Store cache reset done.'; ");

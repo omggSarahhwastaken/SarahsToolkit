@@ -9,17 +9,10 @@ namespace SarahsToolkit.Services
 {
     public class PresetService
     {
-        private readonly string _jsonPath;
-
-        public PresetService()
-        {
-            _jsonPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data", "presets.json");
-        }
-
         public List<PresetDefinition> LoadPresets()
         {
             var opts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-            var json = File.ReadAllText(_jsonPath);
+            var json = EmbeddedData.Read("presets.json");
             return JsonSerializer.Deserialize<List<PresetDefinition>>(json, opts)
                 ?? new List<PresetDefinition>();
         }

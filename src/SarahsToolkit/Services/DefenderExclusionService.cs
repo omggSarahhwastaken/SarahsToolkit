@@ -88,6 +88,11 @@ namespace SarahsToolkit.Services
             error = "";
             var list = paths.Where(p => !string.IsNullOrWhiteSpace(p)).ToList();
             if (list.Count == 0) { error = "Nothing to exclude."; return false; }
+            if (list.Any(IsDriveRoot))
+            {
+                error = "A whole drive cannot be excluded. Pick a folder inside the drive instead.";
+                return false;
+            }
             string ps = "Add-MpPreference -ExclusionPath " +
                 string.Join(", ", list.Select(p => "'" + p.Replace("'", "''") + "'"));
             var r = PowerShellRunner.RunScript(ps, 2);
@@ -115,6 +120,22 @@ namespace SarahsToolkit.Services
                 return false;
             }
             return true;
+        }
+
+        public static bool IsDriveRoot(string path)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(path)) return true;
+                string full = Path.GetFullPath(path.Trim().Trim('"'));
+                string root = Path.GetPathRoot(full);
+                return string.Equals(full.TrimEnd('\\', '/'),
+                    (root ?? "").TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase);
+            }
+            catch
+            {
+                return true;
+            }
         }
 
         public static string Normalize(string path)

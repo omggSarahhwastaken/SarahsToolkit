@@ -68,6 +68,9 @@ namespace SarahsToolkit.Services
         {
             PowerBackup backup;
             if (!LoadAll().TryGetValue(tweakId, out backup)) return false;
+            Guid schemeGuid;
+            if (!Guid.TryParse(backup.SchemeGuid, out schemeGuid)) return false;
+            backup.SchemeGuid = schemeGuid.ToString();
             try
             {
                 string script;
@@ -77,19 +80,19 @@ namespace SarahsToolkit.Services
                     if (backup.AcValue == null || backup.DcValue == null) return false;
                     script =
                         "$ErrorActionPreference = 'Stop'; " +
-                        "powercfg /setacvalueindex " + backup.SchemeGuid + " " + guids.Item1 + " " + guids.Item2 + " " + backup.AcValue.Value + "; " +
+                        "& \"$env:SystemRoot\\System32\\powercfg.exe\" /setacvalueindex " + backup.SchemeGuid + " " + guids.Item1 + " " + guids.Item2 + " " + backup.AcValue.Value + "; " +
                         "if ($LASTEXITCODE -ne 0) { throw 'powercfg failed restoring the plugged-in value.' }; " +
-                        "powercfg /setdcvalueindex " + backup.SchemeGuid + " " + guids.Item1 + " " + guids.Item2 + " " + backup.DcValue.Value + "; " +
+                        "& \"$env:SystemRoot\\System32\\powercfg.exe\" /setdcvalueindex " + backup.SchemeGuid + " " + guids.Item1 + " " + guids.Item2 + " " + backup.DcValue.Value + "; " +
                         "if ($LASTEXITCODE -ne 0) { throw 'powercfg failed restoring the on-battery value.' }; " +
-                        "if ((powercfg /getactivescheme) -match '" + backup.SchemeGuid + "') { " +
-                        "powercfg /setactive " + backup.SchemeGuid + "; " +
+                        "if ((& \"$env:SystemRoot\\System32\\powercfg.exe\" /getactivescheme) -match '" + backup.SchemeGuid + "') { " +
+                        "& \"$env:SystemRoot\\System32\\powercfg.exe\" /setactive " + backup.SchemeGuid + "; " +
                         "if ($LASTEXITCODE -ne 0) { throw 'powercfg failed applying the plan.' } }";
                 }
                 else
                 {
                     script =
                         "$ErrorActionPreference = 'Stop'; " +
-                        "powercfg /setactive " + backup.SchemeGuid + "; " +
+                        "& \"$env:SystemRoot\\System32\\powercfg.exe\" /setactive " + backup.SchemeGuid + "; " +
                         "if ($LASTEXITCODE -ne 0) { throw 'Could not switch back to the previous power plan.' }";
                 }
                 var r = PowerShellRunner.RunScript(script, 1);
@@ -142,27 +145,33 @@ namespace SarahsToolkit.Services
                 {
                     object v = key == null ? null : key.GetValue("ActivePowerScheme");
                     string guid = v == null ? null : v.ToString();
-                    if (!string.IsNullOrWhiteSpace(guid)) return guid.Trim();
+                    Guid parsed;
+                    if (!string.IsNullOrWhiteSpace(guid) && Guid.TryParse(guid.Trim(), out parsed))
+                        return parsed.ToString();
                 }
             }
             catch { }
             string script =
-                "$m = [regex]::Match((powercfg /getactivescheme), '([0-9a-fA-F-]{36})'); " +
+                "$m = [regex]::Match((& \"$env:SystemRoot\\System32\\powercfg.exe\" /getactivescheme), '([0-9a-fA-F-]{36})'); " +
                 "if (-not $m.Success) { throw 'Could not read the active power plan.' }; " +
                 "Write-Output $m.Groups[1].Value";
             var r = PowerShellRunner.RunScript(script, 1);
             if (r.ExitCode != 0)
                 throw new InvalidOperationException("Could not read the active power plan.");
             string outGuid = (r.Output ?? "").Trim();
-            if (outGuid.Length < 36)
+            Guid parsedOut;
+            if (!Guid.TryParse(outGuid, out parsedOut))
                 throw new InvalidOperationException("Could not read the active power plan.");
-            return outGuid;
+            return parsedOut.ToString();
         }
 
         private static bool TryReadRegistryValues(string scheme, string subgroup, string setting, out int ac, out int dc)
         {
             ac = 0;
             dc = 0;
+            Guid schemeGuid;
+            if (!Guid.TryParse(scheme, out schemeGuid)) return false;
+            scheme = schemeGuid.ToString();
             try
             {
                 using (var key = Registry.LocalMachine.OpenSubKey(
@@ -186,7 +195,7 @@ namespace SarahsToolkit.Services
         private static void GetSettingValuesFromDump(string subgroup, string setting, out int ac, out int dc)
         {
             string script =
-                "$dump = powercfg /q SCHEME_CURRENT; " +
+                "$dump = & \"$env:SystemRoot\\System32\\powercfg.exe\" /q SCHEME_CURRENT; " +
                 "$lines = $dump -split \"`r?`n\"; " +
                 "$in = $false; $ac = $null; $dc = $null; " +
                 "foreach ($l in $lines) { " +

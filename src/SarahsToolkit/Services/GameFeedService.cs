@@ -9,20 +9,13 @@ namespace SarahsToolkit.Services
 {
     public class GameFeedService
     {
-        private readonly string _jsonPath;
-
-        public GameFeedService()
-        {
-            _jsonPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data", "game_releases.json");
-        }
-
         public List<GameRelease> LoadUpcoming()
         {
             try
             {
                 var opts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
                 var all = JsonSerializer.Deserialize<List<GameRelease>>(
-                    File.ReadAllText(_jsonPath), opts) ?? new List<GameRelease>();
+                    EmbeddedData.Read("game_releases.json"), opts) ?? new List<GameRelease>();
                 DateTime today = DateTime.Today;
                 return all.Where(g => !string.IsNullOrWhiteSpace(g.Title) && g.Date.Date >= today)
                           .OrderBy(g => g.Date)

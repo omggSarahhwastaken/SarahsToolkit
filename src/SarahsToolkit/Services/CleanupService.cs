@@ -33,9 +33,8 @@ namespace SarahsToolkit.Services
         {
             try
             {
-                string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data", "cleanup.json");
                 var opts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-                return JsonSerializer.Deserialize<List<CleanupCategory>>(File.ReadAllText(path), opts)
+                return JsonSerializer.Deserialize<List<CleanupCategory>>(EmbeddedData.Read("cleanup.json"), opts)
                        ?? new List<CleanupCategory>();
             }
             catch
@@ -220,7 +219,7 @@ namespace SarahsToolkit.Services
             if (q >= 0 && (wc < 0 || q < wc)) wc = q;
             if (wc < 0)
             {
-                if (Directory.Exists(dirPart)) yield return dirPart;
+                if (Directory.Exists(dirPart) && !IsReparsePoint(dirPart)) yield return dirPart;
                 yield break;
             }
             int sepBefore = dirPart.LastIndexOf('\\', wc);
@@ -236,10 +235,33 @@ namespace SarahsToolkit.Services
                 catch { continue; }
                 foreach (var m in matches)
                 {
-                    string full = string.IsNullOrEmpty(remainder) ? m : m + "\\" + remainder;
+                    if (IsReparsePoint(m)) continue;
+                    string full = m;
+                    bool blocked = false;
+                    if (!string.IsNullOrEmpty(remainder))
+                    {
+                        foreach (var seg in remainder.Split('\\'))
+                        {
+                            if (seg.Length == 0) continue;
+                            full = full + "\\" + seg;
+                            if (seg.IndexOf('*') < 0 && seg.IndexOf('?') < 0 &&
+                                Directory.Exists(full) && IsReparsePoint(full))
+                            {
+                                blocked = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (blocked) continue;
                     foreach (var d in ResolveDirectories(full)) yield return d;
                 }
             }
+        }
+
+        private static bool IsReparsePoint(string path)
+        {
+            try { return (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0; }
+            catch { return true; }
         }
 
         private const int MaxEnumerateDepth = 32;
@@ -247,12 +269,14 @@ namespace SarahsToolkit.Services
         private static IEnumerable<string> SafeEnumerateFiles(string dir, string pattern,
             HashSet<string> exclude = null)
         {
+            if (IsReparsePoint(dir)) yield break;
             var stack = new Stack<(string Dir, int Depth)>();
             stack.Push((dir, 0));
             while (stack.Count > 0)
             {
                 var (current, depth) = stack.Pop();
                 if (depth > MaxEnumerateDepth) continue;
+                if (IsReparsePoint(current)) continue;
                 string[] subdirs = Array.Empty<string>();
                 string[] files = Array.Empty<string>();
                 try { subdirs = Directory.GetDirectories(current); }
@@ -274,6 +298,7 @@ namespace SarahsToolkit.Services
 
         private static void DeleteEmptyDirectories(string root, HashSet<string> exclude)
         {
+            if (IsReparsePoint(root)) return;
             var dirs = new List<string>();
             var stack = new Stack<(string Dir, int Depth)>();
             stack.Push((root, 0));

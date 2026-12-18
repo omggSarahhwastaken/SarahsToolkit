@@ -54,6 +54,7 @@ namespace SarahsToolkit
         private bool _perfSampling;
         private System.Windows.Forms.NotifyIcon _tray;
         private bool _allowClose;
+        private bool _restorePointNoteShown;
         private volatile bool _wakeStop;
 
         private List<TweakDefinition> _tweakDefs = new List<TweakDefinition>();
@@ -2269,6 +2270,15 @@ namespace SarahsToolkit
             TweakSearchEmpty.Visibility = anyGroup ? Visibility.Collapsed : Visibility.Visible;
         }
 
+        private string RestorePointNote()
+        {
+            if (_restorePointNoteShown) return "";
+            string message = RestorePointService.LastMessage;
+            if (string.IsNullOrEmpty(message)) return "";
+            _restorePointNoteShown = true;
+            return " " + message;
+        }
+
         private void TweakBox_Toggled(object sender, RoutedEventArgs e)
         {
             if (_buildingUi) return;var cb = (CheckBox)sender;
@@ -2280,7 +2290,8 @@ namespace SarahsToolkit
                 else
                     _tweaks.Revert(tw);
                 SetStatus(tw.Name + (cb.IsChecked == true ? " applied." : " reverted.")
-                    + (tw.RequiresReboot ? " Restart Windows to take full effect." : ""));
+                    + (tw.RequiresReboot ? " Restart Windows to take full effect." : "")
+                    + RestorePointNote());
             }
             catch (Exception ex)
             {
@@ -2590,7 +2601,7 @@ namespace SarahsToolkit
             {
                 SetStatus("Analysis failed: cleanup data could not be loaded.");
                 if (!silent)
-                    MessageBox.Show("Could not load the cleanup categories (Data\\cleanup.json is missing or corrupt). " +
+                    MessageBox.Show("Could not load the cleanup categories. " +
                         "Reinstalling the app restores it; nothing was cleaned.",
                         "Sarah's Toolkit", MessageBoxButton.OK, MessageBoxImage.Warning);
                 AnalyzeButton.IsEnabled = true;
@@ -3291,6 +3302,7 @@ namespace SarahsToolkit
             var confirm = MessageBox.Show(
                 "Remove " + selected.Count + (selected.Count == 1 ? " app?\n\n" : " apps?\n\n") +
                 string.Join("\n", selected.Select(a => "• " + a.Name)) +
+                "\n\nThis removes them for every account on this PC, including new accounts made later." +
                 "\n\nTo get one back later, reinstall it from the Microsoft Store.",
                 "Sarah's Toolkit", MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (confirm != MessageBoxResult.Yes) return;
@@ -3317,7 +3329,7 @@ namespace SarahsToolkit
                 if (t.StartsWith("OK=")) ok++;
                 else if (t.StartsWith("FAIL=")) { fail++; failedNames.Add(t.Substring(5)); }
             }
-            MessageBox.Show("Removed: " + ok + "\nFailed: " + fail +
+            MessageBox.Show("Removed: " + ok + "\nFailed: " + fail + RestorePointNote() +
                 (fail > 0 ? "\n\n" + string.Join("\n", failedNames) : ""),
                 "Sarah's Toolkit", MessageBoxButton.OK,
                 fail > 0 ? MessageBoxImage.Warning : MessageBoxImage.Information);
@@ -3892,6 +3904,14 @@ namespace SarahsToolkit
                     DefenderStatusLabel.Text = "Nothing selected.";
                     return;
                 }
+                var confirm = MessageBox.Show(
+                    "Add a Defender exclusion for " +
+                    (paths.Count == 1 ? "this folder" : "these " + paths.Count + " folders") + "?\n\n" +
+                    string.Join("\n", paths.Select(CensorUserName)) + "\n\n" +
+                    "Defender will not scan " + (paths.Count == 1 ? "that folder" : "those folders") +
+                    ". Anything in " + (paths.Count == 1 ? "it" : "them") + " runs unchecked.",
+                    "Sarah's Toolkit", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                if (confirm != MessageBoxResult.Yes) return;
                 DefenderStatusLabel.Text = "Adding " + paths.Count + (paths.Count == 1 ? " exclusion…" : " exclusions…");
                 string err = "";
                 bool ok = await Task.Run(() => DefenderExclusionService.TryAddExclusions(paths, out err));
@@ -3950,6 +3970,17 @@ namespace SarahsToolkit
                 DefenderStatusLabel.Text = "Enter an existing folder path first.";
                 return;
             }
+            if (DefenderExclusionService.IsDriveRoot(path))
+            {
+                DefenderStatusLabel.Text = "A whole drive cannot be excluded. Pick a folder inside the drive instead.";
+                return;
+            }
+            var confirm = MessageBox.Show(
+                "Add a Defender exclusion for this folder?\n\n" +
+                CensorUserName(path) + "\n\n" +
+                "Defender will not scan that folder. Anything in it runs unchecked.",
+                "Sarah's Toolkit", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (confirm != MessageBoxResult.Yes) return;
             try
             {
                 string err = "";
@@ -4433,45 +4464,126 @@ namespace SarahsToolkit
                 return;
             }
             SetStatus("Auto-troubleshoot finished.");
-
-            string webhookUrl = await DiagnosticsService.FetchTroubleshootWebhookUrlAsync();
-            if (string.IsNullOrWhiteSpace(webhookUrl))
-            {
-                ToolsLog("Troubleshoot report: Discord webhook unavailable, skipping.");
-                return;
-            }
-            var confirm = MessageBox.Show(
-                "Send this troubleshoot report to Discord?\n\n" +
-                "Reporter: " + Environment.MachineName + "\n" +
-                "Issues found: " + report.Issues.Count + "\n" +
-                "Fixes applied: " + report.Fixes.Count + "\n\n" +
-                "Nothing is sent unless you say yes.",
-                "Sarah's Toolkit", MessageBoxButton.YesNo, MessageBoxImage.Question);
-            if (confirm != MessageBoxResult.Yes) return;
-            string version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "?";
-            string build = Environment.OSVersion.Version.Build.ToString();
-            bool posted = await DiagnosticsService.PostTroubleshootReportAsync(
-                webhookUrl, report, version, build);
-            ToolsLog(posted
-                ? "Troubleshoot report posted to Discord."
-                : "Troubleshoot report could not be posted.");
         }
 
         private async void PackageUpdater_Click(object sender, RoutedEventArgs e)
         {
-            var confirm = MessageBox.Show(
-                "Update all packages? This runs winget upgrades (10 minute limit) and then Microsoft Store updates.",
-                "Sarah's Toolkit", MessageBoxButton.YesNo, MessageBoxImage.Question);
-            if (confirm != MessageBoxResult.Yes) return;
-            await RunToolAsync("Package updater (winget)", () => _diag.PackageUpdaterAsync());
+            SetStatus("Checking for package updates...");
+            ToolsLog("=== Package updater ===");
+            List<DiagnosticsService.PackageUpdate> updates;
+            try
+            {
+                updates = await _diag.ListPackageUpdatesAsync();
+            }
+            catch (Exception ex)
+            {
+                ToolsLog("FAILED: " + ex.Message);
+                SetStatus("Package updater finished.");
+                return;
+            }
+            if (updates.Count == 0)
+            {
+                ToolsLog("No package updates found.");
+                var storeOnly = MessageBox.Show(
+                    "No package updates found.\n\nCheck for Microsoft Store updates instead?",
+                    "Sarah's Toolkit", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                if (storeOnly == MessageBoxResult.Yes)
+                    await RunToolAsync("Package updater (Store)", () => _diag.StoreUpdaterAsync());
+                SetStatus("Ready.");
+                return;
+            }
+            var selected = ShowPackageUpdatePicker(updates);
+            if (selected == null || selected.Count == 0)
+            {
+                ToolsLog("Package updater cancelled.");
+                SetStatus("Ready.");
+                return;
+            }
+            ToolsLog("Updating " + selected.Count +
+                (selected.Count == 1 ? " package: " : " packages: ") +
+                string.Join(", ", selected));
+            await RunToolAsync("Package updater (winget)",
+                () => _diag.PackageUpdaterAsync(selected));
             await RunToolAsync("Package updater (Store)", () => _diag.StoreUpdaterAsync());
+        }
+
+        private List<string> ShowPackageUpdatePicker(
+            List<DiagnosticsService.PackageUpdate> updates)
+        {
+            var panel = new StackPanel { Margin = new Thickness(12) };
+            panel.Children.Add(new TextBlock
+            {
+                Text = "These packages have updates. Uncheck any you do not want updated. " +
+                    "Microsoft Store updates run after these.",
+                TextWrapping = TextWrapping.Wrap,
+                Margin = new Thickness(0, 0, 0, 10)
+            });
+            var boxes = new List<CheckBox>();
+            foreach (var u in updates)
+            {
+                string label = u.Name;
+                if (!string.IsNullOrWhiteSpace(u.Version) &&
+                    !string.IsNullOrWhiteSpace(u.Available))
+                    label += "  " + u.Version + " -> " + u.Available;
+                var cb = new CheckBox
+                {
+                    Content = label,
+                    Tag = u.Id,
+                    IsChecked = true,
+                    Margin = new Thickness(0, 3, 0, 3)
+                };
+                boxes.Add(cb);
+                panel.Children.Add(cb);
+            }
+            var buttons = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                HorizontalAlignment = HorizontalAlignment.Right,
+                Margin = new Thickness(0, 12, 0, 0)
+            };
+            var okButton = new Button
+            {
+                Content = "Update checked",
+                MinWidth = 120,
+                Margin = new Thickness(0, 0, 8, 0),
+                IsDefault = true
+            };
+            var cancelButton = new Button
+            {
+                Content = "Cancel",
+                MinWidth = 80,
+                IsCancel = true
+            };
+            buttons.Children.Add(okButton);
+            buttons.Children.Add(cancelButton);
+            panel.Children.Add(buttons);
+            var window = new Window
+            {
+                Title = "Sarah's Toolkit - Package updates",
+                Owner = this,
+                Width = 520,
+                Height = 460,
+                MinWidth = 380,
+                MinHeight = 300,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                Content = new ScrollViewer
+                {
+                    VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                    Content = panel
+                }
+            };
+            okButton.Click += (s, args) => { window.DialogResult = true; };
+            bool? result = window.ShowDialog();
+            if (result != true) return null;
+            return boxes.Where(cb => cb.IsChecked == true)
+                .Select(cb => (string)cb.Tag).ToList();
         }
 
         private async void SystemMaintenance_Click(object sender, RoutedEventArgs e)
         {
             var confirm = MessageBox.Show(
-                "Run system maintenance? This clears event logs and runs DISM component cleanup (takes a while).",
-                "Sarah's Toolkit", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                "Run system maintenance? This permanently clears every Windows event log, so the history you would use to work out what went wrong is gone for good. It also runs DISM component cleanup, which takes a while.",
+                "Sarah's Toolkit", MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (confirm != MessageBoxResult.Yes) return;
             await RunToolAsync("System maintenance", () => _diag.SystemMaintenanceAsync());
         }
@@ -4524,7 +4636,7 @@ namespace SarahsToolkit
         private async void DeleteRestorePoints_Click(object sender, RoutedEventArgs e)
         {
             var confirm = MessageBox.Show(
-                "Delete ALL system restore points? You will lose the ability to roll back to an earlier state.",
+                "Delete ALL system restore points? Every one of them, including any this app just made. After this there is no way to roll Windows back to an earlier state until a new restore point is made.",
                 "Sarah's Toolkit", MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (confirm != MessageBoxResult.Yes) return;
             await RunToolAsync("Delete restore points", () => _diag.DeleteRestorePointsAsync());
@@ -4591,7 +4703,17 @@ namespace SarahsToolkit
             SetStatus("Downloading update...");
             try
             {
-                string tmp = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "SarahsToolkitSetup_update.exe");
+                if (string.IsNullOrWhiteSpace(info.Sha256))
+                {
+                    MessageBox.Show("The update has no checksum, so it was not downloaded. Please try again later.",
+                        "Sarah's Toolkit", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    SetStatus("Ready.");
+                    return;
+                }
+                string tmpDir = System.IO.Path.Combine(System.IO.Path.GetTempPath(),
+                    "SarahsToolkitUpdate_" + Guid.NewGuid().ToString("N"));
+                Directory.CreateDirectory(tmpDir);
+                string tmp = System.IO.Path.Combine(tmpDir, "SarahsToolkitSetup_update.exe");
                 using (var client = new HttpClient())
                 {
                     client.DefaultRequestHeaders.UserAgent.ParseAdd("SarahsToolkit");
@@ -4604,21 +4726,29 @@ namespace SarahsToolkit
                         bytes = Convert.FromBase64String(await client.GetStringAsync(dlUrl));
                     else
                         bytes = await client.GetByteArrayAsync(dlUrl);
-                    if (!string.IsNullOrWhiteSpace(info.Sha256))
+                    string actual;
+                    using (var sha = System.Security.Cryptography.SHA256.Create())
+                        actual = BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "");
+                    if (!string.Equals(actual, info.Sha256.Trim(), StringComparison.OrdinalIgnoreCase))
                     {
-                        string actual;
-                        using (var sha = System.Security.Cryptography.SHA256.Create())
-                            actual = BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "");
-                        if (!string.Equals(actual, info.Sha256.Trim(), StringComparison.OrdinalIgnoreCase))
-                        {
-                            try { if (File.Exists(tmp)) File.Delete(tmp); } catch { }
-                            MessageBox.Show("The downloaded update failed its integrity check (SHA-256 mismatch) and was not installed. Please try again later.",
-                                "Sarah's Toolkit", MessageBoxButton.OK, MessageBoxImage.Warning);
-                            SetStatus("Ready.");
-                            return;
-                        }
+                        MessageBox.Show("The downloaded update failed its integrity check (SHA-256 mismatch) and was not installed. Please try again later.",
+                            "Sarah's Toolkit", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        SetStatus("Ready.");
+                        return;
                     }
                     File.WriteAllBytes(tmp, bytes);
+                }
+                string diskHash;
+                using (var sha = System.Security.Cryptography.SHA256.Create())
+                using (var fs = File.OpenRead(tmp))
+                    diskHash = BitConverter.ToString(sha.ComputeHash(fs)).Replace("-", "");
+                if (!string.Equals(diskHash, info.Sha256.Trim(), StringComparison.OrdinalIgnoreCase))
+                {
+                    try { File.Delete(tmp); } catch { }
+                    MessageBox.Show("The downloaded update failed its integrity check (SHA-256 mismatch) and was not installed. Please try again later.",
+                        "Sarah's Toolkit", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    SetStatus("Ready.");
+                    return;
                 }
                 SetStatus("Launching installer...");
                 try
@@ -4971,6 +5101,12 @@ namespace SarahsToolkit
                         bytes = Convert.FromBase64String(await client.GetStringAsync(dlUrl));
                     else
                         bytes = await client.GetByteArrayAsync(dlUrl);
+                    string actualHash;
+                    using (var sha = System.Security.Cryptography.SHA256.Create())
+                        actualHash = BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "");
+                    bool hashOk = !string.IsNullOrWhiteSpace(info.Sha256) &&
+                        string.Equals(actualHash, info.Sha256.Trim(), StringComparison.OrdinalIgnoreCase);
+                    DevLogLine((hashOk ? "PASS" : "FAIL") + ": payload checksum");
                     bool mz = bytes.Length > 2 && bytes[0] == 'M' && bytes[1] == 'Z';
                     bool footer = bytes.Length > 16 &&
                         System.Text.Encoding.ASCII.GetString(bytes, bytes.Length - 8, 8) == "STKINSTL";

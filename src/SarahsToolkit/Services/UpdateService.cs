@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
 using System.Reflection;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 
@@ -25,6 +27,9 @@ namespace SarahsToolkit.Services
         private const string ManifestUrl =
             "https://gist.githubusercontent.com/omggSarahhwastaken/13c4313d895248fef6246a1d3bc1c40f/raw/toolkit-version.json";
 
+        private const string ManifestPublicKey =
+            "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEE+pH7LEIsGHXzl0Qc4/SJ4vnAx4sdc59O7kCPb7PXc8L2HxsRayP66mzbUb5MZsVLj8iite7bi61b6SIfb2Siw==";
+
         public async Task<UpdateInfo> CheckForUpdatesAsync()
         {
             string current = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.0.0";
@@ -44,6 +49,7 @@ namespace SarahsToolkit.Services
                         string enc = root.TryGetProperty("encoding", out var e) ? e.GetString() ?? "" : "";
                         string sha = root.TryGetProperty("sha256", out var h) ? h.GetString() ?? "" : "";
                         string notes = root.TryGetProperty("notes", out var n) ? n.GetString() ?? "" : "";
+                        string signature = root.TryGetProperty("signature", out var s) ? s.GetString() ?? "" : "";
                         if (string.IsNullOrWhiteSpace(latest) || string.IsNullOrWhiteSpace(dl))
                             return new UpdateInfo
                             {
@@ -55,6 +61,18 @@ namespace SarahsToolkit.Services
                             {
                                 Available = false,
                                 Message = "Update check failed: the published download address is not a trusted GitHub address. You're still on v" + current + "."
+                            };
+                        if (string.IsNullOrWhiteSpace(sha) || !IsSha256Hex(sha.Trim()))
+                            return new UpdateInfo
+                            {
+                                Available = false,
+                                Message = "Update check failed: the published update has no valid checksum. You're still on v" + current + "."
+                            };
+                        if (!VerifyManifestSignature(latest, dl, sha, notes, enc, signature))
+                            return new UpdateInfo
+                            {
+                                Available = false,
+                                Message = "Update check failed: the published update could not be verified. You're still on v" + current + "."
                             };
                         if (!TryParseVersion(latest))
                             return new UpdateInfo
@@ -92,8 +110,43 @@ namespace SarahsToolkit.Services
         {
             if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)) return false;
             if (!string.Equals(uri.Scheme, "https", StringComparison.OrdinalIgnoreCase)) return false;
-            return string.Equals(uri.Host, "github.com", StringComparison.OrdinalIgnoreCase)
-                || string.Equals(uri.Host, "objects.githubusercontent.com", StringComparison.OrdinalIgnoreCase);
+            if (!string.Equals(uri.Host, "github.com", StringComparison.OrdinalIgnoreCase)) return false;
+            return uri.AbsolutePath.StartsWith(
+                "/omggSarahhwastaken/SarahsToolkit/releases/", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static bool IsSha256Hex(string value)
+        {
+            if (value.Length != 64) return false;
+            foreach (char c in value)
+            {
+                bool ok = (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F');
+                if (!ok) return false;
+            }
+            return true;
+        }
+
+        public static bool VerifyManifestSignature(string version, string url, string sha256,
+            string notes, string encoding, string signature)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(signature)) return false;
+                string canonical = (version ?? "") + "\n" + (url ?? "") + "\n" +
+                    (sha256 ?? "").ToLowerInvariant() + "\n" + (notes ?? "") + "\n" + (encoding ?? "");
+                byte[] data = Encoding.UTF8.GetBytes(canonical);
+                byte[] sig = Convert.FromBase64String(signature.Trim());
+                using (var ecdsa = ECDsa.Create())
+                {
+                    ecdsa.ImportSubjectPublicKeyInfo(Convert.FromBase64String(ManifestPublicKey), out _);
+                    return ecdsa.VerifyData(data, sig, HashAlgorithmName.SHA256,
+                        DSASignatureFormat.Rfc3279DerSequence);
+                }
+            }
+            catch
+            {
+                return false;
+            }
         }
 
         private static bool IsNewer(string latest, string current)

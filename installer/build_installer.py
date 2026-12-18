@@ -78,7 +78,7 @@ def main(argv):
     cmd = [zig, "cc", "-target", "x86_64-windows-gnu", "-O2",
            f'-DAPP_VERSION="{version}"',
            src_c, "-o", exe_tmp,
-           "-lole32", "-lshell32", "-luuid"]
+           "-lole32", "-lshell32", "-luuid", "-ladvapi32"]
     print("compiling:", " ".join(cmd))
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:

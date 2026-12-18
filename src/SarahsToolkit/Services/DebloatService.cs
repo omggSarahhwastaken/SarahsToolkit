@@ -13,9 +13,8 @@ namespace SarahsToolkit.Services
     {
         public List<DebloatApp> LoadApps()
         {
-            string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data", "debloat.json");
             var opts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-            return JsonSerializer.Deserialize<List<DebloatApp>>(File.ReadAllText(path), opts)
+            return JsonSerializer.Deserialize<List<DebloatApp>>(EmbeddedData.Read("debloat.json"), opts)
                    ?? new List<DebloatApp>();
         }
 
@@ -48,6 +47,7 @@ namespace SarahsToolkit.Services
             var ids = selected.Select(a => a.Id).ToList();
             return Task.Run(() =>
             {
+                RestorePointService.TryCreateOnce();
                 var sb = new StringBuilder();
                 sb.AppendLine("$junk = @(" + string.Join(",", ids.Select(i => "'" + i.Replace("'", "''") + "'")) + ")");
                 sb.AppendLine("$prov = @(Get-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue)");

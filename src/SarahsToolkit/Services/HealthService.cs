@@ -23,7 +23,9 @@ namespace SarahsToolkit.Services
                 {
                     var psi = new ProcessStartInfo
                     {
-                        FileName = "powercfg.exe",
+                        FileName = System.IO.Path.Combine(
+                            Environment.GetFolderPath(Environment.SpecialFolder.System),
+                            "powercfg.exe"),
                         Arguments = "/batteryreport /xml /output \"" + xmlPath + "\"",
                         UseShellExecute = false,
                         CreateNoWindow = true,
@@ -235,7 +237,7 @@ namespace SarahsToolkit.Services
         {
             return Task.Run(() =>
             {
-                var r = PowerShellRunner.RunScript("sfc /scannow", 30);
+                var r = PowerShellRunner.RunScript("& \"$env:SystemRoot\\System32\\sfc.exe\" /scannow", 30);
                 string all = ((r.Output ?? "") + "\n" + (r.Error ?? "")).Trim();
                 if (all.IndexOf("did not find any integrity violations",
                     StringComparison.OrdinalIgnoreCase) >= 0)

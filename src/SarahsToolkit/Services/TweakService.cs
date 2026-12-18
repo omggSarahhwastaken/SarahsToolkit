@@ -9,8 +9,6 @@ namespace SarahsToolkit.Services
 {
     public class TweakService
     {
-        private readonly string _jsonPath;
-
         private class CachedState
         {
             public TweakState State { get; set; }
@@ -24,15 +22,10 @@ namespace SarahsToolkit.Services
         private static readonly TimeSpan CacheTtl = TimeSpan.FromSeconds(10);
         private static readonly TimeSpan CheckTimeout = TimeSpan.FromSeconds(15);
 
-        public TweakService()
-        {
-            _jsonPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data", "tweaks.json");
-        }
-
         public List<TweakDefinition> LoadTweaks()
         {
             var opts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-            var json = File.ReadAllText(_jsonPath);
+            var json = EmbeddedData.Read("tweaks.json");
             return JsonSerializer.Deserialize<List<TweakDefinition>>(json, opts) ?? new List<TweakDefinition>();
         }
 
@@ -111,6 +104,7 @@ namespace SarahsToolkit.Services
 
         public void Apply(TweakDefinition tweak)
         {
+            RestorePointService.TryCreateOnce();
             InvalidateCache(tweak);
             if (PowerBackupService.IsPowerTweak(tweak.Id))
             {
@@ -123,6 +117,7 @@ namespace SarahsToolkit.Services
 
         public void Revert(TweakDefinition tweak)
         {
+            RestorePointService.TryCreateOnce();
             InvalidateCache(tweak);
             bool restored = PowerBackupService.IsPowerTweak(tweak.Id) &&
                 PowerBackupService.TryRestore(tweak.Id);

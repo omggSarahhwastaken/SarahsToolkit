@@ -87,13 +87,15 @@ namespace SarahsToolkit.Services
             sb.Append("try { ");
             sb.Append("$wfMsg = 'Wired connection (no active WiFi)'; ");
             sb.Append("try { ");
-            sb.Append("$wfLine = (netsh wlan show interfaces 2>$null) -match '^\\s*Signal' | Select-Object -First 1; ");
+            sb.Append("$wfLine = (& \"$env:SystemRoot\\System32\\netsh.exe\" wlan show interfaces 2>$null) -match '^\\s*Signal' | Select-Object -First 1; ");
             sb.Append("if ($wfLine -match '(\\d+)\\s*%') { $p = [int]$Matches[1]; ");
             sb.Append("$g = 'Weak'; if ($p -ge 80) { $g = 'Excellent' } elseif ($p -ge 60) { $g = 'Good' } elseif ($p -ge 40) { $g = 'Fair' }; ");
             sb.Append("$wfMsg = 'WiFi signal: ' + $p + '% (' + $g + ')'; } ");
             sb.Append("} catch { }; ");
             sb.Append("Write-Output ('WIFI|' + $wfMsg); ");
             sb.Append("if (-not (Test-Path $exe)) { throw 'Speedtest CLI is missing. Try running the test again' }; ");
+            sb.Append("$eh = (Get-FileHash -Path $exe -Algorithm SHA256 -ErrorAction Stop).Hash; ");
+            sb.Append("if ($eh -ne '" + SpeedTestExeHash + "') { Remove-Item $exe -Force -ErrorAction SilentlyContinue; throw 'speedtest.exe failed its integrity check' }; ");
             sb.Append("$out = & $exe --accept-license --accept-gdpr --format=json --progress=no 2>$null; ");
             sb.Append("$res = $null; $errMsg = $null; ");
             sb.Append("foreach ($line in @($out)) { ");
@@ -114,13 +116,13 @@ namespace SarahsToolkit.Services
         {
             string script =
                 "Write-Output 'Flushing DNS cache...'; " +
-                "Clear-DnsClientCache; ipconfig /flushdns | Out-Null; " +
+                "Clear-DnsClientCache; & \"$env:SystemRoot\\System32\\ipconfig.exe\" /flushdns | Out-Null; " +
                 "Write-Output 'Resetting Winsock...'; " +
-                "netsh winsock reset | Out-Null; " +
+                "& \"$env:SystemRoot\\System32\\netsh.exe\" winsock reset | Out-Null; " +
                 "Write-Output 'Resetting TCP/IP stack...'; " +
-                "netsh int ip reset | Out-Null; " +
+                "& \"$env:SystemRoot\\System32\\netsh.exe\" int ip reset | Out-Null; " +
                 "Write-Output 'Renewing DHCP lease...'; " +
-                "ipconfig /release | Out-Null; ipconfig /renew | Out-Null; " +
+                "& \"$env:SystemRoot\\System32\\ipconfig.exe\" /release | Out-Null; & \"$env:SystemRoot\\System32\\ipconfig.exe\" /renew | Out-Null; " +
                 "Write-Output 'Network rescue done. Reboot recommended.'";
             return Task.Run(() => PowerShellRunner.RunScript(script, 5));
         }

@@ -13,9 +13,8 @@ namespace SarahsToolkit.Services
     {
         public List<ServiceDefinition> LoadDefinitions()
         {
-            string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data", "services.json");
             var opts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-            return JsonSerializer.Deserialize<List<ServiceDefinition>>(File.ReadAllText(path), opts)
+            return JsonSerializer.Deserialize<List<ServiceDefinition>>(EmbeddedData.Read("services.json"), opts)
                    ?? new List<ServiceDefinition>();
         }
 

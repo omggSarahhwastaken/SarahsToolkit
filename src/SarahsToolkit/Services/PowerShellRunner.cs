@@ -21,14 +21,21 @@ namespace SarahsToolkit.Services
 
         public static PowerShellResult RunScript(string scriptBody, TimeSpan timeout)
         {
-            string tempFile = Path.Combine(Path.GetTempPath(),
-                "sarahstoolkit_" + Guid.NewGuid().ToString("N") + ".ps1");
+            string tempDir = Path.Combine(Path.GetTempPath(),
+                "sarahstoolkit_" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(tempDir);
+            string tempFile = Path.Combine(tempDir, "script.ps1");
             try
             {
-                File.WriteAllText(tempFile, scriptBody, Encoding.UTF8);
+                using (var fs = new FileStream(tempFile, FileMode.CreateNew,
+                    FileAccess.Write, FileShare.None))
+                using (var writer = new StreamWriter(fs, Encoding.UTF8))
+                    writer.Write(scriptBody);
                 var psi = new ProcessStartInfo
                 {
-                    FileName = "powershell.exe",
+                    FileName = Path.Combine(
+                        Environment.GetFolderPath(Environment.SpecialFolder.System),
+                        "WindowsPowerShell", "v1.0", "powershell.exe"),
                     Arguments = "-NoProfile -ExecutionPolicy Bypass -File \"" + tempFile + "\"",
                     UseShellExecute = false,
                     RedirectStandardOutput = true,
@@ -70,6 +77,7 @@ namespace SarahsToolkit.Services
             finally
             {
                 try { if (File.Exists(tempFile)) File.Delete(tempFile); } catch { }
+                try { Directory.Delete(tempDir); } catch { }
             }
         }
     }
