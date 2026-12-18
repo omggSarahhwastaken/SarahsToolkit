@@ -18,7 +18,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="10.0.16" />
+    <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="11.0.1" />
     <EmbeddedResource Include="Data\tweaks.json" LogicalName="Data/tweaks.json" />
     <EmbeddedResource Include="Data\debloat.json" LogicalName="Data/debloat.json" />
     <EmbeddedResource Include="Data\cleanup.json" LogicalName="Data/cleanup.json" />
